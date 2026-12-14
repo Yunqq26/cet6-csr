@@ -1145,9 +1145,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
           </div>
 
           <!-- Manual Next CTA (shown upon completing current word) -->
-          <div id="dict-next-wrap" class="hidden pt-1 card-reveal">
+          <div id="dict-next-wrap" class="hidden pt-1 card-reveal flex items-center justify-center gap-2.5 flex-wrap">
             <button id="btn-dict-next" type="button" class="primary-btn px-7 py-2.5 rounded-full text-sm font-medium cursor-pointer">
               下一个 (Enter) →
+            </button>
+            <button id="btn-dict-add-conf" type="button" title="弹出悬浮窗将此词快速收入形近易混组" class="soft-btn px-4 py-2.5 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer">
+              + 易混组
             </button>
           </div>
 
@@ -2468,6 +2471,73 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <div id="wl-jump-wrap" class="hidden flex items-center gap-2">
           <button id="btn-wl-jump" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 transition cursor-pointer border-0">
             去精研此词 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFUSABLE QUICK-ADD FLOATING MODAL (Pop over current study card without leaving) -->
+  <div id="conf-quick-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="cq-word">
+    <div class="reading-card w-full max-w-lg p-5 sm:p-7 space-y-5 card-reveal my-auto" style="box-shadow: 0 16px 48px rgba(0,0,0,0.12);">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C]">形近易混组 · 快速收录</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-cq-open-board" type="button" class="soft-btn px-3 py-1 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer">
+            打开完整看板 ↗
+          </button>
+          <button id="btn-close-cq" type="button" class="soft-btn w-8 h-8 rounded-full flex items-center justify-center text-sm text-[#6E7781] hover:text-[#1F2328] cursor-pointer shrink-0" aria-label="关闭弹窗">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Word Strip -->
+      <div class="p-4 rounded-2xl bg-[#F9F8F4] space-y-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0 flex items-baseline gap-2 flex-wrap">
+            <h3 id="cq-word" class="font-editorial text-2xl font-semibold text-[#1F2328] break-words"></h3>
+            <span id="cq-ipa" class="text-xs font-mono text-[#8C959F] hidden"></span>
+          </div>
+          <button id="btn-cq-speak" type="button" class="primary-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer shrink-0">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span>朗读</span>
+          </button>
+        </div>
+        <input id="cq-cn-input" type="text" placeholder="中文释义（已自动填充，可直接修改）" class="soft-input w-full px-3 py-1.5 text-xs bg-white">
+        <div id="cq-msg" class="hidden text-xs font-medium text-[#2D5A4C]"></div>
+      </div>
+
+      <!-- Section 1: One-click Add into Existing Bracket Groups -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-[#1F2328]">一键加入已有大括号组</span>
+          <span id="cq-group-count" class="text-[11px] text-[#8C959F] tabular-nums"></span>
+        </div>
+        <div id="cq-groups-list" class="max-h-56 overflow-y-auto space-y-2 pr-0.5"></div>
+      </div>
+
+      <!-- Section 2: Inline New Bracket Group Creator -->
+      <div class="pt-4 hairline-t space-y-3">
+        <div class="text-xs font-semibold text-[#1F2328]">或以此词新建一个大括号组</div>
+        <input id="cq-new-title" type="text" placeholder="括号标签（可选，如 ad-pt / 一字之差）" class="soft-input w-full px-3.5 py-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <div class="conf-ac-wrap flex-1 min-w-0">
+            <input id="cq-new-peer" type="text" autocomplete="off" placeholder="顺便添加另一个形近词（支持自动联想）..." class="soft-input w-full px-3 py-1.5 text-xs">
+            <div id="cq-new-ac" class="conf-ac-list hidden"></div>
+          </div>
+          <input id="cq-new-peer-cn" type="text" placeholder="中文（可选）" class="soft-input w-24 sm:w-28 px-2.5 py-1.5 text-xs">
+          <button id="btn-cq-add-peer" type="button" class="soft-btn px-3 py-1.5 rounded-xl text-xs font-medium text-[#2D5A4C] cursor-pointer shrink-0">
+            + 加词
+          </button>
+        </div>
+        <div id="cq-selected-peers" class="hidden flex items-center flex-wrap gap-1.5 text-xs"></div>
+        <div id="cq-new-similar" class="hidden flex items-center flex-wrap gap-1.5 text-xs"></div>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <span class="text-[11px] text-[#8C959F]">关掉弹窗即可继续当前单词学习</span>
+          <button id="btn-cq-create" type="button" class="primary-btn px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer shrink-0">
+            创建新大括号组
           </button>
         </div>
       </div>
@@ -4795,7 +4865,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       clone.querySelectorAll(".tab-btn").forEach(b => {
         b.setAttribute("data-active", String(b.getAttribute("data-tab") === "flashcard"));
       });
-      ["#checkin-modal", "#word-lookup-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -5706,13 +5776,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const w = (activeLookupSpeakText || "").trim();
       const cn = (document.getElementById("wl-cn").textContent || "").trim();
       closeWordLookup();
-      if (w) stageConfusableWord(w, cn);
+      if (w) openConfQuickModal(w, cn);
     });
     document.getElementById("btn-fc-add-conf").addEventListener("click", e => {
       e.currentTarget.blur();
       if (!currentCard) return;
-      stageConfusableWord(currentCard.w, currentCard.cn || "");
+      openConfQuickModal(currentCard.w, currentCard.cn || "");
     });
+    const btnDictAddConf = document.getElementById("btn-dict-add-conf");
+    if (btnDictAddConf) {
+      btnDictAddConf.addEventListener("click", e => {
+        e.currentTarget.blur();
+        if (!currentDict) return;
+        openConfQuickModal(currentDict.w, currentDict.cn || "");
+      });
+    }
     document.getElementById("btn-close-lookup").addEventListener("click", closeWordLookup);
     wordLookupModal.addEventListener("click", e => {
       if (e.target === wordLookupModal) closeWordLookup();
@@ -6581,6 +6659,358 @@ Check your Browserslist config to be sure that your targets are set up correctly
       handleConfusableDrop(card.dataset.groupId, targetIdx);
     });
 
+    // FLOATING CONFUSABLE QUICK-ADD MODAL (Pop over current study screen without leaving)
+    const confQuickModal = document.getElementById("conf-quick-modal");
+    const cqWordEl = document.getElementById("cq-word");
+    const cqIpaEl = document.getElementById("cq-ipa");
+    const cqCnInput = document.getElementById("cq-cn-input");
+    const cqMsgEl = document.getElementById("cq-msg");
+    const cqGroupCountEl = document.getElementById("cq-group-count");
+    const cqGroupsListEl = document.getElementById("cq-groups-list");
+    const cqNewTitleInput = document.getElementById("cq-new-title");
+    const cqNewPeerInput = document.getElementById("cq-new-peer");
+    const cqNewPeerCnInput = document.getElementById("cq-new-peer-cn");
+    const cqNewAcEl = document.getElementById("cq-new-ac");
+    const cqSelectedPeersEl = document.getElementById("cq-selected-peers");
+    const cqNewSimilarEl = document.getElementById("cq-new-similar");
+    let cqActiveWord = "";
+    let cqPeers = [];
+    let cqAddedToAny = false;
+
+    function showCqMsg(text, isWarn = false) {
+      if (!text) {
+        cqMsgEl.textContent = "";
+        cqMsgEl.classList.add("hidden");
+        return;
+      }
+      cqMsgEl.textContent = text;
+      cqMsgEl.style.color = isWarn ? "#B4690E" : "#2D5A4C";
+      cqMsgEl.classList.remove("hidden");
+    }
+
+    function getConfGroupSimilarity(group, targetLower) {
+      let contains = false;
+      let bestScore = Infinity;
+      const maxD = targetLower.length <= 4 ? 1 : (targetLower.length <= 7 ? 2 : 3);
+      for (let i = 0; i < group.items.length; i++) {
+        const w = String(group.items[i].w || "").toLowerCase();
+        if (!w) continue;
+        if (w === targetLower) {
+          contains = true;
+          continue;
+        }
+        if (targetLower.length >= 3 && w.length >= 3) {
+          const pre = commonPrefixLen(targetLower, w);
+          const suf = commonSuffixLen(targetLower, w);
+          const d = boundedLevenshtein(targetLower, w, maxD);
+          if (d <= maxD) {
+            const score = d * 10 - Math.min(4, pre) * 1.4 - Math.min(5, suf) * 1.6;
+            if (score < bestScore) bestScore = score;
+          } else if (pre >= 4 && pre >= Math.min(targetLower.length, w.length) - 1) {
+            const score = 32 - pre * 1.5;
+            if (score < bestScore) bestScore = score;
+          }
+        }
+      }
+      return { contains, similar: bestScore < Infinity, score: bestScore };
+    }
+
+    function renderConfQuickGroups() {
+      const groups = ensureConfusableGroups();
+      const targetLower = cqActiveWord.toLowerCase();
+      cqGroupCountEl.textContent = `共 ${groups.length} 组`;
+
+      if (!groups.length) {
+        cqGroupsListEl.innerHTML = `<div class="p-4 rounded-xl bg-[#FAF9F5] text-xs text-[#8C959F] text-center">暂无已有大括号组，直接在下方创建第一组吧。</div>`;
+        return;
+      }
+
+      const ranked = groups.map((g, idx) => ({
+        g,
+        idx,
+        meta: getConfGroupSimilarity(g, targetLower)
+      }));
+      ranked.sort((a, b) => {
+        if (a.meta.contains !== b.meta.contains) return a.meta.contains ? -1 : 1;
+        if (a.meta.similar !== b.meta.similar) return a.meta.similar ? -1 : 1;
+        if (a.meta.similar && b.meta.similar && a.meta.score !== b.meta.score) return a.meta.score - b.meta.score;
+        return a.idx - b.idx;
+      });
+
+      const miniBraceSvg = `
+        <svg class="w-3.5 shrink-0 text-[#2D5A4C] opacity-75" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M22,4 C12,4 13,14 13,28 L13,38 C13,46 8,50 2,50 C8,50 13,54 13,62 L13,72 C13,86 12,96 22,96"
+            fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      `;
+
+      cqGroupsListEl.innerHTML = ranked.map(({ g, meta }) => {
+        const groupWords = g.items.map(it => it.w);
+        const wordsPreview = g.items.map(it => {
+          const isCurrent = it.w.toLowerCase() === targetLower;
+          return `
+            <button type="button" data-cq-speak-item="${escapeHtml(it.w)}" title="点击朗读：${escapeHtml(it.cn || "")}"
+              class="inline-flex items-baseline gap-1 px-2 py-0.5 rounded-lg text-xs border-0 cursor-pointer transition ${isCurrent ? "bg-[#EDF4F1] text-[#2D5A4C]" : "bg-white text-[#1F2328] hover:bg-[#EDF4F1]"}">
+              <span class="font-editorial text-sm font-semibold">${renderDiffHighlightedWord(it.w, groupWords)}</span>
+              ${it.cn ? `<span class="text-[11px] text-[#6E7781] max-w-[96px] truncate">${escapeHtml(it.cn)}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        const actionBtn = meta.contains
+          ? `<button type="button" data-cq-rm-group="${escapeHtml(g.id)}" title="点击可从此组移出" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:bg-[#FCF2F1] hover:text-[#B9382C] transition border-0 cursor-pointer shrink-0">已在此组 ✓</button>`
+          : `<button type="button" data-cq-join="${escapeHtml(g.id)}" class="soft-btn px-3 py-1.5 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer shrink-0">+ 加入此组</button>`;
+
+        const matchTag = (!meta.contains && meta.similar)
+          ? `<span class="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#FAF0D7] text-[#9A5B13]">形近匹配</span>`
+          : "";
+
+        return `
+          <div class="p-3 rounded-2xl bg-[#FAF9F5] border border-transparent hover:border-[#E6E3DA] transition flex items-center justify-between gap-2.5">
+            <div class="flex items-stretch gap-2 min-w-0 flex-1">
+              ${miniBraceSvg}
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-semibold text-[#1F2328] truncate max-w-[180px]">${escapeHtml(g.title)}</span>
+                  <span class="text-[11px] text-[#8C959F] tabular-nums">${g.items.length} 词</span>
+                  ${matchTag}
+                </div>
+                <div class="flex flex-wrap gap-1">${wordsPreview}</div>
+              </div>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderConfQuickPeers() {
+      if (!cqPeers.length) {
+        cqSelectedPeersEl.classList.add("hidden");
+        cqSelectedPeersEl.innerHTML = "";
+        return;
+      }
+      cqSelectedPeersEl.classList.remove("hidden");
+      cqSelectedPeersEl.innerHTML = `
+        <span class="text-[11px] text-[#8C959F]">同组词条：</span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C] font-editorial font-semibold text-xs">${escapeHtml(cqActiveWord)}</span>
+        ${cqPeers.map(p => `
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E5E3DC] text-[#1F2328] text-xs">
+            <span class="font-editorial font-semibold">${escapeHtml(p.w)}</span>
+            <button type="button" data-cq-rm-peer="${escapeHtml(p.w)}" class="text-[#8C959F] hover:text-[#B9382C] bg-transparent border-0 cursor-pointer p-0 leading-none">✕</button>
+          </span>
+        `).join("")}
+      `;
+    }
+
+    function renderConfQuickSimilar() {
+      const sims = findSimilarWords([cqActiveWord], 6);
+      if (!sims.length) {
+        cqNewSimilarEl.classList.add("hidden");
+        cqNewSimilarEl.innerHTML = "";
+        return;
+      }
+      cqNewSimilarEl.classList.remove("hidden");
+      cqNewSimilarEl.innerHTML = `<span class="text-[11px] text-[#8C959F]">形近推荐（点选一起建组）：</span>` + sims.map(sw => {
+        const picked = cqPeers.some(p => p.w.toLowerCase() === sw.w.toLowerCase());
+        return `
+          <button type="button" data-cq-sim-word="${escapeHtml(sw.w)}" data-cq-sim-cn="${escapeHtml(sw.cn)}"
+            title="${escapeHtml(sw.cn || "")}"
+            class="px-2.5 py-0.5 rounded-full text-xs border-0 cursor-pointer transition ${picked ? "bg-[#2D5A4C] text-white" : "bg-[#F3F2EC] text-[#4B5563] hover:bg-[#EDF4F1] hover:text-[#2D5A4C]"}">
+            ${picked ? "✓ " : "+ "}${escapeHtml(sw.w)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function addCqPeer(word, cn = "") {
+      const cleanW = String(word || "").trim();
+      if (!cleanW) return false;
+      const low = cleanW.toLowerCase();
+      if (low === cqActiveWord.toLowerCase() || cqPeers.some(p => p.w.toLowerCase() === low)) return false;
+      cqPeers.push({ w: cleanW, cn: resolveConfusableCn(cleanW, cn) });
+      renderConfQuickPeers();
+      renderConfQuickSimilar();
+      return true;
+    }
+
+    function openConfQuickModal(word, cn = "") {
+      const cleanW = String(word || "").trim();
+      if (!cleanW) return;
+      cqActiveWord = cleanW;
+      cqPeers = [];
+      cqAddedToAny = false;
+
+      const info = lookupOfflineWord(cleanW);
+      const isUK = document.getElementById("toggle-accent").checked;
+      const ipa = (isUK && info.uk) ? info.uk : (info.ipa || "");
+
+      cqWordEl.textContent = cleanW;
+      if (ipa) {
+        cqIpaEl.textContent = ipa;
+        cqIpaEl.classList.remove("hidden");
+      } else {
+        cqIpaEl.textContent = "";
+        cqIpaEl.classList.add("hidden");
+      }
+      cqCnInput.value = resolveConfusableCn(cleanW, cn);
+      cqNewTitleInput.value = "";
+      cqNewPeerInput.value = "";
+      cqNewPeerCnInput.value = "";
+      cqNewAcEl.classList.add("hidden");
+      showCqMsg("");
+
+      renderConfQuickGroups();
+      renderConfQuickPeers();
+      renderConfQuickSimilar();
+      confQuickModal.classList.remove("hidden");
+    }
+
+    function closeConfQuickModal() {
+      if (confQuickModal.classList.contains("hidden")) return;
+      confQuickModal.classList.add("hidden");
+      cqNewAcEl.classList.add("hidden");
+      if (activeTab === "confusable") renderConfusableBoard();
+    }
+
+    document.getElementById("btn-close-cq").addEventListener("click", closeConfQuickModal);
+    confQuickModal.addEventListener("click", e => {
+      if (e.target === confQuickModal) closeConfQuickModal();
+    });
+    document.getElementById("btn-cq-speak").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (cqActiveWord) speak(cqActiveWord);
+    });
+    document.getElementById("btn-cq-open-board").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const w = cqActiveWord;
+      const cn = cqCnInput.value.trim();
+      const targetLower = w.toLowerCase();
+      const alreadyInBoard = ensureConfusableGroups().some(g => g.items.some(it => it.w.toLowerCase() === targetLower));
+      closeConfQuickModal();
+      if (w && !cqAddedToAny && !alreadyInBoard) {
+        stageConfusableWord(w, cn);
+      } else {
+        switchTab("confusable");
+      }
+    });
+
+    cqGroupsListEl.addEventListener("click", e => {
+      const speakBtn = e.target.closest("[data-cq-speak-item]");
+      if (speakBtn) {
+        speakBtn.blur();
+        speak(speakBtn.dataset.cqSpeakItem);
+        return;
+      }
+      const joinBtn = e.target.closest("[data-cq-join]");
+      if (joinBtn) {
+        joinBtn.blur();
+        const gid = joinBtn.dataset.cqJoin;
+        const g = ensureConfusableGroups().find(x => x.id === gid);
+        const ok = addWordToConfusableGroup(gid, cqActiveWord, cqCnInput.value.trim());
+        if (ok) {
+          cqAddedToAny = true;
+          showCqMsg(`已将「${cqActiveWord}」加入「${g ? g.title : "易混组"}」，关闭弹窗即可继续背词`);
+          renderConfQuickGroups();
+          if (activeTab === "confusable") renderConfusableBoard();
+        }
+        return;
+      }
+      const rmBtn = e.target.closest("[data-cq-rm-group]");
+      if (rmBtn) {
+        rmBtn.blur();
+        const gid = rmBtn.dataset.cqRmGroup;
+        const groups = ensureConfusableGroups();
+        const g = groups.find(x => x.id === gid);
+        if (g) {
+          const title = g.title;
+          g.items = g.items.filter(it => it.w.toLowerCase() !== cqActiveWord.toLowerCase());
+          if (!g.items.length) {
+            const gi = groups.indexOf(g);
+            if (gi >= 0) groups.splice(gi, 1);
+          }
+          saveState();
+          showCqMsg(`已将「${cqActiveWord}」从「${title}」移出`, true);
+          renderConfQuickGroups();
+          if (activeTab === "confusable") renderConfusableBoard();
+        }
+      }
+    });
+
+    cqNewPeerInput.addEventListener("input", () => {
+      const val = cqNewPeerInput.value.trim();
+      const matches = searchConfusableAutocomplete(val, 6);
+      renderConfAutocomplete(cqNewAcEl, matches, (w, cn) => {
+        cqNewPeerInput.value = w;
+        cqNewPeerCnInput.value = cn;
+      });
+      if (val) {
+        const exact = lookupOfflineWord(val);
+        if (exact.cn && !cqNewPeerCnInput.value.trim()) cqNewPeerCnInput.value = exact.cn;
+      }
+    });
+    cqNewPeerInput.addEventListener("blur", () => {
+      setTimeout(() => cqNewAcEl.classList.add("hidden"), 150);
+    });
+    const commitCqPeerInput = () => {
+      const w = cqNewPeerInput.value.trim();
+      if (!w) return;
+      addCqPeer(w, cqNewPeerCnInput.value.trim());
+      cqNewPeerInput.value = "";
+      cqNewPeerCnInput.value = "";
+      cqNewAcEl.classList.add("hidden");
+    };
+    document.getElementById("btn-cq-add-peer").addEventListener("click", e => {
+      e.currentTarget.blur();
+      commitCqPeerInput();
+    });
+    [cqNewPeerInput, cqNewPeerCnInput].forEach(inp => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitCqPeerInput();
+        }
+      });
+    });
+
+    cqSelectedPeersEl.addEventListener("click", e => {
+      const rm = e.target.closest("[data-cq-rm-peer]");
+      if (!rm) return;
+      const low = (rm.dataset.cqRmPeer || "").toLowerCase();
+      cqPeers = cqPeers.filter(p => p.w.toLowerCase() !== low);
+      renderConfQuickPeers();
+      renderConfQuickSimilar();
+    });
+
+    cqNewSimilarEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cq-sim-word]");
+      if (!btn) return;
+      btn.blur();
+      const w = btn.dataset.cqSimWord;
+      const cn = btn.dataset.cqSimCn || "";
+      const low = w.toLowerCase();
+      const idx = cqPeers.findIndex(p => p.w.toLowerCase() === low);
+      if (idx >= 0) cqPeers.splice(idx, 1);
+      else cqPeers.push({ w, cn });
+      renderConfQuickPeers();
+      renderConfQuickSimilar();
+    });
+
+    document.getElementById("btn-cq-create").addEventListener("click", e => {
+      e.currentTarget.blur();
+      commitCqPeerInput();
+      const title = cqNewTitleInput.value.trim();
+      const created = createConfusableGroup(title, [{ w: cqActiveWord, cn: cqCnInput.value.trim() }, ...cqPeers]);
+      cqAddedToAny = true;
+      cqPeers = [];
+      cqNewTitleInput.value = "";
+      renderConfQuickGroups();
+      renderConfQuickPeers();
+      renderConfQuickSimilar();
+      showCqMsg(`已新建大括号组「${created.title}」（共 ${created.items.length} 词）`);
+      if (activeTab === "confusable") renderConfusableBoard();
+    });
+
     // Global Keyboard Listener (Qwerty-Learner Real-time Typing + Flashcard Shortcuts)
     function isTypingInTextField() {
       const el = document.activeElement;
@@ -6592,6 +7022,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     window.addEventListener("keydown", e => {
+      if (confQuickModal && !confQuickModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeConfQuickModal();
+        else if (!isTypingInTextField() && e.key.toLowerCase() === "p" && cqActiveWord) speak(cqActiveWord);
+        return;
+      }
       if (wordLookupModal && !wordLookupModal.classList.contains("hidden")) {
         if (e.key === "Escape") closeWordLookup();
         else if (e.key.toLowerCase() === "p" && activeLookupSpeakText) speak(activeLookupSpeakText);
