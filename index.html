@@ -280,7 +280,37 @@ Check your Browserslist config to be sure that your targets are set up correctly
       box-shadow: 0 0 0 10px rgba(45, 90, 76, 0.12);
     }
 
+    /* Touch responsiveness on mobile/tablet */
+    button, a, label, .letter-slots-wrap {
+      touch-action: manipulation;
+    }
+
     /* Interactive Qwerty-Style Letter Slots */
+    .letter-slots-wrap {
+      position: relative;
+      width: 100%;
+      cursor: text;
+    }
+    .spell-proxy-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      line-height: 1;
+      color: transparent;
+      caret-color: transparent;
+      background: transparent;
+      border: 0;
+      outline: none;
+      margin: 0;
+      padding: 0;
+      cursor: text;
+      z-index: 2;
+      -webkit-user-select: text;
+      user-select: text;
+    }
     .letter-slots-stage {
       display: flex;
       flex-wrap: wrap;
@@ -695,7 +725,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
           </div>
 
         <div id="cloze-spell-wrap" class="hidden space-y-4 pt-2">
-          <div id="cloze-slots" class="letter-slots-stage" aria-label="逐字母拼写区"></div>
+          <div class="letter-slots-wrap">
+            <div id="cloze-slots" class="letter-slots-stage" aria-label="逐字母拼写区"></div>
+            <input id="cloze-mobile-input" type="text" class="spell-proxy-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="轻触此处唤起键盘拼写单词">
+          </div>
           <div id="cloze-spell-status" class="text-center text-xs text-[#6E7781] min-h-[20px]"></div>
           <div class="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 text-xs text-[#6E7781] pt-1">
             <button id="btn-cloze-learn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FAF6EB] text-[#9A6312] hover:opacity-85 transition cursor-pointer border-0">
@@ -775,9 +808,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <p id="dict-sentence-prompt" class="font-editorial text-[18px] sm:text-[20px] leading-[1.7] text-[#1F2328]"></p>
           </div>
 
-          <!-- Centered Interactive Letter Slots (No <input>, No Submit Button) -->
+          <!-- Centered Interactive Letter Slots + Mobile/Tablet Soft-Keyboard Proxy -->
           <div class="w-full py-2 space-y-3">
-            <div id="dict-slots" class="letter-slots-stage" aria-label="听音逐字母拼写区"><span class="letter-slot slot-active"><span class="slot-caret"></span></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span></div>
+            <div class="letter-slots-wrap">
+              <div id="dict-slots" class="letter-slots-stage" aria-label="听音逐字母拼写区"><span class="letter-slot slot-active"><span class="slot-caret"></span></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span></div>
+              <input id="dict-mobile-input" type="text" class="spell-proxy-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-label="轻触此处唤起键盘听音拼写">
+            </div>
             <div id="dict-live-status" class="text-xs text-[#6E7781] min-h-[20px] transition-opacity" style="color: rgb(110, 119, 129);">直接键入字母开始拼写 · 按 Shift 重播发音</div>
           </div>
 
@@ -3395,7 +3431,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       } else {
         choiceBox.classList.add("hidden");
         spellWrap.classList.remove("hidden");
-        document.getElementById("cloze-spell-status").textContent = "";
+        const stEl = document.getElementById("cloze-spell-status");
+        stEl.style.color = "#6E7781";
+        stEl.textContent = isTouchDevice() ? "轻触上方字母槽唤起键盘拼写" : "";
+        resetSpellProxy("cloze-mobile-input");
         clozeSpeller.load(w.af || w.w);
       }
     }
@@ -3640,10 +3679,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       const st = document.getElementById("dict-live-status");
       st.style.color = "#6E7781";
-      st.textContent = "直接键入字母开始拼写 · 按 Shift 重播发音";
+      st.textContent = isTouchDevice()
+        ? "轻触上方字母槽唤起键盘拼写 · 点喇叭重播发音"
+        : "直接键入字母开始拼写 · 按 Shift 重播发音";
       document.getElementById("dict-meaning-bar").classList.add("hidden");
       document.getElementById("dict-next-wrap").classList.add("hidden");
 
+      resetSpellProxy("dict-mobile-input");
       dictSpeller.load(targetWord);
 
       if (activeTab === "dictation" && shouldAutoPlay && document.getElementById("dict-autoplay").checked) {
@@ -3933,6 +3975,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     // TAB SWITCHING
     function switchTab(tab) {
       stopSpeech();
+      blurSpellProxies();
       clozeSpeller.cancelTimers();
       dictSpeller.cancelTimers();
       if (tab !== "flashcard") {
@@ -4160,6 +4203,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     document.getElementById("btn-dict-next").addEventListener("click", e => {
       e.currentTarget.blur();
       pickNextDictation(true);
+      if (isTouchDevice()) focusSpellProxy("dict-mobile-input");
     });
     document.getElementById("btn-dict-learn").addEventListener("click", e => {
       e.currentTarget.blur();
@@ -4412,6 +4456,160 @@ Check your Browserslist config to be sure that your targets are set up correctly
         msg.textContent = "未检测到可导入的新词（已存在词库中或格式有误）。";
       }
     });
+
+    // Mobile / Tablet Soft-Keyboard Input Proxy for Letter Slots
+    const spellProxies = {};
+
+    function isTouchDevice() {
+      try {
+        return Boolean(
+          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+          ("ontouchstart" in window) ||
+          (navigator.maxTouchPoints > 0)
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetSpellProxy(inputId) {
+      const p = spellProxies[inputId];
+      if (p) {
+        p.reset();
+        return;
+      }
+      const el = document.getElementById(inputId);
+      if (el) el.value = "";
+    }
+
+    function focusSpellProxy(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      try {
+        el.focus({ preventScroll: true });
+      } catch (e) {
+        try { el.focus(); } catch (err) {}
+      }
+    }
+
+    function blurSpellProxies() {
+      Object.keys(spellProxies).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (document.activeElement === el) el.blur();
+          spellProxies[id].reset();
+        }
+      });
+    }
+
+    function bindSpellProxy(inputId, mode, speller) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      let prevVal = "";
+
+      const reset = () => {
+        prevVal = "";
+        if (input.value) input.value = "";
+      };
+      spellProxies[inputId] = { reset };
+
+      const advanceIfDictCompleted = () => {
+        if (mode === "dictation" && speller.isCompleted()) {
+          pickNextDictation(true);
+          focusSpellProxy(inputId);
+          return true;
+        }
+        return false;
+      };
+
+      input.addEventListener("keydown", e => {
+        if (!checkinModal.classList.contains("hidden")) {
+          if (e.key === "Escape") checkinModal.classList.add("hidden");
+          return;
+        }
+        if (e.key === "Enter" || e.keyCode === 13) {
+          if (!e.repeat && advanceIfDictCompleted()) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          return;
+        }
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          blurSpellProxies();
+          if (mode === "dictation") jumpToLearnWord(currentDict, "dictation");
+          else jumpToLearnWord(currentCloze, "cloze");
+          return;
+        }
+        if (e.key === "Shift" && !e.repeat) {
+          e.stopPropagation();
+          if (mode === "dictation") playDictationAudio(false);
+          else if (currentCloze) speak(currentCloze.w, dictSpeed);
+          return;
+        }
+        if (e.key === "Tab") {
+          e.preventDefault();
+          e.stopPropagation();
+          speller.hintCurrent();
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (mode === "dictation") pickNextDictation(true);
+          else { clozeSpeller.cancelTimers(); pickNextCloze(); }
+          return;
+        }
+      });
+
+      input.addEventListener("beforeinput", e => {
+        if (e.inputType === "insertLineBreak") {
+          if (advanceIfDictCompleted()) {
+            e.preventDefault();
+          }
+        }
+      });
+
+      input.addEventListener("input", e => {
+        const val = input.value || "";
+        let added = "";
+        if (prevVal && val.startsWith(prevVal)) {
+          added = val.slice(prevVal.length);
+        } else if (val.length > prevVal.length) {
+          let k = 0;
+          while (k < prevVal.length && k < val.length && prevVal[k] === val[k]) k++;
+          added = val.slice(k);
+        } else if (e.data && typeof e.data === "string" && val.length >= prevVal.length) {
+          added = e.data;
+        }
+        prevVal = val;
+
+        const letters = added.match(/[a-zA-Z]/g);
+        if (letters) {
+          for (let i = 0; i < letters.length; i++) {
+            if (speller.isCompleted()) break;
+            speller.handleLetter(letters[i]);
+          }
+        }
+
+        // Clear immediately when not inside an Android/IME composition, or once the word is completed
+        if (!e.isComposing || speller.isCompleted()) {
+          reset();
+        }
+      });
+
+      input.addEventListener("compositionend", () => {
+        reset();
+      });
+
+      input.addEventListener("blur", () => {
+        reset();
+      });
+    }
+
+    bindSpellProxy("dict-mobile-input", "dictation", dictSpeller);
+    bindSpellProxy("cloze-mobile-input", "cloze", clozeSpeller);
 
     // Global Keyboard Listener (Qwerty-Learner Real-time Typing + Flashcard Shortcuts)
     function isTypingInTextField() {
