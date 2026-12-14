@@ -608,6 +608,140 @@ Check your Browserslist config to be sure that your targets are set up correctly
       text-decoration-color: rgba(45, 90, 76, 0.45);
       text-underline-offset: 3px;
     }
+
+    /* Confusable Words Vertical Bracket Board */
+    .conf-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      border: 1.5px solid transparent;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .conf-card.conf-drop-active {
+      border-color: #2D5A4C;
+      background-color: #F7FBF9;
+      box-shadow: 0 6px 28px rgba(45, 90, 76, 0.12);
+    }
+    .conf-drop-new {
+      border: 1.5px dashed #D6D3CA;
+      border-radius: 16px;
+      background-color: #FAF9F5;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+    .conf-drop-new.conf-drop-active {
+      border-color: #2D5A4C;
+      background-color: #EDF4F1;
+      color: #2D5A4C;
+    }
+    .conf-bracket-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .conf-brace-svg {
+      width: 22px;
+      min-height: 54px;
+      flex-shrink: 0;
+      color: #2D5A4C;
+      opacity: 0.78;
+    }
+    .conf-word-row {
+      border-radius: 12px;
+      background-color: #FAF9F5;
+      border: 1.5px solid transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .conf-word-row:hover {
+      background-color: #F4F2EC;
+    }
+    .conf-word-row.conf-dragging {
+      opacity: 0.45;
+    }
+    .conf-word-row.conf-row-over {
+      border-color: #2D5A4C;
+      background-color: #EDF4F1;
+    }
+    .conf-drag-handle {
+      cursor: grab;
+      color: #B0AEA6;
+      user-select: none;
+      line-height: 1;
+      padding: 2px 3px;
+    }
+    .conf-drag-handle:active {
+      cursor: grabbing;
+    }
+    .conf-diff {
+      background-color: #FAF0D7;
+      color: #9A5B13;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .conf-cn-masked {
+      color: transparent !important;
+      background-color: #ECEAE3;
+      border-radius: 6px;
+      user-select: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .conf-cn-masked:hover,
+    .conf-cn-masked.conf-cn-revealed {
+      color: #6E7781 !important;
+      background-color: transparent;
+    }
+    .conf-ac-wrap {
+      position: relative;
+    }
+    .conf-ac-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 30;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ECEAE3;
+      overflow: hidden;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .conf-ac-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      transition: background-color 0.12s ease;
+    }
+    .conf-ac-item:hover {
+      background-color: #EDF4F1;
+    }
+    .conf-sim-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background-color: #F3F2EC;
+      color: #4B5563;
+      font-size: 11.5px;
+      border: none;
+      cursor: grab;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .conf-sim-pill:hover {
+      background-color: #EDF4F1;
+      color: #2D5A4C;
+    }
   </style>
 </head>
 <body class="m-0 p-0">
@@ -664,6 +798,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
           </button>
           <button data-tab="upgrade" data-active="false" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm cursor-pointer">
             替换与同根网
+          </button>
+          <button data-tab="confusable" data-active="false" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm cursor-pointer">
+            形近易混词
           </button>
           <button data-tab="corpus" data-active="false" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm cursor-pointer">
             全词库与导出
@@ -729,6 +866,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <input id="toggle-autoread" type="checkbox" checked="" class="accent-[#2D5A4C]">
               <span>自动朗读</span>
             </label>
+            <button id="btn-fc-add-conf" title="把当前单词一键收入「形近易混词」大括号对比本" class="soft-btn px-3 py-1.5 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer">
+              + 易混组
+            </button>
             <button id="btn-pronounce" class="soft-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
               朗读 (P)
             </button>
@@ -2101,6 +2241,75 @@ Check your Browserslist config to be sure that your targets are set up correctly
       </article>
     </section>
 
+    <!-- TAB 6: CONFUSABLE WORDS VERTICAL BRACKET BOARD -->
+    <section id="panel-confusable" class="hidden space-y-5">
+      <!-- Top Header & Controls -->
+      <article class="reading-card p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 hairline-b">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-base sm:text-lg font-bold text-[#1F2328]">形近易混词 · 大括号对比板</h2>
+              <span id="conf-group-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C] tabular-nums">0 组</span>
+            </div>
+            <p class="text-xs text-[#6E7781] mt-1">自动标出差异字母与形近推荐；支持直接拖拽单词跨组归类、调整顺序或拖入新建区域。</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input id="conf-search" type="text" placeholder="搜索易混词或标签..." class="soft-input w-40 sm:w-44 px-3 py-1.5 text-xs">
+            <button id="btn-conf-mask" type="button" class="soft-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="隐藏中文释义进行考前自测">
+              遮义自测
+            </button>
+            <button id="btn-conf-new-toggle" type="button" class="primary-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
+              + 新建大括号组
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Stage Tray (words sent from Flashcard / Lookup Modal, draggable into any bracket group) -->
+        <div id="conf-tray" class="hidden p-4 rounded-2xl bg-[#EDF4F1]/65 space-y-2.5 card-reveal">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-xs font-medium text-[#2D5A4C]">
+              待归类单词 <span class="text-[#6E7781] font-normal">（拖到下方任意大括号组，或点击直接新建一组）</span>
+            </div>
+            <button id="btn-conf-clear-tray" type="button" class="text-xs text-[#6E7781] hover:text-[#1F2328] bg-transparent border-0 cursor-pointer">
+              清空暂存
+            </button>
+          </div>
+          <div id="conf-tray-items" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Inline New Group Creator (collapsible) -->
+        <div id="conf-new-box" class="hidden p-4 sm:p-5 rounded-2xl bg-[#F9F8F4] space-y-3 card-reveal">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#1F2328]">新建形近词大括号组</span>
+            <button id="btn-conf-new-cancel" type="button" class="text-xs text-[#6E7781] hover:text-[#1F2328] bg-transparent border-0 cursor-pointer">收起</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="conf-new-title" type="text" placeholder="括号标签（可选，如 ad-pt / 一字之差）" class="soft-input px-3.5 py-2 text-xs">
+            <div class="conf-ac-wrap">
+              <input id="conf-new-word" type="text" autocomplete="off" placeholder="首个英文单词（自动联想释义）..." class="soft-input w-full px-3.5 py-2 text-xs">
+              <div id="conf-new-ac" class="conf-ac-list hidden"></div>
+            </div>
+            <input id="conf-new-cn" type="text" placeholder="中文释义（已自动填充，可修改）" class="soft-input px-3.5 py-2 text-xs">
+          </div>
+          <div id="conf-new-similar" class="hidden flex items-center flex-wrap gap-1.5 text-xs"></div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span id="conf-new-msg" class="text-xs text-[#6E7781]">输入英文单词后可点下方形近词一起收进同一组</span>
+            <button id="btn-conf-create" type="button" class="primary-btn px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer shrink-0">
+              创建大括号组
+            </button>
+          </div>
+        </div>
+
+        <!-- Drag-here-to-create Drop Zone -->
+        <div id="conf-drop-new" class="conf-drop-new px-4 py-3 text-center text-xs text-[#6E7781]">
+          将任意单词卡片或形近词胶囊拖拽到这里，即可快速拆出一个新的大括号组
+        </div>
+      </article>
+
+      <!-- Bracket Cards Grid -->
+      <div id="conf-groups-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
   </div>
 
   <!-- DAILY CHECK-IN MODAL (Minimalist Notion / Apple Books Sheet) -->
@@ -2252,11 +2461,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <div id="wl-phrase-words" class="flex flex-wrap gap-1.5 pt-0.5"></div>
       </div>
 
-      <div id="wl-jump-wrap" class="hidden pt-3 hairline-t flex items-center justify-between gap-2">
-        <span class="text-xs text-[#6E7781]">该词已收录在六级核心词库</span>
-        <button id="btn-wl-jump" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 transition cursor-pointer border-0">
-          去精研此词 →
+      <div id="wl-footer-actions" class="pt-3 hairline-t flex items-center justify-between gap-2 flex-wrap">
+        <button id="btn-wl-add-conf" type="button" class="soft-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer">
+          + 记入形近易混组
         </button>
+        <div id="wl-jump-wrap" class="hidden flex items-center gap-2">
+          <button id="btn-wl-jump" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 transition cursor-pointer border-0">
+            去精研此词 →
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2500,14 +2713,84 @@ Check your Browserslist config to be sure that your targets are set up correctly
     const STORAGE_KEY = "cet6_550_studio_v2_github";
     const LEGACY_STORAGE_KEY = "cet6_550_studio_v1";
 
+    const DEFAULT_CONFUSABLE_GROUPS = [
+      {
+        id: "conf_starter_adapt",
+        title: "ad-pt 一字之差",
+        items: [
+          { w: "adapt", cn: "v. 适应；改编" },
+          { w: "adopt", cn: "v. 采纳；收养" },
+          { w: "adept", cn: "adj. 熟练的；内行的" }
+        ]
+      },
+      {
+        id: "conf_starter_serve",
+        title: "-serve 词根辨析",
+        items: [
+          { w: "preserve", cn: "v. 保存，保护" },
+          { w: "reserve", cn: "v. 预订；保留；n. 储备" },
+          { w: "deserve", cn: "v. 值得；应受" },
+          { w: "conserve", cn: "v. 节约；保护（资源）" }
+        ]
+      },
+      {
+        id: "conf_starter_compl",
+        title: "compl-ment 形近",
+        items: [
+          { w: "complement", cn: "v./n. 补充；补足物" },
+          { w: "compliment", cn: "v./n. 赞美；恭维" }
+        ]
+      },
+      {
+        id: "conf_starter_spective",
+        title: "p-spective 词缀",
+        items: [
+          { w: "perspective", cn: "n. 视角；观点；透视法" },
+          { w: "prospective", cn: "adj. 预期的；未来的；潜在的" }
+        ]
+      }
+    ];
+
+    function cloneDefaultConfusableGroups() {
+      return DEFAULT_CONFUSABLE_GROUPS.map(g => ({
+        id: g.id,
+        title: g.title,
+        items: g.items.map(it => ({ w: it.w, cn: it.cn }))
+      }));
+    }
+
+    function sanitizeConfusableGroups(rawList) {
+      if (!Array.isArray(rawList)) return null;
+      return rawList
+        .filter(g => g && typeof g === "object")
+        .map((g, idx) => {
+          const items = [];
+          const seen = new Set();
+          (Array.isArray(g.items) ? g.items : []).forEach(it => {
+            const word = String(it && it.w || "").trim();
+            if (!word) return;
+            const low = word.toLowerCase();
+            if (seen.has(low)) return;
+            seen.add(low);
+            items.push({ w: word, cn: String(it.cn || "").trim() });
+          });
+          return {
+            id: String(g.id || `conf_${Date.now()}_${idx}`),
+            title: String(g.title || "形近易混").trim(),
+            items
+          };
+        });
+    }
+
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, dictProgress: {}, customWords: [], streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
         dictProgress: (raw.dictProgress && typeof raw.dictProgress === "object") ? raw.dictProgress : {},
         customWords: Array.isArray(raw.customWords) ? raw.customWords : [],
+        confusableGroups: sanitizeConfusableGroups(raw.confusableGroups),
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
         dailyLog: (raw.dailyLog && typeof raw.dailyLog === "object") ? raw.dailyLog : {},
@@ -2534,6 +2817,31 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return merged;
     }
 
+    function mergeConfusableGroups(listA, listB) {
+      if (listA === null && listB === null) return null;
+      if (listA !== null && listB === null) return listA;
+      if (listA === null && listB !== null) return listB;
+      const byId = new Map();
+      const order = [];
+      [...listA, ...listB].forEach(g => {
+        if (!byId.has(g.id)) {
+          byId.set(g.id, { id: g.id, title: g.title, items: g.items.map(it => ({ ...it })) });
+          order.push(g.id);
+        } else {
+          const existing = byId.get(g.id);
+          const seen = new Set(existing.items.map(it => it.w.toLowerCase()));
+          g.items.forEach(it => {
+            const low = it.w.toLowerCase();
+            if (!seen.has(low)) {
+              seen.add(low);
+              existing.items.push({ ...it });
+            }
+          });
+        }
+      });
+      return order.map(id => byId.get(id));
+    }
+
     function mergeAppStates(primaryRaw, secondaryRaw) {
       const a = normalizeState(primaryRaw);
       const b = normalizeState(secondaryRaw);
@@ -2541,6 +2849,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       // Merge flashcard & dictation word progress independently (keep richer history / higher mastery)
       const progress = mergeProgressMaps(a.progress, b.progress);
       const dictProgress = mergeProgressMaps(a.dictProgress, b.dictProgress);
+      const confusableGroups = mergeConfusableGroups(a.confusableGroups, b.confusableGroups);
 
       // Merge daily check-in logs (union masteredIds per day)
       const dailyLog = {};
@@ -2576,6 +2885,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         progress,
         dictProgress,
         customWords,
+        confusableGroups,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
         dailyLog,
@@ -2598,6 +2908,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = mergeAppStates(JSON.parse(raw), state);
       } catch (e) {}
+      if (!Array.isArray(state.confusableGroups)) {
+        state.confusableGroups = cloneDefaultConfusableGroups();
+      }
       return state;
     }
     function saveState() {
@@ -4475,14 +4788,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       // Reset view state to clean Flashcard landing
-      ["flashcard", "cloze", "dictation", "upgrade", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "corpus"].forEach(t => {
         const panel = clone.querySelector(`#panel-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== "flashcard");
       });
       clone.querySelectorAll(".tab-btn").forEach(b => {
         b.setAttribute("data-active", String(b.getAttribute("data-tab") === "flashcard"));
       });
-      ["#checkin-modal", "#word-lookup-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -4532,7 +4845,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.dataset.active = String(btn.dataset.tab === tab);
       });
-      ["flashcard", "cloze", "dictation", "upgrade", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "corpus"].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
       });
       // Refresh scope pills, unit counters, and progress bar for the active round (Flashcard vs Dictation)
@@ -4552,6 +4865,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         renderCloze();
       }
       if (tab === "upgrade") renderUpgradeMatrix();
+      if (tab === "confusable") renderConfusableBoard();
       if (tab === "corpus") renderCorpusList();
     }
 
@@ -5383,12 +5697,888 @@ Check your Browserslist config to be sure that your targets are set up correctly
       closeWordLookup();
       currentCard = target;
       cardRevealed = true;
+      switchTab("flashcard");
       renderFlashcard();
       if (isAutoReadOn()) speak(target.w);
+    });
+    document.getElementById("btn-wl-add-conf").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const w = (activeLookupSpeakText || "").trim();
+      const cn = (document.getElementById("wl-cn").textContent || "").trim();
+      closeWordLookup();
+      if (w) stageConfusableWord(w, cn);
+    });
+    document.getElementById("btn-fc-add-conf").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (!currentCard) return;
+      stageConfusableWord(currentCard.w, currentCard.cn || "");
     });
     document.getElementById("btn-close-lookup").addEventListener("click", closeWordLookup);
     wordLookupModal.addEventListener("click", e => {
       if (e.target === wordLookupModal) closeWordLookup();
+    });
+
+    // TAB 6: CONFUSABLE WORDS VERTICAL BRACKET BOARD
+    let confMaskMode = false;
+    let confTray = []; // [{ w, cn }] staged from Flashcard / Lookup Modal
+    let confDragPayload = null;
+    let confNewExtraItems = []; // extra similar words picked while creating a new group
+    let confSearchPoolCache = null;
+
+    function getConfusableSearchPool() {
+      if (confSearchPoolCache && confSearchPoolCache._customCount === (appState.customWords || []).length) {
+        return confSearchPoolCache;
+      }
+      const seen = new Set();
+      const list = [];
+      const push = (w, cn, priority) => {
+        const word = String(w || "").trim();
+        if (!word) return;
+        const low = word.toLowerCase();
+        if (seen.has(low)) return;
+        seen.add(low);
+        list.push({ w: word, low, cn: String(cn || "").trim(), priority });
+      };
+      (appState.customWords || []).forEach(cw => push(cw.w, cw.cn, 0));
+      BUILTIN_WORDS.forEach(w => push(w.w, w.cn, 1));
+      OFFLINE_WORD_INDEX.relCnMap.forEach((cn, low) => push(low, cn, 2));
+      Object.keys(COLLOCATION_MINI_GLOSSARY).forEach(low => push(low, COLLOCATION_MINI_GLOSSARY[low], 3));
+      list._customCount = (appState.customWords || []).length;
+      confSearchPoolCache = list;
+      return list;
+    }
+
+    function resolveConfusableCn(word, fallbackCn = "") {
+      if (fallbackCn && fallbackCn.trim()) return fallbackCn.trim();
+      const info = lookupOfflineWord(word);
+      return info.cn || "";
+    }
+
+    function searchConfusableAutocomplete(query, limit = 6) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return [];
+      const pool = getConfusableSearchPool();
+      const prefixHits = [];
+      const subHits = [];
+      for (let i = 0; i < pool.length; i++) {
+        const item = pool[i];
+        if (item.low === q) {
+          prefixHits.unshift(item);
+        } else if (item.low.startsWith(q)) {
+          prefixHits.push(item);
+        } else if (item.low.includes(q) || item.cn.toLowerCase().includes(q)) {
+          subHits.push(item);
+        }
+      }
+      prefixHits.sort((a, b) => (a.low === q ? -1 : b.low === q ? 1 : (a.priority - b.priority) || (a.low.length - b.low.length)));
+      subHits.sort((a, b) => (a.priority - b.priority) || (a.low.length - b.low.length));
+      return [...prefixHits, ...subHits].slice(0, limit);
+    }
+
+    // Bounded Levenshtein edit distance for offline similar-word recommendations
+    function boundedLevenshtein(a, b, maxDist = 3) {
+      const m = a.length, n = b.length;
+      if (Math.abs(m - n) > maxDist) return maxDist + 1;
+      let prev = new Array(n + 1);
+      let curr = new Array(n + 1);
+      for (let j = 0; j <= n; j++) prev[j] = j;
+      for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        let rowMin = i;
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          const v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          curr[j] = v;
+          if (v < rowMin) rowMin = v;
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+        const tmp = prev; prev = curr; curr = tmp;
+      }
+      return prev[n];
+    }
+
+    function commonPrefixLen(a, b) {
+      let i = 0;
+      const lim = Math.min(a.length, b.length);
+      while (i < lim && a[i] === b[i]) i++;
+      return i;
+    }
+
+    function commonSuffixLen(a, b) {
+      let i = 0;
+      const lim = Math.min(a.length, b.length);
+      while (i < lim && a[a.length - 1 - i] === b[b.length - 1 - i]) i++;
+      return i;
+    }
+
+    function findSimilarWords(seedWords, limit = 5) {
+      const seeds = (seedWords || []).map(w => String(w || "").trim().toLowerCase()).filter(w => w.length >= 3 && /^[a-z-]+$/.test(w));
+      if (!seeds.length) return [];
+      const exclude = new Set(seeds);
+      const pool = getConfusableSearchPool();
+      const scored = [];
+      for (let i = 0; i < pool.length; i++) {
+        const cand = pool[i];
+        if (cand.low.length < 3 || !/^[a-z-]+$/.test(cand.low) || exclude.has(cand.low)) continue;
+        let bestScore = Infinity;
+        for (let s = 0; s < seeds.length; s++) {
+          const sw = seeds[s];
+          const maxD = sw.length <= 4 ? 1 : (sw.length <= 7 ? 2 : 3);
+          const d = boundedLevenshtein(sw, cand.low, maxD);
+          if (d <= maxD) {
+            const pre = commonPrefixLen(sw, cand.low);
+            const suf = commonSuffixLen(sw, cand.low);
+            const score = d * 10 - Math.min(4, pre) * 1.4 - Math.min(5, suf) * 1.6 + cand.priority * 0.6;
+            if (score < bestScore) bestScore = score;
+          }
+        }
+        if (bestScore < Infinity) {
+          scored.push({ w: cand.w, cn: cand.cn, score: bestScore });
+        }
+      }
+      scored.sort((a, b) => a.score - b.score);
+      return scored.slice(0, limit);
+    }
+
+    // Multi-word LCS Diff Highlighting (e.g. adapt / adopt / adept -> ad[a]pt / ad[o]pt / ad[e]pt)
+    function lcsString(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      let out = "", i = 0, j = 0;
+      while (i < m && j < n) {
+        if (a[i] === b[j]) { out += a[i]; i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+        else j++;
+      }
+      return out;
+    }
+
+    function computeAnchorMatchMask(wordLower, common) {
+      const m = wordLower.length, n = common.length;
+      const mask = new Array(m).fill(false);
+      // Match shared prefix and suffix first for maximally natural visual alignment (e.g. preserve / reserve)
+      let p = 0;
+      while (p < m && p < n && wordLower[p] === common[p]) {
+        mask[p] = true;
+        p++;
+      }
+      let sWord = m - 1, sCom = n - 1;
+      while (sWord >= p && sCom >= p && wordLower[sWord] === common[sCom]) {
+        mask[sWord] = true;
+        sWord--;
+        sCom--;
+      }
+      // Align any remaining middle common characters left-to-right
+      let ci = p;
+      for (let wi = p; wi <= sWord && ci <= sCom; wi++) {
+        if (wordLower[wi] === common[ci]) {
+          mask[wi] = true;
+          ci++;
+        }
+      }
+      return mask;
+    }
+
+    function renderDiffHighlightedWord(word, groupWords) {
+      const clean = String(word || "");
+      const low = clean.toLowerCase();
+      const siblings = (groupWords || []).map(w => String(w || "").toLowerCase()).filter(Boolean);
+      if (siblings.length < 2) return escapeHtml(clean);
+
+      let common = siblings.reduce((acc, w) => lcsString(acc, w));
+      if (common.length < 2) {
+        let best = "";
+        siblings.forEach(sw => {
+          if (sw === low) return;
+          const c = lcsString(low, sw);
+          if (c.length > best.length) best = c;
+        });
+        common = best;
+      }
+      if (common.length < 2 || common.length >= low.length) {
+        return escapeHtml(clean);
+      }
+
+      const mask = computeAnchorMatchMask(low, common);
+      let html = "";
+      let diffBuf = "";
+      const flushDiff = () => {
+        if (!diffBuf) return;
+        html += `<span class="conf-diff">${escapeHtml(diffBuf)}</span>`;
+        diffBuf = "";
+      };
+      for (let i = 0; i < clean.length; i++) {
+        if (mask[i]) {
+          flushDiff();
+          html += escapeHtml(clean[i]);
+        } else {
+          diffBuf += clean[i];
+        }
+      }
+      flushDiff();
+      return html;
+    }
+
+    function ensureConfusableGroups() {
+      if (!Array.isArray(appState.confusableGroups)) {
+        appState.confusableGroups = cloneDefaultConfusableGroups();
+      }
+      return appState.confusableGroups;
+    }
+
+    function addWordToConfusableGroup(groupId, word, cn = "", insertAtIndex = -1) {
+      const cleanW = String(word || "").trim();
+      if (!cleanW) return false;
+      const groups = ensureConfusableGroups();
+      const g = groups.find(x => x.id === groupId);
+      if (!g) return false;
+      const low = cleanW.toLowerCase();
+      if (g.items.some(it => it.w.toLowerCase() === low)) return false;
+      const entry = { w: cleanW, cn: resolveConfusableCn(cleanW, cn) };
+      if (insertAtIndex >= 0 && insertAtIndex <= g.items.length) {
+        g.items.splice(insertAtIndex, 0, entry);
+      } else {
+        g.items.push(entry);
+      }
+      saveState();
+      return true;
+    }
+
+    function createConfusableGroup(title, initialItems = []) {
+      const groups = ensureConfusableGroups();
+      const items = [];
+      const seen = new Set();
+      initialItems.forEach(it => {
+        const w = String(it && it.w || "").trim();
+        if (!w || seen.has(w.toLowerCase())) return;
+        seen.add(w.toLowerCase());
+        items.push({ w, cn: resolveConfusableCn(w, it.cn) });
+      });
+      const cleanTitle = String(title || "").trim() || (items[0] ? `${items[0].w} 形近组` : "新建易混组");
+      const newGroup = {
+        id: `conf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: cleanTitle,
+        items
+      };
+      groups.unshift(newGroup);
+      saveState();
+      return newGroup;
+    }
+
+    function removeFromTray(word) {
+      const low = String(word || "").toLowerCase();
+      confTray = confTray.filter(t => t.w.toLowerCase() !== low);
+    }
+
+    function stageConfusableWord(word, cn = "") {
+      const cleanW = String(word || "").trim();
+      if (!cleanW) return;
+      const low = cleanW.toLowerCase();
+      if (!confTray.some(t => t.w.toLowerCase() === low)) {
+        confTray.unshift({ w: cleanW, cn: resolveConfusableCn(cleanW, cn) });
+      }
+      switchTab("confusable");
+    }
+
+    function renderConfusableTray() {
+      const trayEl = document.getElementById("conf-tray");
+      const itemsEl = document.getElementById("conf-tray-items");
+      if (!trayEl || !itemsEl) return;
+      if (!confTray.length) {
+        trayEl.classList.add("hidden");
+        itemsEl.innerHTML = "";
+        return;
+      }
+      trayEl.classList.remove("hidden");
+      itemsEl.innerHTML = confTray.map(item => `
+        <div draggable="true" data-tray-word="${escapeHtml(item.w)}" data-tray-cn="${escapeHtml(item.cn)}"
+          class="conf-tray-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-xs shadow-sm cursor-grab">
+          <span class="text-[#B0AEA6]">⋮⋮</span>
+          <span class="font-editorial font-semibold text-sm text-[#1F2328]">${escapeHtml(item.w)}</span>
+          <span class="text-[#6E7781] max-w-[140px] truncate">${escapeHtml(item.cn || "")}</span>
+          <button type="button" data-tray-new="${escapeHtml(item.w)}" class="px-2 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C] font-medium border-0 cursor-pointer hover:opacity-85">新建一组</button>
+          <button type="button" data-tray-rm="${escapeHtml(item.w)}" class="text-[#8C959F] hover:text-[#B9382C] bg-transparent border-0 cursor-pointer px-0.5">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function handleConfusableDrop(targetGroupId, targetIndex = -1) {
+      if (!confDragPayload) return;
+      const payload = confDragPayload;
+      confDragPayload = null;
+      const groups = ensureConfusableGroups();
+
+      if (targetGroupId === "__NEW__") {
+        const created = createConfusableGroup(`${payload.w} 形近组`, [{ w: payload.w, cn: payload.cn }]);
+        if (payload.kind === "group-item") {
+          const src = groups.find(g => g.id === payload.fromGroupId);
+          if (src && src.id !== created.id) {
+            src.items.splice(payload.fromIndex, 1);
+            if (!src.items.length) {
+              const si = groups.indexOf(src);
+              if (si >= 0) groups.splice(si, 1);
+            }
+          }
+        } else if (payload.kind === "tray-item") {
+          removeFromTray(payload.w);
+        }
+        saveState();
+        renderConfusableBoard();
+        return;
+      }
+
+      const dst = groups.find(g => g.id === targetGroupId);
+      if (!dst) return;
+
+      if (payload.kind === "group-item" && payload.fromGroupId === targetGroupId) {
+        // Reorder within the same bracket group
+        const fromIdx = payload.fromIndex;
+        if (fromIdx < 0 || fromIdx >= dst.items.length) return;
+        const [moved] = dst.items.splice(fromIdx, 1);
+        let insIdx = targetIndex < 0 ? dst.items.length : targetIndex;
+        if (fromIdx < insIdx) insIdx--;
+        dst.items.splice(Math.max(0, Math.min(dst.items.length, insIdx)), 0, moved);
+        saveState();
+        renderConfusableBoard();
+        return;
+      }
+
+      // Move from another group, or drop from tray / similar-word pill
+      const added = addWordToConfusableGroup(targetGroupId, payload.w, payload.cn, targetIndex);
+      if (added) {
+        if (payload.kind === "group-item") {
+          const src = groups.find(g => g.id === payload.fromGroupId);
+          if (src) {
+            src.items.splice(payload.fromIndex, 1);
+            if (!src.items.length) {
+              const si = groups.indexOf(src);
+              if (si >= 0) groups.splice(si, 1);
+            }
+          }
+        } else if (payload.kind === "tray-item") {
+          removeFromTray(payload.w);
+        }
+        saveState();
+      }
+      renderConfusableBoard();
+    }
+
+    function renderConfusableBoard() {
+      const groups = ensureConfusableGroups();
+      const q = (document.getElementById("conf-search").value || "").trim().toLowerCase();
+      document.getElementById("conf-group-count").textContent = `${groups.length} 组`;
+
+      const maskBtn = document.getElementById("btn-conf-mask");
+      if (maskBtn) {
+        maskBtn.textContent = confMaskMode ? "显示全部释义" : "遮义自测";
+        maskBtn.style.color = confMaskMode ? "#2D5A4C" : "#1F2328";
+        maskBtn.style.backgroundColor = confMaskMode ? "#EDF4F1" : "#F3F2EC";
+      }
+
+      renderConfusableTray();
+
+      const filtered = q
+        ? groups.filter(g =>
+            g.title.toLowerCase().includes(q) ||
+            g.items.some(it => it.w.toLowerCase().includes(q) || (it.cn || "").toLowerCase().includes(q))
+          )
+        : groups;
+
+      const grid = document.getElementById("conf-groups-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full reading-card p-10 text-center space-y-2">
+            <div class="text-sm font-medium text-[#1F2328]">${q ? "未找到匹配的形近易混词组" : "还没有形近易混词组"}</div>
+            <div class="text-xs text-[#6E7781]">点击右上角「+ 新建大括号组」，或在闪卡精研中点击「+ 易混组」随手收录易混词。</div>
+          </div>
+        `;
+        return;
+      }
+
+      const braceSvg = `
+        <svg class="conf-brace-svg" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M22,2 C12,2 13,12 13,26 L13,38 C13,46 8,50 2,50 C8,50 13,54 13,62 L13,74 C13,88 12,98 22,98"
+            fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      `;
+
+      grid.innerHTML = filtered.map(g => {
+        const groupWords = g.items.map(it => it.w);
+        const simWords = findSimilarWords(groupWords, 5);
+        const rowsHtml = g.items.length
+          ? g.items.map((it, idx) => {
+              const info = lookupOfflineWord(it.w);
+              const cnDisplay = it.cn || info.cn || "点击右侧编辑或查词";
+              const isUK = document.getElementById("toggle-accent").checked;
+              const ipa = (isUK && info.uk) ? info.uk : (info.ipa || "");
+              return `
+                <div draggable="true" data-gid="${escapeHtml(g.id)}" data-idx="${idx}" data-word="${escapeHtml(it.w)}" data-cn="${escapeHtml(cnDisplay)}"
+                  class="conf-word-row px-3 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="conf-drag-handle text-xs shrink-0" title="拖动排序或拖入其他大括号组">⋮⋮</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline gap-2 flex-wrap">
+                        <button type="button" data-conf-lookup="${escapeHtml(it.w)}" data-conf-cn="${escapeHtml(cnDisplay)}"
+                          class="font-editorial text-lg font-semibold text-[#1F2328] hover:text-[#2D5A4C] transition bg-transparent border-0 p-0 cursor-pointer text-left">
+                          ${renderDiffHighlightedWord(it.w, groupWords)}
+                        </button>
+                        ${ipa ? `<span class="text-[11px] font-mono text-[#8C959F]">${escapeHtml(ipa)}</span>` : ""}
+                      </div>
+                      <div class="conf-item-cn text-xs text-[#6E7781] leading-snug mt-0.5 ${confMaskMode ? "conf-cn-masked inline-block px-1.5" : ""}" title="${confMaskMode ? "点击揭晓释义" : ""}">
+                        ${escapeHtml(cnDisplay)}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-conf-speak="${escapeHtml(it.w)}" class="soft-btn w-7 h-7 rounded-full inline-flex items-center justify-center text-[#2D5A4C] cursor-pointer" title="朗读 ${escapeHtml(it.w)}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    </button>
+                    <button type="button" data-conf-del-item="${idx}" data-gid="${escapeHtml(g.id)}" class="w-6 h-6 rounded-full text-xs text-[#8C959F] hover:text-[#B9382C] hover:bg-[#FCF2F1] bg-transparent border-0 cursor-pointer" title="移出此组">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="py-4 px-3 text-xs text-[#8C959F] text-center">暂无词条，可在下方添加或直接拖入单词</div>`;
+
+        const trayQuickBtn = confTray.length
+          ? `<button type="button" data-conf-drop-tray="${escapeHtml(g.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 border-0 cursor-pointer">+ 放入「${escapeHtml(confTray[0].w)}」</button>`
+          : "";
+
+        const simHtml = simWords.length
+          ? `
+            <div class="flex items-center flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] text-[#8C959F]">形近推荐：</span>
+              ${simWords.map(sw => `
+                <button type="button" draggable="true" class="conf-sim-pill" data-sim-gid="${escapeHtml(g.id)}" data-sim-word="${escapeHtml(sw.w)}" data-sim-cn="${escapeHtml(sw.cn)}" title="点击或拖入此大括号组：${escapeHtml(sw.cn)}">
+                  <span class="font-medium">+ ${escapeHtml(sw.w)}</span>
+                </button>
+              `).join("")}
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="conf-card p-5 sm:p-6 space-y-4 flex flex-col justify-between" data-group-id="${escapeHtml(g.id)}">
+            <div class="space-y-4">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <button type="button" data-conf-rename="${escapeHtml(g.id)}" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EDF4F1] text-[#2D5A4C] border-0 cursor-pointer hover:opacity-85 truncate max-w-[200px]" title="点击修改括号标签">
+                    ${escapeHtml(g.title)}
+                  </button>
+                  <span class="text-[11px] text-[#8C959F] tabular-nums">${g.items.length} 词</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${trayQuickBtn}
+                  <button type="button" data-conf-del-group="${escapeHtml(g.id)}" class="text-xs text-[#8C959F] hover:text-[#B9382C] bg-transparent border-0 cursor-pointer px-1.5 py-0.5" title="删除整个大括号组">删除</button>
+                </div>
+              </div>
+
+              <!-- Vertical Curly Brace + Stacked Words -->
+              <div class="conf-bracket-layout">
+                ${braceSvg}
+                <div class="flex-1 min-w-0 space-y-2">
+                  ${rowsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Quick Add Word + Autocomplete + Offline Levenshtein Recommendations -->
+            <div class="pt-3 hairline-t space-y-2">
+              <div class="flex items-center gap-1.5">
+                <div class="conf-ac-wrap flex-1 min-w-0">
+                  <input type="text" data-conf-add-word="${escapeHtml(g.id)}" autocomplete="off" placeholder="输入形近词自动补全..." class="soft-input w-full px-3 py-1.5 text-xs">
+                  <div class="conf-ac-list hidden" data-conf-ac-list="${escapeHtml(g.id)}"></div>
+                </div>
+                <input type="text" data-conf-add-cn="${escapeHtml(g.id)}" placeholder="中文（可选）" class="soft-input w-28 sm:w-32 px-2.5 py-1.5 text-xs">
+                <button type="button" data-conf-add-submit="${escapeHtml(g.id)}" class="soft-btn px-3 py-1.5 rounded-xl text-xs font-medium text-[#2D5A4C] cursor-pointer shrink-0">
+                  添加
+                </button>
+              </div>
+              ${simHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Helper: render autocomplete dropdown inside any input wrapper
+    function renderConfAutocomplete(listEl, matches, onPick) {
+      if (!listEl) return;
+      if (!matches.length) {
+        listEl.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = matches.map(m => `
+        <button type="button" class="conf-ac-item" data-ac-word="${escapeHtml(m.w)}" data-ac-cn="${escapeHtml(m.cn)}">
+          <span class="font-editorial font-semibold text-sm text-[#1F2328] shrink-0">${escapeHtml(m.w)}</span>
+          <span class="text-[#6E7781] truncate">${escapeHtml(m.cn)}</span>
+        </button>
+      `).join("");
+      listEl.classList.remove("hidden");
+      listEl.querySelectorAll(".conf-ac-item").forEach(btn => {
+        btn.addEventListener("mousedown", ev => {
+          ev.preventDefault();
+          onPick(btn.dataset.acWord, btn.dataset.acCn);
+          listEl.classList.add("hidden");
+        });
+      });
+    }
+
+    // Top controls & New Group creator events
+    document.getElementById("conf-search").addEventListener("input", renderConfusableBoard);
+    document.getElementById("btn-conf-mask").addEventListener("click", e => {
+      e.currentTarget.blur();
+      confMaskMode = !confMaskMode;
+      renderConfusableBoard();
+    });
+    document.getElementById("btn-conf-new-toggle").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const box = document.getElementById("conf-new-box");
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        confNewExtraItems = [];
+        document.getElementById("conf-new-word").focus();
+      }
+    });
+    document.getElementById("btn-conf-new-cancel").addEventListener("click", () => {
+      document.getElementById("conf-new-box").classList.add("hidden");
+    });
+    document.getElementById("btn-conf-clear-tray").addEventListener("click", () => {
+      confTray = [];
+      renderConfusableBoard();
+    });
+
+    function renderNewGroupSimilarChips() {
+      const wVal = (document.getElementById("conf-new-word").value || "").trim();
+      const box = document.getElementById("conf-new-similar");
+      if (wVal.length < 3) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const seeds = [wVal, ...confNewExtraItems.map(x => x.w)];
+      const sims = findSimilarWords(seeds, 6);
+      const selectedChips = confNewExtraItems.map(x => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C] font-medium">
+          ${escapeHtml(x.w)}
+          <button type="button" data-new-rm="${escapeHtml(x.w)}" class="bg-transparent border-0 text-[#2D5A4C] cursor-pointer p-0 ml-0.5">✕</button>
+        </span>
+      `).join("");
+      const candChips = sims.map(sw => `
+        <button type="button" data-new-pick="${escapeHtml(sw.w)}" data-new-pick-cn="${escapeHtml(sw.cn)}"
+          class="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#4B5563] hover:bg-[#EDF4F1] hover:text-[#2D5A4C] border-0 cursor-pointer transition">
+          + ${escapeHtml(sw.w)}
+        </button>
+      `).join("");
+      if (!selectedChips && !candChips) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.innerHTML = `<span class="text-[#8C959F]">同组搭配推荐：</span>${selectedChips}${candChips}`;
+      box.classList.remove("hidden");
+    }
+
+    document.getElementById("conf-new-word").addEventListener("input", e => {
+      const val = e.target.value.trim();
+      const cnInput = document.getElementById("conf-new-cn");
+      const acList = document.getElementById("conf-new-ac");
+      const exact = val ? lookupOfflineWord(val) : null;
+      if (exact && exact.cn) cnInput.value = exact.cn;
+      renderConfAutocomplete(acList, searchConfusableAutocomplete(val, 6), (w, cn) => {
+        e.target.value = w;
+        cnInput.value = cn;
+        renderNewGroupSimilarChips();
+      });
+      renderNewGroupSimilarChips();
+    });
+    document.getElementById("conf-new-word").addEventListener("blur", () => {
+      setTimeout(() => document.getElementById("conf-new-ac").classList.add("hidden"), 150);
+    });
+    document.getElementById("conf-new-similar").addEventListener("click", e => {
+      const pick = e.target.closest("button[data-new-pick]");
+      if (pick) {
+        const w = pick.dataset.newPick;
+        if (!confNewExtraItems.some(x => x.w.toLowerCase() === w.toLowerCase())) {
+          confNewExtraItems.push({ w, cn: pick.dataset.newPickCn || "" });
+        }
+        renderNewGroupSimilarChips();
+        return;
+      }
+      const rm = e.target.closest("button[data-new-rm]");
+      if (rm) {
+        const low = rm.dataset.newRm.toLowerCase();
+        confNewExtraItems = confNewExtraItems.filter(x => x.w.toLowerCase() !== low);
+        renderNewGroupSimilarChips();
+      }
+    });
+    document.getElementById("btn-conf-create").addEventListener("click", () => {
+      const titleInput = document.getElementById("conf-new-title");
+      const wordInput = document.getElementById("conf-new-word");
+      const cnInput = document.getElementById("conf-new-cn");
+      const msg = document.getElementById("conf-new-msg");
+      const w = wordInput.value.trim();
+      if (!w) {
+        msg.textContent = "请先输入至少一个英文单词。";
+        wordInput.focus();
+        return;
+      }
+      const items = [{ w, cn: cnInput.value.trim() }, ...confNewExtraItems];
+      createConfusableGroup(titleInput.value.trim(), items);
+      titleInput.value = "";
+      wordInput.value = "";
+      cnInput.value = "";
+      confNewExtraItems = [];
+      document.getElementById("conf-new-similar").classList.add("hidden");
+      document.getElementById("conf-new-box").classList.add("hidden");
+      msg.textContent = "输入英文单词后可点下方形近词一起收进同一组";
+      renderConfusableBoard();
+    });
+
+    // Tray click & drag events
+    const confTrayEl = document.getElementById("conf-tray-items");
+    confTrayEl.addEventListener("click", e => {
+      const newBtn = e.target.closest("button[data-tray-new]");
+      if (newBtn) {
+        const w = newBtn.dataset.trayNew;
+        const found = confTray.find(t => t.w === w);
+        if (found) {
+          createConfusableGroup(`${found.w} 形近组`, [found]);
+          removeFromTray(found.w);
+          renderConfusableBoard();
+        }
+        return;
+      }
+      const rmBtn = e.target.closest("button[data-tray-rm]");
+      if (rmBtn) {
+        removeFromTray(rmBtn.dataset.trayRm);
+        renderConfusableBoard();
+      }
+    });
+    confTrayEl.addEventListener("dragstart", e => {
+      const chip = e.target.closest(".conf-tray-chip");
+      if (!chip) return;
+      confDragPayload = { kind: "tray-item", w: chip.dataset.trayWord, cn: chip.dataset.trayCn || "" };
+      e.dataTransfer.effectAllowed = "move";
+      try { e.dataTransfer.setData("text/plain", chip.dataset.trayWord); } catch (err) {}
+    });
+    confTrayEl.addEventListener("dragend", () => {
+      confDragPayload = null;
+      document.querySelectorAll(".conf-drop-active, .conf-row-over").forEach(el => el.classList.remove("conf-drop-active", "conf-row-over"));
+    });
+
+    // Drop-to-create-new-group zone
+    const dropNewZone = document.getElementById("conf-drop-new");
+    dropNewZone.addEventListener("dragover", e => {
+      if (!confDragPayload) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      dropNewZone.classList.add("conf-drop-active");
+    });
+    dropNewZone.addEventListener("dragleave", () => dropNewZone.classList.remove("conf-drop-active"));
+    dropNewZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropNewZone.classList.remove("conf-drop-active");
+      handleConfusableDrop("__NEW__");
+    });
+
+    // Delegated clicks, autocomplete inputs, and drag-and-drop on Bracket Cards Grid
+    const confGrid = document.getElementById("conf-groups-grid");
+
+    function submitInlineConfAdd(gid) {
+      const wInp = confGrid.querySelector(`input[data-conf-add-word="${CSS.escape(gid)}"]`);
+      const cnInp = confGrid.querySelector(`input[data-conf-add-cn="${CSS.escape(gid)}"]`);
+      if (!wInp) return;
+      const w = wInp.value.trim();
+      if (!w) { wInp.focus(); return; }
+      const added = addWordToConfusableGroup(gid, w, cnInp ? cnInp.value.trim() : "");
+      if (added) {
+        removeFromTray(w);
+        renderConfusableBoard();
+      } else {
+        wInp.value = "";
+        if (cnInp) cnInp.value = "";
+      }
+    }
+
+    confGrid.addEventListener("click", e => {
+      const speakBtn = e.target.closest("button[data-conf-speak]");
+      if (speakBtn) {
+        speakBtn.blur();
+        speak(speakBtn.dataset.confSpeak);
+        return;
+      }
+      const lookupBtn = e.target.closest("button[data-conf-lookup]");
+      if (lookupBtn) {
+        lookupBtn.blur();
+        openWordLookup({ word: lookupBtn.dataset.confLookup, source: "word", overrideCn: lookupBtn.dataset.confCn || "" });
+        return;
+      }
+      const maskedCn = e.target.closest(".conf-cn-masked");
+      if (maskedCn) {
+        maskedCn.classList.toggle("conf-cn-revealed");
+        return;
+      }
+      const delItemBtn = e.target.closest("button[data-conf-del-item]");
+      if (delItemBtn) {
+        const gid = delItemBtn.dataset.gid;
+        const idx = Number(delItemBtn.dataset.confDelItem);
+        const groups = ensureConfusableGroups();
+        const g = groups.find(x => x.id === gid);
+        if (g && idx >= 0 && idx < g.items.length) {
+          g.items.splice(idx, 1);
+          saveState();
+          renderConfusableBoard();
+        }
+        return;
+      }
+      const delGroupBtn = e.target.closest("button[data-conf-del-group]");
+      if (delGroupBtn) {
+        const gid = delGroupBtn.dataset.confDelGroup;
+        const groups = ensureConfusableGroups();
+        const idx = groups.findIndex(x => x.id === gid);
+        if (idx >= 0) {
+          groups.splice(idx, 1);
+          saveState();
+          renderConfusableBoard();
+        }
+        return;
+      }
+      const renameBtn = e.target.closest("button[data-conf-rename]");
+      if (renameBtn) {
+        const gid = renameBtn.dataset.confRename;
+        const g = ensureConfusableGroups().find(x => x.id === gid);
+        if (g) {
+          const next = window.prompt("修改大括号组标签（如共享词根或特征）：", g.title);
+          if (next !== null && next.trim()) {
+            g.title = next.trim();
+            saveState();
+            renderConfusableBoard();
+          }
+        }
+        return;
+      }
+      const addSubmit = e.target.closest("button[data-conf-add-submit]");
+      if (addSubmit) {
+        submitInlineConfAdd(addSubmit.dataset.confAddSubmit);
+        return;
+      }
+      const simBtn = e.target.closest("button.conf-sim-pill");
+      if (simBtn) {
+        const added = addWordToConfusableGroup(simBtn.dataset.simGid, simBtn.dataset.simWord, simBtn.dataset.simCn || "");
+        if (added) renderConfusableBoard();
+        return;
+      }
+      const dropTrayBtn = e.target.closest("button[data-conf-drop-tray]");
+      if (dropTrayBtn && confTray.length) {
+        const first = confTray[0];
+        addWordToConfusableGroup(dropTrayBtn.dataset.confDropTray, first.w, first.cn);
+        removeFromTray(first.w);
+        renderConfusableBoard();
+      }
+    });
+
+    confGrid.addEventListener("input", e => {
+      const inp = e.target.closest("input[data-conf-add-word]");
+      if (!inp) return;
+      const gid = inp.dataset.confAddWord;
+      const cnInp = confGrid.querySelector(`input[data-conf-add-cn="${CSS.escape(gid)}"]`);
+      const acList = confGrid.querySelector(`div[data-conf-ac-list="${CSS.escape(gid)}"]`);
+      const val = inp.value.trim();
+      const exact = val ? lookupOfflineWord(val) : null;
+      if (cnInp && exact && exact.cn) cnInp.value = exact.cn;
+      renderConfAutocomplete(acList, searchConfusableAutocomplete(val, 6), (w, cn) => {
+        inp.value = w;
+        if (cnInp) cnInp.value = cn;
+        submitInlineConfAdd(gid);
+      });
+    });
+
+    confGrid.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const inp = e.target.closest("input[data-conf-add-word], input[data-conf-add-cn]");
+      if (!inp) return;
+      e.preventDefault();
+      const gid = inp.dataset.confAddWord || inp.dataset.confAddCn;
+      if (gid) submitInlineConfAdd(gid);
+    });
+
+    confGrid.addEventListener("focusout", e => {
+      const inp = e.target.closest("input[data-conf-add-word]");
+      if (!inp) return;
+      const gid = inp.dataset.confAddWord;
+      setTimeout(() => {
+        const acList = confGrid.querySelector(`div[data-conf-ac-list="${CSS.escape(gid)}"]`);
+        if (acList) acList.classList.add("hidden");
+      }, 150);
+    });
+
+    // Drag & Drop handlers on bracket cards and word rows
+    confGrid.addEventListener("dragstart", e => {
+      const row = e.target.closest(".conf-word-row");
+      if (row) {
+        confDragPayload = {
+          kind: "group-item",
+          fromGroupId: row.dataset.gid,
+          fromIndex: Number(row.dataset.idx),
+          w: row.dataset.word,
+          cn: row.dataset.cn || ""
+        };
+        row.classList.add("conf-dragging");
+        e.dataTransfer.effectAllowed = "move";
+        try { e.dataTransfer.setData("text/plain", row.dataset.word); } catch (err) {}
+        return;
+      }
+      const sim = e.target.closest(".conf-sim-pill");
+      if (sim) {
+        confDragPayload = { kind: "sim-item", w: sim.dataset.simWord, cn: sim.dataset.simCn || "" };
+        e.dataTransfer.effectAllowed = "copyMove";
+        try { e.dataTransfer.setData("text/plain", sim.dataset.simWord); } catch (err) {}
+      }
+    });
+
+    confGrid.addEventListener("dragend", () => {
+      confDragPayload = null;
+      document.querySelectorAll(".conf-dragging, .conf-drop-active, .conf-row-over").forEach(el => {
+        el.classList.remove("conf-dragging", "conf-drop-active", "conf-row-over");
+      });
+    });
+
+    confGrid.addEventListener("dragover", e => {
+      if (!confDragPayload) return;
+      const card = e.target.closest(".conf-card");
+      if (!card) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      document.querySelectorAll(".conf-card.conf-drop-active").forEach(c => {
+        if (c !== card) c.classList.remove("conf-drop-active");
+      });
+      card.classList.add("conf-drop-active");
+      const row = e.target.closest(".conf-word-row");
+      document.querySelectorAll(".conf-word-row.conf-row-over").forEach(r => {
+        if (r !== row) r.classList.remove("conf-row-over");
+      });
+      if (row) row.classList.add("conf-row-over");
+    });
+
+    confGrid.addEventListener("drop", e => {
+      if (!confDragPayload) return;
+      const card = e.target.closest(".conf-card");
+      if (!card) return;
+      e.preventDefault();
+      const row = e.target.closest(".conf-word-row");
+      const targetIdx = row ? Number(row.dataset.idx) : -1;
+      document.querySelectorAll(".conf-drop-active, .conf-row-over, .conf-dragging").forEach(el => {
+        el.classList.remove("conf-drop-active", "conf-row-over", "conf-dragging");
+      });
+      handleConfusableDrop(card.dataset.groupId, targetIdx);
     });
 
     // Global Keyboard Listener (Qwerty-Learner Real-time Typing + Flashcard Shortcuts)
