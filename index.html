@@ -296,7 +296,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0;
+      opacity: 0.01;
       font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
       line-height: 1;
       color: transparent;
@@ -310,6 +310,97 @@ Check your Browserslist config to be sure that your targets are set up correctly
       z-index: 2;
       -webkit-user-select: text;
       user-select: text;
+    }
+
+    /* Built-in Mobile/Tablet Tactile QWERTY Keyboard (Notion / Apple Books style) */
+    .touch-kbd {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background-color: #F4F3EE;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .touch-kbd.hidden {
+      display: none;
+    }
+    .touch-kbd-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+    }
+    .touch-key {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 48px;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      color: #1F2328;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, background-color 0.1s ease, color 0.1s ease;
+    }
+    .touch-key:active {
+      transform: scale(0.94);
+      background-color: #EDF4F1;
+      color: #2D5A4C;
+    }
+    .touch-key-action {
+      flex: 1.45 1 0;
+      max-width: 76px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #EAE7DF;
+      color: #4B5563;
+      box-shadow: none;
+    }
+    .touch-key-action:active {
+      background-color: #DDD9CE;
+      color: #1F2328;
+    }
+    .touch-key-primary {
+      flex: 1.55 1 0;
+      max-width: 84px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #EDF4F1;
+      color: #2D5A4C;
+      box-shadow: none;
+    }
+    .touch-key-primary:active {
+      background-color: #2D5A4C;
+      color: #FFFFFF;
+    }
+    @media (min-width: 640px) {
+      .touch-kbd {
+        padding: 12px 10px;
+        gap: 8px;
+      }
+      .touch-kbd-row {
+        gap: 6px;
+      }
+      .touch-key {
+        height: 46px;
+        font-size: 17px;
+      }
     }
     .letter-slots-stage {
       display: flex;
@@ -730,12 +821,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <input id="cloze-mobile-input" type="text" class="spell-proxy-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="轻触此处唤起键盘拼写单词">
           </div>
           <div id="cloze-spell-status" class="text-center text-xs text-[#6E7781] min-h-[20px]"></div>
+          <div id="cloze-touch-kbd" class="touch-kbd hidden" aria-label="屏幕软键盘"></div>
           <div class="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 text-xs text-[#6E7781] pt-1">
             <button id="btn-cloze-learn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FAF6EB] text-[#9A6312] hover:opacity-85 transition cursor-pointer border-0">
               不会，去精研学习 ↗
             </button>
-            <span><span class="kbd-hint">Tab</span> 提示字母</span>
-            <span><span class="kbd-hint">Shift</span> 朗读</span>
+            <button type="button" class="kbd-toggle-btn soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs cursor-pointer" title="显示或隐藏内置触控键盘">软键盘</button>
+            <span class="hidden sm:inline"><span class="kbd-hint">Tab</span> 提示字母</span>
+            <span class="hidden sm:inline"><span class="kbd-hint">Shift</span> 朗读</span>
             <button type="button" class="sound-toggle-btn soft-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs cursor-pointer" style="color: rgb(45, 90, 76); background-color: rgb(237, 244, 241);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>音效开</span></button>
           </div>
         </div>
@@ -759,7 +852,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     <!-- TAB 3: LISTENING DICTATION MODE (Qwerty-Style 听音逐字母拼写) -->
     <section id="panel-dictation" class="hidden space-y-4">
-      <article class="reading-card p-8 sm:p-10 space-y-6">
+      <article class="reading-card p-6 sm:p-10 space-y-5 sm:space-y-6">
         <!-- Top Row: Mode Switch + Speed + Sound Toggle + Session Stats -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 hairline-b">
           <div class="flex items-center gap-1 flex-wrap">
@@ -771,12 +864,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </button>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-wrap text-xs text-[#6E7781]">
+          <div class="flex items-center gap-2 flex-wrap text-xs text-[#6E7781]">
             <div class="flex items-center gap-1 bg-[#F3F2EC] p-0.5 rounded-full">
               <button data-speed="0.75" data-active="false" class="speed-pill scope-pill px-2.5 py-0.5 text-xs cursor-pointer">0.75×</button>
               <button data-speed="0.95" data-active="true" class="speed-pill scope-pill px-2.5 py-0.5 text-xs cursor-pointer">0.95×</button>
               <button data-speed="1.15" data-active="false" class="speed-pill scope-pill px-2.5 py-0.5 text-xs cursor-pointer">1.15×</button>
             </div>
+            <button type="button" class="kbd-toggle-btn soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs cursor-pointer" title="显示或隐藏内置触控键盘">软键盘</button>
             <button id="btn-sound-toggle" type="button" class="sound-toggle-btn soft-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs cursor-pointer" title="切换按键与提示音效" style="color: rgb(45, 90, 76); background-color: rgb(237, 244, 241);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>音效开</span></button>
             <span class="opacity-35">|</span>
             <span id="dict-session-stat" class="tabular-nums">本轮 0 词 · 错 0</span>
@@ -784,7 +878,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
 
         <!-- Audio Play + Centered Qwerty Letter Slots Stage -->
-        <div class="py-3 flex flex-col items-center text-center space-y-5">
+        <div class="py-2 sm:py-3 flex flex-col items-center text-center space-y-4 sm:space-y-5">
           <div class="flex items-center justify-center gap-2 flex-wrap text-xs text-[#6E7781]">
             <span id="dict-meta">Unit 1 · 真题核心词 · v.</span>
             <span id="dict-status-badge"></span>
@@ -809,7 +903,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           </div>
 
           <!-- Centered Interactive Letter Slots + Mobile/Tablet Soft-Keyboard Proxy -->
-          <div class="w-full py-2 space-y-3">
+          <div class="w-full py-1 sm:py-2 space-y-3">
             <div class="letter-slots-wrap">
               <div id="dict-slots" class="letter-slots-stage" aria-label="听音逐字母拼写区"><span class="letter-slot slot-active"><span class="slot-caret"></span></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span><span class="letter-slot"></span></div>
               <input id="dict-mobile-input" type="text" class="spell-proxy-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-label="轻触此处唤起键盘听音拼写">
@@ -829,6 +923,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
               下一个 (Enter) →
             </button>
           </div>
+
+          <!-- Built-in Mobile/Tablet Tactile QWERTY Keyboard -->
+          <div id="dict-touch-kbd" class="touch-kbd hidden" aria-label="听音拼写触控键盘"></div>
 
           <!-- Primary Escape Action + Minimal Auxiliary Actions -->
           <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap text-xs pt-1">
@@ -2633,20 +2730,58 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return pool.length ? pool : getAllWords();
     }
 
-    // Cross-browser Low-Latency Local-First Speech Synthesis Helpers
-    // Prioritizes instant offline OS voices (localService === true) over remote/cloud voices
-    // (e.g. Google US English / Microsoft Online) that cause 2-3s network latency or timeouts.
+    // Device Capability Detection (phones, tablets, iPadOS desktop-UA, WeChat/mobile WebViews)
+    function isMobileOrTablet() {
+      try {
+        const ua = navigator.userAgent || "";
+        if (/iPhone|iPad|iPod|Android|Mobile|Tablet|HarmonyOS|MicroMessenger/i.test(ua)) return true;
+        if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+        if (window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(any-pointer: coarse)").matches)) return true;
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isAppleOrSafari() {
+      try {
+        const ua = navigator.userAgent || "";
+        if (/iPhone|iPad|iPod/i.test(ua)) return true;
+        if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+        return /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Cross-browser Dual-Engine Pronunciation System
+    // - Mobile / Tablet (online): uses HTML5 <audio> studio voice (works on iPhone, iPad, Huawei,
+    //   Xiaomi, Android & WeChat even when system speechSynthesis is missing or silent), with automatic
+    //   fallback to local offline speechSynthesis when offline or unreachable.
+    // - Desktop: uses instant local offline OS voices (localService === true), falling back to HTML5
+    //   <audio> if no local English voice is installed.
     let speechSeqId = 0;
     let speechSeqTimer = null;
     let speechWatchdogTimer = null;
     let activeUtterance = null;
+    let studioAudio = null;
     let cachedVoices = [];
     let pickedVoiceCache = {};
     let lastCancelTs = 0;
 
     const NOVELTY_VOICE_RE = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
-    const PREFERRED_US_VOICE_RE = /\b(samantha|alex|ava|allison|zira|david|mark|jenny|nicky|aaron|siri|enhanced|premium)\b/i;
-    const PREFERRED_GB_VOICE_RE = /\b(daniel|serena|kate|oliver|martha|arthur|hazel|george|susan|siri|enhanced|premium)\b/i;
+    const PREFERRED_US_VOICE_RE = /\b(samantha|alex|ava|allison|zira|david|mark|jenny|nicky|aaron)\b/i;
+    const PREFERRED_GB_VOICE_RE = /\b(daniel|serena|kate|oliver|martha|arthur|hazel|george|susan)\b/i;
+
+    function getStudioAudio() {
+      if (!studioAudio && typeof Audio !== "undefined") {
+        studioAudio = new Audio();
+        studioAudio.preload = "auto";
+        studioAudio.playsInline = true;
+        try { studioAudio.setAttribute("playsinline", ""); } catch (e) {}
+      }
+      return studioAudio;
+    }
 
     function normalizeLangTag(lang) {
       return String(lang || "").replace(/_/g, "-").toLowerCase();
@@ -2659,7 +2794,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (v && v.length) {
           cachedVoices = v;
           pickedVoiceCache = {};
-          // Pre-warm voice selection for instant first playback
           pickVoice("en-US");
           pickVoice("en-GB");
         }
@@ -2681,6 +2815,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const lower = normalizeLangTag(targetLang);
       const base = lower.slice(0, 2);
       const prefRe = lower === "en-gb" ? PREFERRED_GB_VOICE_RE : PREFERRED_US_VOICE_RE;
+      const avoidAppleStub = isAppleOrSafari();
 
       let best = null;
       let bestScore = -1;
@@ -2699,7 +2834,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         else score += 40;
         if (!isNovelty) score += 25;
         if (prefRe.test(name)) score += 30;
-        if (/\b(enhanced|premium|natural)\b/i.test(name) && isLocal) score += 12;
+        if (avoidAppleStub && /\b(siri|enhanced|premium)\b/i.test(name)) score -= 20;
+        else if (/\b(enhanced|premium|natural)\b/i.test(name) && isLocal) score += 12;
         if (v.default) score += 5;
 
         if (score > bestScore) {
@@ -2709,6 +2845,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
       pickedVoiceCache[targetLang] = best;
       return best;
+    }
+
+    function hasLocalEnglishVoice(targetLang) {
+      const v = pickVoice(targetLang);
+      if (!v) return false;
+      const name = String(v.name || "");
+      return v.localService === true && !/\bonline\b|\bgoogle\b|\bremote\b/i.test(name);
     }
 
     if ("speechSynthesis" in window) {
@@ -2727,10 +2870,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
+    function stopHtmlAudio() {
+      if (!studioAudio) return;
+      try {
+        studioAudio.onplaying = null;
+        studioAudio.onended = null;
+        studioAudio.onerror = null;
+        studioAudio.onloadedmetadata = null;
+        if (!studioAudio.paused) studioAudio.pause();
+      } catch (e) {}
+    }
+
     function stopSpeech() {
       speechSeqId++;
       clearSpeechTimers();
       activeUtterance = null;
+      stopHtmlAudio();
       if (!("speechSynthesis" in window)) return false;
       try {
         const synth = window.speechSynthesis;
@@ -2746,8 +2901,95 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     function getCancelCooldownMs() {
+      // iOS / Safari / Mobile require synchronous speak() inside user gesture; skip setTimeout cooldown there
+      if (isMobileOrTablet() || isAppleOrSafari()) return 0;
       const elapsed = Date.now() - lastCancelTs;
       return elapsed < 35 ? (35 - elapsed) : 0;
+    }
+
+    function shouldUseHtmlAudio(text, lang) {
+      if (!text || text.length > 180 || typeof Audio === "undefined") return false;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      if (isMobileOrTablet()) return true;
+      if (!("speechSynthesis" in window)) return true;
+      return !hasLocalEnglishVoice(lang);
+    }
+
+    function playHtmlAudio(text, rate, seq, onStart, onEnd, onFallback) {
+      if (seq !== speechSeqId || !text) {
+        if (seq === speechSeqId && onEnd) onEnd();
+        return;
+      }
+      const audio = getStudioAudio();
+      if (!audio) {
+        onFallback();
+        return;
+      }
+      const isUK = document.getElementById("toggle-accent").checked;
+      const safeRate = Math.min(2, Math.max(0.5, Number(rate) || 0.94));
+      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${isUK ? 1 : 2}`;
+
+      let started = false;
+      let settled = false;
+      const cleanup = () => {
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+        audio.onplaying = null;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.onloadedmetadata = null;
+      };
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (seq === speechSeqId && onEnd) onEnd();
+      };
+      const triggerFallback = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        try { if (!audio.paused) audio.pause(); } catch (e) {}
+        if (seq === speechSeqId) onFallback();
+      };
+
+      audio.onloadedmetadata = () => {
+        try { audio.playbackRate = safeRate; } catch (e) {}
+      };
+      audio.onplaying = () => {
+        if (settled || seq !== speechSeqId) return;
+        started = true;
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+        try { audio.playbackRate = safeRate; } catch (e) {}
+        if (onStart) onStart();
+      };
+      audio.onended = finish;
+      audio.onerror = triggerFallback;
+
+      try {
+        audio.src = url;
+        audio.playbackRate = safeRate;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => triggerFallback());
+        }
+      } catch (e) {
+        triggerFallback();
+        return;
+      }
+
+      // If online audio does not begin playing promptly (e.g., offline/firewall), fall back to local TTS
+      speechWatchdogTimer = setTimeout(() => {
+        speechWatchdogTimer = null;
+        if (!started && !settled && seq === speechSeqId) {
+          triggerFallback();
+        }
+      }, 1600);
     }
 
     function enqueueUtterance(text, rate, seq, onStart, onEnd, isRetry = false) {
@@ -2792,8 +3034,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         utter.onerror = done;
         synth.speak(utter);
 
-        // Stall-recovery watchdog: if browser TTS engine wedges without starting, recover once
-        if (!isRetry) {
+        // Desktop-only stall-recovery watchdog (avoid canceling/retrying outside user gesture on iOS)
+        if (!isRetry && !isMobileOrTablet() && !isAppleOrSafari()) {
           speechWatchdogTimer = setTimeout(() => {
             speechWatchdogTimer = null;
             if (!started && !finished && seq === speechSeqId && activeUtterance === utter) {
@@ -2812,32 +3054,47 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
-    function speak(text, rate = 0.94, onStart = null, onEnd = null) {
-      stopSpeech();
-      if (!text || !("speechSynthesis" in window)) {
-        if (onEnd) onEnd();
+    function playSingleItem(text, rate, seq, onStart, onEnd) {
+      if (seq !== speechSeqId || !text) {
+        if (seq === speechSeqId && onEnd) onEnd();
         return;
       }
-      const seq = speechSeqId;
-      const waitMs = getCancelCooldownMs();
-      if (waitMs > 0) {
-        speechSeqTimer = setTimeout(() => {
-          speechSeqTimer = null;
+      const isUK = document.getElementById("toggle-accent").checked;
+      const lang = isUK ? "en-GB" : "en-US";
+      if (shouldUseHtmlAudio(text, lang)) {
+        playHtmlAudio(text, rate, seq, onStart, onEnd, () => {
           enqueueUtterance(text, rate, seq, onStart, onEnd);
-        }, waitMs);
+        });
       } else {
-        enqueueUtterance(text, rate, seq, onStart, onEnd);
+        const waitMs = getCancelCooldownMs();
+        if (waitMs > 0) {
+          speechSeqTimer = setTimeout(() => {
+            speechSeqTimer = null;
+            enqueueUtterance(text, rate, seq, onStart, onEnd);
+          }, waitMs);
+        } else {
+          enqueueUtterance(text, rate, seq, onStart, onEnd);
+        }
       }
     }
 
-    function speakSequence(texts, rate = 0.94, pauseMs = 220) {
+    function speak(text, rate = 0.94, onStart = null, onEnd = null) {
+      stopSpeech();
+      if (!text) {
+        if (onEnd) onEnd();
+        return;
+      }
+      playSingleItem(text, rate, speechSeqId, onStart, onEnd);
+    }
+
+    function speakSequence(texts, rate = 0.94, pauseMs = 200) {
       stopSpeech();
       const queue = (texts || []).map(t => String(t || "").trim()).filter(Boolean);
-      if (!queue.length || !("speechSynthesis" in window)) return;
+      if (!queue.length) return;
       const seq = speechSeqId;
       const playAt = (idx) => {
         if (seq !== speechSeqId || idx >= queue.length) return;
-        enqueueUtterance(queue[idx], rate, seq, null, () => {
+        playSingleItem(queue[idx], rate, seq, null, () => {
           if (seq !== speechSeqId) return;
           if (idx + 1 < queue.length) {
             speechSeqTimer = setTimeout(() => {
@@ -2847,15 +3104,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           }
         });
       };
-      const waitMs = getCancelCooldownMs();
-      if (waitMs > 0) {
-        speechSeqTimer = setTimeout(() => {
-          speechSeqTimer = null;
-          playAt(0);
-        }, waitMs);
-      } else {
-        playAt(0);
-      }
+      playAt(0);
     }
 
     function isAutoReadOn() {
@@ -3433,7 +3682,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
         spellWrap.classList.remove("hidden");
         const stEl = document.getElementById("cloze-spell-status");
         stEl.style.color = "#6E7781";
-        stEl.textContent = isTouchDevice() ? "轻触上方字母槽唤起键盘拼写" : "";
+        stEl.textContent = touchKbdVisible
+          ? "点击下方软键盘拼写单词"
+          : (isTouchDevice() ? "轻触上方字母槽唤起系统键盘" : "");
         resetSpellProxy("cloze-mobile-input");
         clozeSpeller.load(w.af || w.w);
       }
@@ -3679,9 +3930,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       const st = document.getElementById("dict-live-status");
       st.style.color = "#6E7781";
-      st.textContent = isTouchDevice()
-        ? "轻触上方字母槽唤起键盘拼写 · 点喇叭重播发音"
-        : "直接键入字母开始拼写 · 按 Shift 重播发音";
+      st.textContent = touchKbdVisible
+        ? "点击下方软键盘拼写单词 · 点击喇叭重播发音"
+        : (isTouchDevice() ? "轻触上方字母槽唤起系统键盘 · 点击喇叭重播发音" : "直接键入字母开始拼写 · 按 Shift 重播发音");
       document.getElementById("dict-meaning-bar").classList.add("hidden");
       document.getElementById("dict-next-wrap").classList.add("hidden");
 
@@ -3936,7 +4187,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       clone.querySelectorAll(".tab-btn").forEach(b => {
         b.setAttribute("data-active", String(b.getAttribute("data-tab") === "flashcard"));
       });
-      ["#checkin-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#backup-msg"].forEach(sel => {
+      ["#checkin-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -4203,7 +4454,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     document.getElementById("btn-dict-next").addEventListener("click", e => {
       e.currentTarget.blur();
       pickNextDictation(true);
-      if (isTouchDevice()) focusSpellProxy("dict-mobile-input");
+      if (isTouchDevice() && !touchKbdVisible) focusSpellProxy("dict-mobile-input");
     });
     document.getElementById("btn-dict-learn").addEventListener("click", e => {
       e.currentTarget.blur();
@@ -4457,19 +4708,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     });
 
-    // Mobile / Tablet Soft-Keyboard Input Proxy for Letter Slots
+    // Mobile / Tablet Soft-Keyboard Input Proxy + Built-in Tactile QWERTY Keyboard
     const spellProxies = {};
+    let touchKbdVisible = isMobileOrTablet();
 
     function isTouchDevice() {
-      try {
-        return Boolean(
-          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
-          ("ontouchstart" in window) ||
-          (navigator.maxTouchPoints > 0)
-        );
-      } catch (e) {
-        return false;
-      }
+      return isMobileOrTablet();
     }
 
     function resetSpellProxy(inputId) {
@@ -4502,6 +4746,84 @@ Check your Browserslist config to be sure that your targets are set up correctly
       });
     }
 
+    function renderTouchKeyboard(containerId, mode, speller) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const rows = [
+        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+        ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+        ["__REPLAY__", "Z", "X", "C", "V", "B", "N", "M", "__HINT__"]
+      ];
+      el.innerHTML = rows.map(row => `
+        <div class="touch-kbd-row">
+          ${row.map(key => {
+            if (key === "__REPLAY__") {
+              return `<button type="button" data-tkey="replay" class="touch-key touch-key-action" aria-label="重播发音">重播</button>`;
+            }
+            if (key === "__HINT__") {
+              return `<button type="button" data-tkey="hint" class="touch-key touch-key-primary" aria-label="提示字母">提示</button>`;
+            }
+            return `<button type="button" data-tkey="${key}" class="touch-key">${key}</button>`;
+          }).join("")}
+        </div>
+      `).join("");
+
+      el.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-tkey]");
+        if (!btn) return;
+        btn.blur();
+        const k = btn.dataset.tkey;
+        if (k === "replay") {
+          if (mode === "dictation") playDictationAudio(false);
+          else if (currentCloze) speak(currentCloze.w, dictSpeed);
+          return;
+        }
+        if (k === "hint") {
+          speller.hintCurrent();
+          return;
+        }
+        if (/^[A-Z]$/.test(k)) {
+          speller.handleLetter(k.toLowerCase());
+        }
+      });
+    }
+
+    function syncTouchKeyboardVisibility() {
+      const dictKbd = document.getElementById("dict-touch-kbd");
+      const clozeKbd = document.getElementById("cloze-touch-kbd");
+      if (dictKbd) dictKbd.classList.toggle("hidden", !touchKbdVisible);
+      if (clozeKbd) clozeKbd.classList.toggle("hidden", !touchKbdVisible);
+
+      // Avoid accidentally popping the OS keyboard on top of the built-in touch keyboard
+      document.querySelectorAll(".spell-proxy-input").forEach(inp => {
+        inp.style.pointerEvents = touchKbdVisible ? "none" : "auto";
+        if (touchKbdVisible && document.activeElement === inp) inp.blur();
+      });
+
+      document.querySelectorAll(".kbd-toggle-btn").forEach(btn => {
+        btn.textContent = touchKbdVisible ? "软键盘开" : "软键盘";
+        btn.style.color = touchKbdVisible ? "#2D5A4C" : "#6E7781";
+        btn.style.backgroundColor = touchKbdVisible ? "#EDF4F1" : "#F3F2EC";
+      });
+    }
+
+    document.querySelectorAll(".kbd-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.blur();
+        touchKbdVisible = !touchKbdVisible;
+        syncTouchKeyboardVisibility();
+        if (activeTab === "dictation" && currentDict && !dictSpeller.isCompleted()) {
+          const st = document.getElementById("dict-live-status");
+          if (st) {
+            st.style.color = "#6E7781";
+            st.textContent = touchKbdVisible
+              ? "点击下方软键盘拼写单词 · 点击喇叭重播发音"
+              : (isTouchDevice() ? "轻触上方字母槽唤起系统键盘 · 点击喇叭重播发音" : "直接键入字母开始拼写 · 按 Shift 重播发音");
+          }
+        }
+      });
+    });
+
     function bindSpellProxy(inputId, mode, speller) {
       const input = document.getElementById(inputId);
       if (!input) return;
@@ -4516,7 +4838,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const advanceIfDictCompleted = () => {
         if (mode === "dictation" && speller.isCompleted()) {
           pickNextDictation(true);
-          focusSpellProxy(inputId);
+          if (!touchKbdVisible) focusSpellProxy(inputId);
           return true;
         }
         return false;
@@ -4608,8 +4930,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
       });
     }
 
+    renderTouchKeyboard("dict-touch-kbd", "dictation", dictSpeller);
+    renderTouchKeyboard("cloze-touch-kbd", "cloze", clozeSpeller);
     bindSpellProxy("dict-mobile-input", "dictation", dictSpeller);
     bindSpellProxy("cloze-mobile-input", "cloze", clozeSpeller);
+    syncTouchKeyboardVisibility();
 
     // Global Keyboard Listener (Qwerty-Learner Real-time Typing + Flashcard Shortcuts)
     function isTypingInTextField() {
@@ -4691,11 +5016,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     });
 
-    // Init
+    // Init (do not auto-speak before first user gesture so iOS/Android audio never wedges)
     renderSoundButtons();
     renderScopeFilters();
     renderStats();
-    pickNextFlashcard();
+    pickNextFlashcard(false);
     pickNextCloze();
     pickNextDictation(false);
   </script>
