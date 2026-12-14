@@ -527,6 +527,87 @@ Check your Browserslist config to be sure that your targets are set up correctly
     .progress-bar-fill {
       transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Interactive Collocation & Word Family Lookup Tokens */
+    .ph-chip {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background-color: #F5F4EF;
+      color: #1F2328;
+      font-size: 12px;
+      line-height: 1.5;
+      transition: background-color 0.15s ease;
+    }
+    .ph-chip:hover {
+      background-color: #EFECE5;
+    }
+    .lookup-token {
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+      margin: 0;
+      border-radius: 4px;
+      font: inherit;
+      font-weight: 500;
+      color: #1F2328;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(45, 90, 76, 0.42);
+      text-underline-offset: 3px;
+      transition: background-color 0.14s ease, color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .lookup-token:hover,
+    .lookup-token:active {
+      background-color: #EDF4F1;
+      color: #2D5A4C;
+      text-decoration-color: #2D5A4C;
+    }
+    .ph-cn-btn {
+      background: transparent;
+      border: none;
+      padding: 0 0 0 2px;
+      margin: 0;
+      font: inherit;
+      color: #6E7781;
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+    .ph-cn-btn:hover {
+      color: #2D5A4C;
+    }
+    .rel-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background-color: rgba(237, 244, 241, 0.78);
+      color: #2D5A4C;
+      font-size: 12px;
+      line-height: 1.5;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .rel-chip:hover {
+      background-color: #DFECE6;
+    }
+    .rel-chip:active {
+      transform: scale(0.98);
+    }
+    .rel-chip-word {
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(45, 90, 76, 0.45);
+      text-underline-offset: 3px;
+    }
   </style>
 </head>
 <body class="m-0 p-0">
@@ -703,11 +784,17 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
           <div id="fc-meta-grid" class="pt-5 hairline-t grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
             <div id="fc-collocations-wrap" class="space-y-2">
-              <div class="text-xs font-medium tracking-wider uppercase text-[#6E7781]">高频搭配 Collocations</div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium tracking-wider uppercase text-[#6E7781]">高频搭配 Collocations</span>
+                <span class="text-[11px] text-[#8C959F]">点词查义朗读</span>
+              </div>
               <div id="fc-collocations" class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-lg text-xs bg-[#F5F4EF] text-[#1F2328]">consistent with（符合；与…一致）</span><span class="px-2.5 py-1 rounded-lg text-xs bg-[#F5F4EF] text-[#1F2328]">consistent quality（始终如一的质量）</span><span class="px-2.5 py-1 rounded-lg text-xs bg-[#F5F4EF] text-[#1F2328]">consistent policy（一贯的政策）</span></div>
             </div>
             <div id="fc-rel-wrap" class="space-y-2">
-              <div class="text-xs font-medium tracking-wider uppercase text-[#6E7781]">同根派生 Word Family</div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium tracking-wider uppercase text-[#6E7781]">同根派生 Word Family</span>
+                <span class="text-[11px] text-[#8C959F]">点词查义朗读</span>
+              </div>
               <div id="fc-rel" class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-lg text-xs bg-[#EDF4F1]/75 text-[#2D5A4C]">consistently (adv. 一贯地；一致地；坚实地)</span><span class="px-2.5 py-1 rounded-lg text-xs bg-[#EDF4F1]/75 text-[#2D5A4C]">consistency (n. [计] 一致性；稠度；相容性)</span></div>
             </div>
           </div>
@@ -2114,6 +2201,66 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </div>
   </div>
 
+  <!-- WORD LOOKUP MODAL (Collocations & Word Family Quick Lookup + Audio) -->
+  <div id="word-lookup-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="wl-word">
+    <div class="reading-card w-full max-w-md p-6 sm:p-7 space-y-5 card-reveal my-auto" style="box-shadow: 0 16px 48px rgba(0,0,0,0.12);">
+      <div class="flex items-center justify-between gap-3">
+        <span id="wl-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C]">单词速查</span>
+        <button id="btn-close-lookup" type="button" class="soft-btn w-8 h-8 rounded-full flex items-center justify-center text-sm text-[#6E7781] hover:text-[#1F2328] cursor-pointer shrink-0" aria-label="关闭弹窗">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex items-baseline gap-2 flex-wrap">
+            <h3 id="wl-word" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1F2328] break-words"></h3>
+            <span id="wl-pos" class="font-editorial italic text-sm text-[#6E7781]"></span>
+          </div>
+          <div id="wl-ipa" class="text-xs font-mono text-[#6E7781] hidden"></div>
+        </div>
+        <button id="btn-wl-speak" type="button" class="primary-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium cursor-pointer shrink-0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span>朗读</span>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#F9F8F4] space-y-1.5">
+        <div class="text-[11px] font-medium tracking-wider uppercase text-[#8C959F]">单独翻译</div>
+        <div id="wl-cn" class="text-sm sm:text-[15px] font-semibold text-[#1F2328] leading-relaxed"></div>
+        <div id="wl-en" class="hidden text-xs text-[#6E7781] leading-[1.65] pt-0.5"></div>
+      </div>
+
+      <div id="wl-example-wrap" class="hidden space-y-1 text-xs leading-[1.65]">
+        <div class="text-[11px] font-medium tracking-wider uppercase text-[#8C959F]">词库例句</div>
+        <p id="wl-example" class="font-editorial text-sm text-[#1F2328]"></p>
+        <p id="wl-example-cn" class="text-xs text-[#6E7781]"></p>
+      </div>
+
+      <div id="wl-phrase-wrap" class="hidden pt-4 hairline-t space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-medium tracking-wider uppercase text-[#8C959F]">所属搭配</span>
+          <button id="btn-wl-speak-phrase" type="button" class="soft-btn inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium text-[#2D5A4C] cursor-pointer">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span>朗读搭配</span>
+          </button>
+        </div>
+        <div class="space-y-0.5">
+          <div id="wl-phrase-en" class="font-editorial text-base font-semibold text-[#1F2328]"></div>
+          <div id="wl-phrase-cn" class="text-xs text-[#6E7781]"></div>
+        </div>
+        <div id="wl-phrase-words" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+      </div>
+
+      <div id="wl-jump-wrap" class="hidden pt-3 hairline-t flex items-center justify-between gap-2">
+        <span class="text-xs text-[#6E7781]">该词已收录在六级核心词库</span>
+        <button id="btn-wl-jump" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 transition cursor-pointer border-0">
+          去精研此词 →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Curated 48 CET-6 550+ Elite Words
     const CURATED_ELITE = [
@@ -2215,6 +2362,139 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       return merged;
     })();
+
+    // Compact Offline Mini-Glossary for Collocation Words (100% offline single-word lookup)
+    const COLLOCATION_MINI_GLOSSARY = {"a":"art. 一（个）","ability":"n. 能力；才能","abortion":"n. 流产；堕胎；计划夭折","about":"prep. 关于；大约","above":"prep./adv. 在…之上；超过","academic":"adj. 学术的；学院的","according":"adv. 根据；按照（according to）","acid":"n. 酸；adj. 酸的；尖刻的","acknowledge":"v. 承认；致谢；确认收到","act":"v. 行动；充当；n. 行为；法案","action":"n. 行动；作用；诉讼","activation":"n. 激活；活化；启动","activity":"n. 活动；活跃；活性","advanced":"adj. 先进的；高级的；晚期的","advertising":"n. 广告业；广告宣传","aesthetic":"adj. 审美的；美学的；n. 美学","after":"prep./conj. 在…之后","against":"prep. 反对；靠着；对照","aging":"n. 老化；老龄化；adj. 老化的","agricultural":"adj. 农业的；农艺的","ahead":"adv. 在前面；提前","ai":"n. 人工智能（Artificial Intelligence）","air":"n. 空气；空中；神态","alcoholics":"n. 酗酒者；酒鬼（alcoholic 复数）","algorithm":"n. 算法","all":"det./pron. 全部；所有","an":"art. 一（个）（用于元音音素前）","ancestor":"n. 祖先；祖宗；原型","and":"conj. 和；与；而且","angle":"n. 角度；视角；v. 垂钓；谋取","angular":"adj. 有角的；角（速度/动量）的；瘦削的","appearance":"n. 外表；出现；露面","appliance":"n. 器具；家用电器","apply":"v. 申请；应用；适用","aqueous":"adj. 水的；水性的；含水的","arbitration":"n. 仲裁；公断","arch":"n. 拱门；弓形；v. 成弓形","area":"n. 区域；面积；领域","art":"n. 艺术；美术；技艺","as":"prep. 作为；conj. 当…时；因为","asia":"n. 亚洲","asset":"n. 资产；宝贵资源；优势","assistant":"n. 助手；助理；adj. 辅助的","asthma":"n. 哮喘","at":"prep. 在（某处/某时）","attention":"n. 注意力；关注；照料","attitude":"n. 态度；看法；姿态","aunt":"n. 姑母；姨母；伯母；婶母","austerity":"n. 紧缩（政策）；朴素；严峻","authentication":"n. 身份验证；认证；鉴定","autosomal":"adj. 常染色体的","away":"adv. 离开；远离；掉","axis":"n. 轴；轴线；中枢","b":"n. 字母 B；乙等","baby":"n. 婴儿；宝贝","back":"n. 背部；后面；adv. 向后；v. 支持","bag":"n. 袋子；包","balance":"n. 平衡；余额；v. 权衡；使平衡","band":"n. 乐队；带子；频段；一伙人","bar":"n. 酒吧；条；栏杆；障碍；v. 禁止","bars":"n. 栏杆；条块；酒吧（bar 复数）","basic":"adj. 基本的；基础的","be":"v. 是；存在；成为","bear":"v. 忍受；承担；生育；n. 熊","bearing":"n. 轴承；举止；方位；关系","become":"v. 成为；变得","behavior":"n. 行为；举止；表现","behind":"prep./adv. 在…后面；落后于","belt":"n. 腰带；地带；传送带","benefits":"n. 益处；福利；津贴（benefit 复数）","between":"prep. 在…之间","beyond":"prep./adv. 超出；在…之外","bidders":"n. 投标人；竞拍者（bidder 复数）","bill":"n. 账单；法案；钞票；鸟喙","binary":"adj. 二进制的；二元的","biological":"adj. 生物的；生物学的","bird":"n. 鸟","birds":"n. 鸟类（bird 复数）","blast":"n. 爆炸；一阵强风；v. 爆破；猛烈抨击","block":"n. 街区；大块；障碍；v. 阻塞","blood":"n. 血液；血统","blue":"adj. 蓝色的；忧郁的；n. 蓝色","body":"n. 身体；主体；团体","bomber":"n. 轰炸机；投弹手；夹克衫","bone":"n. 骨头；骨骼","book":"n. 书；v. 预订","boundary":"n. 边界；分界线；界限","box":"n. 盒子；箱；包厢；v. 拳击","boxer":"n. 拳击手；拳师犬","brand":"n. 品牌；商标；烙印","break":"v. 打破；中断；休息；n. 休息；突破","bright":"adj. 明亮的；聪明的；有希望的","broad":"adj. 宽广的；广泛的；概括的","bronchitis":"n. 支气管炎","brosnan":"n. 布鲁斯南（姓氏，如皮尔斯·布鲁斯南）","brother":"n. 兄弟；同胞","budget":"n. 预算；v. 做预算；adj. 廉价的","building":"n. 建筑物；大楼；建造","bus":"n. 公共汽车；[计] 总线","business":"n. 商业；生意；事务","button":"n. 按钮；纽扣；v. 扣上","buying":"n. 购买；采购","by":"prep. 通过；被；在…旁；截至","c":"n. 字母 C；丙等","canal":"n. 运河；水道；管道","canyon":"n. 峡谷","capillary":"n. 毛细血管；毛细管；adj. 毛细的","car":"n. 汽车；车厢","carbon":"n. 碳；复写纸","carcinoma":"n. 癌；上皮癌","care":"n. 照料；小心；忧虑；v. 关心","career":"n. 职业；生涯；事业","cash":"n. 现金；v. 兑现","cat":"n. 猫","cause":"n. 原因；事业；v. 引起；导致","cava":"n. 腔静脉（vena cava）；卡瓦起泡酒","cell":"n. 细胞；电池；牢房；小室","center":"n. 中心；中央；v. 集中于","central":"adj. 中央的；核心的；主要的","certain":"adj. 确定的；某些；必然的","chair":"n. 椅子；主席；教席；v. 主持","chairman":"n. 主席；董事长","challenges":"n. 挑战；难题（challenge 复数）","change":"n./v. 改变；变化；零钱","chemical":"adj. 化学的；n. 化学品","chemistry":"n. 化学；人际默契","chief":"adj. 主要的；首席的；n. 首领；主管","child":"n. 儿童；孩子","chinese":"n. 中文；中国人；adj. 中国的","chromatography":"n. 色谱法；层析法","circadian":"adj. 昼夜节律的","circuit":"n. 电路；巡回；赛车道","city":"n. 城市；都市","civil":"adj. 公民的；民事的；文明的","clay":"n. 黏土；陶土","climate":"n. 气候；风气；氛围","close":"adj. 亲密的；接近的；v. 关闭","coal":"n. 煤；煤炭","cocktail":"n. 鸡尾酒；混合物","coefficient":"n. 系数；率","cold":"adj. 寒冷的；冷淡的；n. 感冒；寒冷","college":"n. 学院；大学","color":"n. 颜色；色彩；v. 给…着色","combat":"n./v. 战斗；搏斗；防治","come":"v. 来；到达；成为","command":"n./v. 命令；指挥；掌握","commit":"v. 犯（罪/错）；承诺；投入","committee":"n. 委员会","common":"adj. 共同的；常见的；普通的","communicative":"adj. 爱交际的；交际的；表达清晰的","communities":"n. 社区；群体（community 复数）","company":"n. 公司；陪伴；同伴","competition":"n. 竞争；比赛","complex":"adj. 复杂的；综合的；n. 综合体；情结","compound":"n. 化合物；复合物；院落；v. 加剧","computer":"n. 计算机；电脑","concern":"n. 担忧；关心；事务；v. 涉及；使担忧","concerned":"adj. 担心的；关心的；有关的","condition":"n. 条件；状况；疾病","conditions":"n. 条件；环境；状况（condition 复数）","confusion":"n. 困惑；混淆；混乱","congestion":"n. 拥堵；充血；过分拥挤","consciousness":"n. 意识；知觉；觉悟","contact":"n./v. 接触；联系；联系人","continental":"adj. 大陆的；欧洲大陆的","continuous":"adj. 连续的；持续不断的","contract":"n. 合同；契约；v. 收缩；感染；签约","control":"n./v. 控制；管理；对照（组）","controlled":"adj. 受控的；克制的","cooperation":"n. 合作；协作","copy":"n. 副本；一份；v. 复制；抄写","core":"n. 核心；果核；adj. 核心的","cost":"n. 成本；代价；v. 花费","cotton":"n. 棉花；棉布","country":"n. 国家；乡村","course":"n. 课程；过程；航线；一道菜","crack":"n. 裂缝；爆裂声；v. 裂开；破解","creation":"n. 创造；创作；作品","credit":"n. 信用；学分；功劳；信贷；v. 归功于","crisis":"n. 危机；紧要关头","crocodile":"n. 鳄鱼","cross":"v. 穿过；交叉；n. 十字；adj. 生气的","crossword":"n. 纵横填字游戏","cultural":"adj. 文化的；教养的","culture":"n. 文化；培养；培育","current":"adj. 当前的；流行的；n. 水流；电流；趋势","cursive":"adj. 草书的；连笔写的","customer":"n. 顾客；客户","cutting":"n. 切割；剪报；adj. 锋利的；尖刻的","cyclone":"n. 气旋；旋风；飓风","d":"n. 字母 D；丁等","damage":"n./v. 损害；破坏；n.(pl.) 赔偿金","dance":"n./v. 跳舞；舞蹈","dancer":"n. 舞者；舞蹈演员","danger":"n. 危险；威胁","dark":"adj. 黑暗的；深色的；n. 黑暗","data":"n. 数据；资料","date":"n. 日期；约会；枣；v. 追溯到","daylight":"n. 日光；白昼","death":"n. 死亡；毁灭","debt":"n. 债务；欠款；恩情","decision-making":"n. 决策；做决定","degree":"n. 程度；学位；度数","demand":"n./v. 需求；强烈要求","demeanour":"n. 举止；风度；行为（美式 demeanor）","demerit":"n. 缺点；过失；扣分","department":"n. 部门；系；处","departure":"n. 离开；出发；背离","depletion":"n. 耗尽；枯竭；消耗","depth":"n. 深度；深处；深刻","design":"n./v. 设计；构思；意图","designing":"n. 设计；adj. 有心计的","desk":"n. 书桌；办公桌；服务台","destiny":"n. 命运；天命","determination":"n. 决心；测定；确定","develop":"v. 发展；开发；患（病）；冲洗（胶片）","development":"n. 发展；开发；进展","diameter":"n. 直径","diamond":"n. 钻石；菱形；棒球内场","dielectric":"n. 电介质；绝缘体；adj. 介电的","difference":"n. 差异；不同；分歧","diffusion":"n. 扩散；传播；漫射","digital":"adj. 数字的；数码的","dinner":"n. 正餐；晚餐；宴会","director":"n. 导演；主任；董事","disaster":"n. 灾难；灾祸；彻底失败","disc":"n. 圆盘；唱片；光盘；椎间盘","discharge":"v./n. 排放；释放；履行；出院；放电","disease":"n. 疾病；弊病","diseases":"n. 疾病（disease 复数）","disorder":"n. 紊乱；失调；骚乱","distillation":"n. 蒸馏；提炼；精华","district":"n. 地区；行政区","divide":"v. 划分；分开；除以；n. 分歧；分水岭","do":"v. 做；干；足够；aux. 助动词","dog":"n. 狗；v. 紧跟；困扰","don":"v. 穿上（正式）；n. 大学教师；黑手党头目","door":"n. 门；入口；途径","doubts":"n. 怀疑；疑虑（doubt 复数）","down":"adv./prep. 向下；沿着；adj. 沮丧的","dressing":"n. 敷料；调味汁；穿衣","drill":"n. 钻头；演练；v. 钻孔；反复训练","drinking":"n. 饮酒；饮用；adj. 饮用的","drip":"v./n. 滴下；点滴；静脉滴注","driving":"n. 驾驶；adj. 强劲的；起推动作用的","drug":"n. 药物；毒品；v. 下药","due":"adj. 到期的；应得的；由于（due to）","duty":"n. 责任；义务；关税；值班","e":"n. 字母 E；自然常数 e","earth":"n. 地球；泥土；地面","economic":"adj. 经济的；经济学的；有利可图的","economically":"adv. 在经济上；节俭地","economy":"n. 经济；节约；经济体","education":"n. 教育；培养；教育学","effect":"n. 效应；效果；影响；v. 引起；实现","effective":"adj. 有效的；生效的；实际的","efficiency":"n. 效率；效能","efficient":"adj. 高效的；有能力的","efficiently":"adv. 高效地；有效地","electric":"adj. 电的；电动的；令人激动的","electricity":"n. 电；电力；电流","electromagnetic":"adj. 电磁的","electron":"n. 电子","electronic":"adj. 电子的","element":"n. 元素；要素；成分","email":"n. 电子邮件；v. 发邮件","emissions":"n. 排放物；排放量（emission 复数）","emotion":"n. 情感；情绪","empirical":"adj. 经验的；实证的；以实验为依据的","energy":"n. 能量；能源；精力","engine":"n. 发动机；引擎；机车","engineering":"n. 工程；工程学","enterprise":"n. 企业；事业；进取心","environment":"n. 环境；自然环境","environmental":"adj. 环境的；环保的","environmentally":"adv. 在环境方面；环保地","epic":"n. 史诗；adj. 史诗般的；宏大的","equal":"adj. 相等的；平等的；v. 等于；n. 同等的人","equation":"n. 方程式；等式；综合因素","equilibrium":"n. 平衡；均衡；平静","equipment":"n. 设备；装备；器材","erectile":"adj. 勃起的；可直立的","error":"n. 错误；误差","escape":"v./n. 逃脱；逃避；泄漏","estimate":"v./n. 估计；估算；评估","estimation":"n. 估计；评价；判断","estimator":"n. 估计量；估价员","eternal":"adj. 永恒的；永久的；无休止的","evening":"n. 傍晚；晚上","everest":"n. 珠穆朗玛峰（Mount Everest）","evidence":"n. 证据；迹象；证明","examination":"n. 考试；检查；审查","examinations":"n. 考试；检查（examination 复数）","examine":"v. 检查；审查；考核","exchange":"n./v. 交换；交流；兑换；交易所","experience":"n. 经验；经历；v. 体验；经历","explanation":"n. 解释；说明；原因","explanatory":"adj. 解释性的；说明的","export":"v./n. 出口；输出","exposure":"n. 暴露；曝光；接触","express":"v. 表达；adj. 特快的；明确的；n. 快车","exuberance":"n. 热情洋溢；精力充沛；繁茂","face":"n. 脸；表面；v. 面对；朝向","factor":"n. 因素；要素；系数","failure":"n. 失败；故障；未能","faint":"adj. 微弱的；模糊的；头晕的；v. 晕倒","fall":"v. 落下；下降；摔倒；n. 秋天；下跌","family":"n. 家庭；家族；科/族","fashion":"n. 时尚；流行；方式","fast":"adj./adv. 快的；牢固的；v. 禁食","fat":"n. 脂肪；adj. 肥胖的；丰厚的","father":"n. 父亲；创始人","fatty":"adj. 脂肪的；含脂肪的","feature":"n. 特征；专题；v. 以…为特色","fee":"n. 费用；酬金；会费","feel":"v. 感觉；觉得；触摸","fever":"n. 发烧；狂热","field":"n. 田野；领域；场；场地","fighting":"n. 战斗；打斗；adj. 战斗的","file":"n. 文件；档案；锉刀；v. 归档；提起（诉讼）","film":"n. 电影；薄膜；胶卷；v. 拍摄","final":"adj. 最终的；决定性的；n. 决赛；期末考","financial":"adj. 金融的；财务的；财政的","findings":"n. 调查结果；研究发现（finding 复数）","fine":"adj. 好的；精细的；晴朗的；n./v. 罚款","fire":"n. 火；火灾；v. 开火；解雇","firms":"n. 公司；企业（firm 复数）","first":"num./adj./adv. 第一；最初；首先","fishing":"n. 钓鱼；捕鱼业","flight":"n. 航班；飞行；逃离；一段楼梯","floor":"n. 地板；楼层；发言权；底价","flow":"v./n. 流动；流畅；流量","food":"n. 食物；食品","fool":"n. 傻瓜；v. 欺骗；愚弄","for":"prep. 为了；对于；持续；conj. 因为","force":"n. 力量；武力；部队；v. 强迫","foreign":"adj. 外国的；外交的；外来的","form":"n. 形式；表格；形状；v. 形成","fourier":"n. 傅里叶（数学家，如傅里叶变换）","fractal":"n. 分形；adj. 分形的","free":"adj. 自由的；免费的；空闲的；v. 释放","frequency":"n. 频率；频繁；频次","friend":"n. 朋友；友人；支持者","from":"prep. 从；来自；由于","front":"n. 前面；前线；adj. 前面的","frozen":"adj. 冰冻的；僵硬的；冻结的","fruit":"n. 水果；果实；成果","full":"adj. 满的；完全的；饱的","fully":"adv. 完全地；充分地","function":"n. 功能；职能；函数；v. 运行","fund":"n. 基金；资金；v. 资助","fundamental":"adj. 根本的；基础的；n. 基本原理","funds":"n. 资金；经费（fund 复数）","fur":"n. 毛皮；皮草；水垢","game":"n. 游戏；比赛；猎物","games":"n. 运动会；游戏；比赛（game 复数）","gang":"n. 一帮；团伙；一队工人","garden":"n. 花园；菜园","gas":"n. 气体；煤气；汽油","gaussian":"adj. 高斯的（数学/统计）","gene":"n. 基因","general":"adj. 普遍的；总体的；常规的；n. 将军","geographical":"adj. 地理的；地理学的","geometry":"n. 几何；几何学；几何形状","german":"adj. 德国的；德语的；n. 德语；德国人","get":"v. 获得；变得；到达；理解","give":"v. 给；授予；产生；屈服","glaring":"adj. 显眼的；刺眼的；怒目而视的","glass":"n. 玻璃；玻璃杯；n.(pl.) 眼镜","go":"v. 去；运行；变得；n. 尝试","goal":"n. 目标；目的；球门；进球","goals":"n. 目标；进球数（goal 复数）","gobi":"n. 戈壁（沙漠）","gold":"n. 黄金；金牌；adj. 金色的","golf":"n. 高尔夫球","good":"adj. 好的；善的；n. 益处","goods":"n. 商品；货物","gothic":"adj. 哥特式的；阴森的","gourd":"n. 葫芦；瓜类","gradient":"n. 梯度；坡度；渐变","gram":"n. 克（重量单位）","graphite":"n. 石墨","grass":"n. 草；草地","green":"adj. 绿色的；环保的；生疏的；n. 绿色","groom":"n. 新郎；马夫；v. 梳理；培养","gross":"adj. 总的；毛的；粗俗的；严重的","ground":"n. 地面；土地；理由；背景","group":"n. 组；群体；集团；v. 分组","growing":"adj. 增长的；成长的","growth":"n. 增长；成长；发展","guidance":"n. 指导；引导；导航","gum":"n. 口香糖；牙龈；树胶","guy":"n. 家伙；小伙子","half":"n./adj./adv. 一半；半","hat":"n. 帽子","have":"v. 有；吃；经历；aux. 已经","head":"n. 头；领导；前端；v. 朝向；领导","health":"n. 健康；卫生；兴旺","heart":"n. 心脏；内心；核心","heat":"n. 热量；高温；预赛；v. 加热","heavy":"adj. 重的；大量的；沉重的","hepatic":"adj. 肝的；肝脏的","hepatitis":"n. 肝炎","hidden":"adj. 隐藏的；潜在的","hierarchy":"n. 等级制度；层次结构","high":"adj./adv. 高的；高度的；高尚的","higher":"adj. 更高的；高等的（high 比较级）","highly":"adv. 高度地；非常；赞许地","highway":"n. 公路；高速公路","historical":"adj. 历史的；有关历史的","hold":"v. 握住；举行；容纳；认为；n. 握；控制","hole":"n. 洞；孔；漏洞","home":"n. 家；家乡；adv. 在家；回家","hormone":"n. 激素；荷尔蒙","hot":"adj. 热的；辣的；热门的","hotel":"n. 酒店；旅馆","house":"n. 房子；议院；公司；v. 容纳","how":"adv. 如何；怎样；多么","human":"adj. 人类的；人的；n. 人类","hydrochloric":"adj. 盐酸的；氯化氢的","hypertension":"n. 高血压；过度紧张","ice":"n. 冰；冰块；v. 冰镇","if":"conj. 如果；是否","illegal":"adj. 非法的；违法的","illiteracy":"n. 文盲；无知","illness":"n. 疾病；生病","image":"n. 图像；形象；印象","importance":"n. 重要性；重要","in":"prep. 在…里面；穿着；处于","income":"n. 收入；所得","increasingly":"adv. 日益；越来越多地","inequality":"n. 不平等；不均等；不等式","inflammation":"n. 炎症；发炎","influenza":"n. 流行性感冒（简称 flu）","information":"n. 信息；资料；情报","informed":"adj. 知情的；见多识广的；有依据的","insemination":"n. 授精；受精","insights":"n. 洞察；深刻见解（insight 复数）","inspection":"n. 检查；视察；检验","instruction":"n. 指导；教学；指令；n.(pl.) 说明书","intake":"n. 摄入量；进气口；招收人数","intelligence":"n. 智力；智能；情报","intentions":"n. 意图；目的（intention 复数）","interest":"n. 兴趣；利益；利息；v. 使感兴趣","interfacial":"adj. 界面的；界面间的","interior":"n. 内部；内陆；内政；adj. 内部的","international":"adj. 国际的；世界性的","internet":"n. 互联网；因特网","interrogative":"adj. 疑问的；质问的；n. 疑问词","interval":"n. 间隔；间隙；幕间休息","into":"prep. 进入；成为；向着","inventory":"n. 库存；存货；详细清单","investment":"n. 投资；投入","ion":"n. 离子","ip":"n. 网际协议（IP）；知识产权","island":"n. 岛；岛屿","it":"pron. 它","item":"n. 项目；条款；一件商品","its":"det. 它的","itself":"pron. 它自己；本身","jewelry":"n. 珠宝；首饰","jigsaw":"n. 拼图玩具；线锯","job":"n. 工作；职位；任务","joint":"adj. 联合的；共同的；n. 关节；接头","kalman":"n. 卡尔曼（如卡尔曼滤波器 Kalman filter）","keep":"v. 保持；继续；保存；遵守","key":"n. 钥匙；关键；按键；adj. 关键的","kit":"n. 成套工具；装备包","knitted":"adj. 针织的；编织的","knowledge":"n. 知识；学问；了解","labor":"n. 劳动；劳动力；分娩；v. 努力工作","labour":"n. 劳动；劳工（美式 labor）","lactic":"adj. 乳的；乳酸的","land":"n. 土地；陆地；国家；v. 降落；登陆","language":"n. 语言；措辞","large":"adj. 大的；大规模的；广泛的","last":"adj. 最后的；上一个的；v. 持续","law":"n. 法律；规律；定律","laws":"n. 法律；定律（law 复数）","layer":"n. 层；层次；v. 分层","leading":"adj. 领先的；主要的；领衔的","learning":"n. 学习；学问；学识","leather":"n. 皮革；皮制品","letter":"n. 信；字母；文字","liberal":"adj. 自由主义的；开明的；慷慨的","life":"n. 生活；生命；寿命","light":"n. 光；灯；adj. 轻的；浅色的；v. 点亮","lighting":"n. 照明；灯光布置","like":"prep. 像；如同；v. 喜欢","limited":"adj. 有限的；受限的；有限责任的","line":"n. 线；行；排；路线；行业","linguistics":"n. 语言学","lithium":"n. 锂（化学元素）","little":"adj. 小的；少的；adv. 很少","load":"n. 负荷；负载；大量；v. 装载","local":"adj. 当地的；局部的；n. 当地人","loci":"n. 轨迹；基因座（locus 复数）","lodge":"n. 小屋；门房；v. 寄宿；提出（投诉/申诉）","logical":"adj. 逻辑的；合乎逻辑的","loom":"n. 织布机；v. 赫然耸现；逼近","loss":"n. 损失；丧失；亏损","lost":"adj. 迷路的；丢失的；错失的","love":"n./v. 爱；热爱；喜爱","low":"adj./adv. 低的；低落的；n. 低点","lyric":"n. 歌词；抒情诗；adj. 抒情的","machine":"n. 机器；机械；机构","machinery":"n. 机械（总称）；机构；体系","machining":"n. 机械加工；切削加工","macular":"adj. 黄斑的；斑点的","magnet":"n. 磁铁；有吸引力的人/物","main":"adj. 主要的；最重要的；n. 总管道","make":"v. 制作；使；成为；n. 品牌","management":"n. 管理；经营；管理层","mapping":"n. 映射；测绘；绘图","market":"n. 市场；行情；v. 推销","marketing":"n. 市场营销；推销","mass":"n. 大量；质量；群众；adj. 大规模的","maternal":"adj. 母亲的；母系的；母爱的","meaning":"n. 意义；含义；意图","measurement":"n. 测量；尺寸；衡量标准","media":"n. 媒体；传媒；介质（medium 复数）","medical":"adj. 医学的；医疗的","medicine":"n. 药；医学；内科","member":"n. 成员；会员；构件","message":"n. 消息；信息；启示","messaging":"n. 即时通讯；消息传递","method":"n. 方法；办法；条理","methods":"n. 方法；手段（method 复数）","military":"adj. 军事的；军用的；n. 军队","mill":"n. 磨坊；工厂；铣床；v. 磨碎","mind":"n. 头脑；思想；心智；v. 介意；留心","minister":"n. 部长；大臣；牧师","ministry":"n. （政府的）部；牧师职务","mirror":"n. 镜子；写照；v. 反映；映照","misconception":"n. 误解；错误观念","missouri":"n. 密苏里州 / 密苏里河","mode":"n. 模式；方式；风格；众数","model":"n. 模型；模范；型号；模特；v. 建模","molecular":"adj. 分子的","mononucleosis":"n. 单核细胞增多症","mood":"n. 情绪；心情；氛围；语气","moral":"adj. 道德的；道义上的；n. 寓意；道德规范","morally":"adv. 在道德上；道义上","morbid":"adj. 病态的；阴郁的；疾病的","motion":"n. 运动；动作；提议；v. 示意","movement":"n. 运动；移动；乐章；潮流","mower":"n. 割草机；割草工人","museum":"n. 博物馆","mutual":"adj. 相互的；共同的","name":"n. 名字；名声；v. 命名；列举","national":"adj. 国家的；民族的；国立的","nationality":"n. 国籍；民族","natural":"adj. 自然的；天生的；正常的","nature":"n. 自然；本性；性质","need":"n./v. 需要；必须；贫困","negative":"adj. 消极的；否定的；负的；阴性的","nerve":"n. 神经；勇气；紧张","nervous":"adj. 紧张的；焦虑的；神经的","network":"n. 网络；网状系统；人脉","new":"adj. 新的；新鲜的；陌生的","news":"n. 新闻；消息","night":"n. 夜晚；黑夜","no":"adv. 不；det. 没有","nodding":"adj. 点头的；打瞌睡的；n. 点头","noise":"n. 噪音；声响；干扰","nonlinear":"adj. 非线性的","nonsense":"n. 胡说；废话；荒谬的行为","normal":"adj. 正常的；标准的；正态的；n. 常态","northern":"adj. 北方的；北部的","not":"adv. 不；没有","nothing":"pron. 没有什么；无关紧要的事","notice":"n. 通知；注意；布告；v. 注意到","number":"n. 数字；数量；号码","numerical":"adj. 数值的；数字的","observatory":"n. 天文台；气象台；观象台","of":"prep. …的；属于；由…组成","off":"adv./prep. 离开；关闭；减价","office":"n. 办公室；职务；部门","official":"adj. 官方的；正式的；n. 官员","oil":"n. 油；石油；油画颜料","olympic":"adj. 奥林匹克的；奥运会的","on":"prep. 在…上；关于；adv. 继续；开启","one":"num. 一；pron. 一个人；一个","oneself":"pron. 自己；亲自","open":"adj. 开放的；公开的；v. 打开；开张","operation":"n. 运作；手术；操作；军事行动","opinion":"n. 意见；看法；主张","opportunity":"n. 机会；时机","optimal":"adj. 最优的；最佳的","or":"conj. 或者；否则","oral":"adj. 口头的；口腔的；口服的","order":"n. 顺序；命令；订单；秩序；v. 订购；命令","ore":"n. 矿石；矿砂","original":"adj. 原始的；原创的；最初的；n. 原件","osmosis":"n. 渗透作用；耳濡目染","out":"adv. 出去；在外；熄灭；用完","outrage":"n. 义愤；暴行；v. 激怒","over":"prep./adv. 在…上方；超过；结束","overall":"adj./adv. 总体的；全面的；n. 工装裤","own":"adj./pron. 自己的；v. 拥有；承认","ownership":"n. 所有权；产权","oxygen":"n. 氧气","ozone":"n. 臭氧；清新空气","pace":"n. 步伐；速度；节奏；v. 踱步","package":"n. 包裹；一揽子方案；软件包","packaging":"n. 包装；包装材料","pad":"n. 垫子；便笺本；平板；发射台","page":"n. 页；页面；v. 呼叫","pain":"n. 疼痛；痛苦；辛苦","palace":"n. 宫殿；豪宅","panel":"n. 面板；专家小组；仪表盘","park":"n. 公园；园区；v. 停车","parking":"n. 停车；停车场","part":"n. 部分；角色；零件；v. 分开","participants":"n. 参与者；参加者（participant 复数）","party":"n. 政党；聚会；一方（当事人）","passenger":"n. 乘客；旅客","pathogenic":"adj. 致病的；引起疾病的","payment":"n. 支付；款项；报酬","peaceful":"adj. 和平的；平静的；安宁的","pedestrian":"n. 行人；adj. 步行的；平淡无奇的","people":"n. 人们；民族；人民","pep":"n. 活力；精力（pep talk 鼓劲讲话）","performance":"n. 表现；性能；表演；履行","period":"n. 时期；周期；课时；句号","person":"n. 人；个人；人称","personal":"adj. 个人的；私人的；亲自的","personality":"n. 个性；性格；名人","petroleum":"n. 石油","phase":"n. 阶段；时期；相位；v. 分阶段实施","photo":"n. 照片；相片","photosynthetic":"adj. 光合作用的","picture":"n. 图画；照片；情景；v. 想象","piece":"n. 片；块；件；一篇/首作品","pins":"n. 别针；销钉；保龄球瓶（pin 复数）","place":"n. 地方；位置；名次；v. 放置","plain":"adj. 朴素的；明白的；普通的；n. 平原","plan":"n./v. 计划；规划；方案","planning":"n. 规划；计划制定","plant":"n. 植物；工厂；设备；v. 种植；安放","plate":"n. 盘子；金属板；板块；车牌","plenary":"adj. 全体的；全权的（如全体会议）","plug":"n. 插头；塞子；广告宣传；v. 堵住","point":"n. 点；要点；分数；目的；v. 指向","police":"n. 警察；警方；v. 维护治安；监管","policy":"n. 政策；方针；保险单","political":"adj. 政治的；政党的","pollutants":"n. 污染物（pollutant 复数）","populations":"n. 人口；种群；群体（population 复数）","port":"n. 港口；[计] 端口；左舷","positive":"adj. 积极的；肯定的；正的；阳性的","possible":"adj. 可能的；合理的","poverty":"n. 贫困；贫乏","power":"n. 力量；权力；电力；幂；强国","preparation":"n. 准备；筹备；制剂","presence":"n. 存在；出席；仪态","press":"n. 新闻界；出版社；印刷机；v. 按压；敦促","pressure":"n. 压力；压强；迫切性；v. 施压","prevention":"n. 预防；防止；阻止","pride":"n. 骄傲；自豪；自尊心","primary":"adj. 主要的；首要的；初级的","prime":"adj. 首要的；最佳的；质数的；n. 盛年","privacy":"n. 隐私；私密；独处","prix":"n. 奖；大奖赛（法语，如 Grand Prix）","professional":"adj. 专业的；职业的；n. 专业人士","project":"n. 项目；工程；课题；v. 预计；投射","promising":"adj. 有前途的；有希望的","proof":"n. 证据；证明；校样；adj. 防…的","protection":"n. 保护；防护；保护措施","protein":"n. 蛋白质","proxy":"n. 代理；代理人；代理服务器","psychology":"n. 心理学；心理","pull":"v./n. 拉；拖；吸引；拔","pulse":"n. 脉搏；脉冲；节奏；v. 搏动","pure":"adj. 纯净的；纯粹的；纯理论的","put":"v. 放；置于；表达","quality":"n. 质量；品质；特性；adj. 优质的","question":"n. 问题；疑问；v. 质疑；审问","quite":"adv. 相当；完全；十分","race":"n. 赛跑；竞争；种族；v. 赛跑；疾驰","racial":"adj. 种族的；人种的","radar":"n. 雷达","radiation":"n. 辐射；放射线","railway":"n. 铁路；铁道","ratio":"n. 比率；比例","raw":"adj. 生的；未加工的；原始的；刺骨的","reach":"v. 到达；达到；伸手；n. 范围","reaction":"n. 反应；回应；反作用","real-world":"adj. 现实世界的；实际生活中的","reality":"n. 现实；真实；实际","reasoning":"n. 推理；论证；理由","recognition":"n. 识别；认可；表彰；承认","recovery":"n. 恢复；复苏；康复；回收","red":"adj. 红色的；n. 红色；赤字","reef":"n. 礁；暗礁；珊瑚礁","reform":"n./v. 改革；改良；革新","refractive":"adj. 折射的；屈光的","refresh":"v. 刷新；使恢复精力；重温","refuge":"n. 庇护；避难所；庇护所","region":"n. 地区；区域；范围","regional":"adj. 地区的；区域的","regular":"adj. 定期的；常规的；有规律的","relationship":"n. 关系；联系；亲属关系","relative":"adj. 相对的；相关的；n. 亲戚","religion":"n. 宗教；信仰","renal":"adj. 肾的；肾脏的","research":"n./v. 研究；调查；探索","resentment":"n. 怨恨；愤慨；不满","resistance":"n. 抵抗；阻力；电阻；耐药性","resource":"n. 资源；财力；策略","resources":"n. 资源；财力（resource 复数）","restore":"v. 恢复；修复；归还","results":"n. 结果；成果；成绩（result 复数）","retardant":"n. 阻滞剂；阻燃剂；adj. 阻燃的","review":"n./v. 审查；复习；评论；回顾","rhinitis":"n. 鼻炎","richness":"n. 丰富；浓郁；富饶","rifle":"n. 步枪；来复枪；v. 快速翻找","right":"adj. 正确的；右边的；n. 权利；adv. 正好","rights":"n. 权利；权益；版权（right 复数）","risk":"n. 风险；危险；v. 冒…的风险","risks":"n. 风险；隐患（risk 复数）","river":"n. 河；江","rock":"n. 岩石；摇滚乐；v. 摇晃；震动","role":"n. 角色；作用；职能","room":"n. 房间；空间；余地","root":"n. 根；根源；词根；v. 生根","rope":"n. 绳子；缆索；v. 捆绑","s":"n. 字母 S；所有格后缀 's","safety":"n. 安全；安全性；保险装置","sahara":"n. 撒哈拉（沙漠）","sales":"n. 销售；销售额；销售部","satin":"n. 缎子；绸缎；adj. 光滑如缎的","sb":"abbr. 某人（somebody 的缩写）","scale":"n. 规模；比例尺；刻度；天平；鳞片","scenic":"adj. 风景优美的；舞台布景的","schnauzer":"n. 雪纳瑞犬","school":"n. 学校；学派；鱼群","science":"n. 科学；学科；理科","scientific":"adj. 科学的；严谨的","scope":"n. 范围；视野；余地；观测镜","scrutiny":"n. 仔细审查；严格监督","sea":"n. 海；海洋；大量","season":"n. 季节；赛季；旺季；v. 调味","secret":"n. 秘密；秘诀；adj. 秘密的","security":"n. 安全；保障；安保；证券","seed":"n. 种子；根源；种子选手；v. 播种","selection":"n. 选择；挑选；精选品","self":"n. 自我；自身；本性","selling":"n. 销售；推销；adj. 畅销的","sense":"n. 感觉；意识；意义；理智；v. 察觉","sentence":"n. 句子；判决；v. 宣判","septal":"adj. 隔膜的；中隔的（医学）","service":"n. 服务；公共事业；服役；维修","services":"n. 服务；业务（service 复数）","setting":"n. 环境；背景；设置；镶嵌","settlement":"n. 解决；和解；定居点；结算","sewage":"n. 污水；污物","sex":"n. 性别；性","sexual":"adj. 性的；性别的；两性的","shaft":"n. 轴；杆；竖井；一束光","shape":"n. 形状；形态；状况；v. 塑造","shear":"v. 剪；修剪；n. 剪切力","shell":"n. 壳；贝壳；炮弹；[计] 命令行外壳","shopping":"n. 购物；买东西","shoulder":"n. 肩膀；路肩；v. 肩负；承担","single":"adj. 单一的；单身的；单个的；n. 单曲","sinus":"n. 鼻窦；窦（医学）","site":"n. 地点；遗址；工地；网站","situation":"n. 情况；形势；处境","size":"n. 大小；尺寸；规模","skill":"n. 技能；技巧；熟练","skin":"n. 皮肤；外皮；v. 剥皮","sleep":"n./v. 睡眠；睡觉","slope":"n. 斜坡；坡度；斜率；v. 倾斜","social":"adj. 社会的；社交的；群居的","soil":"n. 土壤；国土；v. 弄脏","some":"det./pron. 一些；某些；大约","someone":"pron. 某人；重要人物","something":"pron. 某事；某物","sound":"n. 声音；adj. 健全的；合理的；v. 听起来","source":"n. 来源；源头；出处；消息来源","south-to-north":"adj. 南水北调的；自南向北的","soy":"n. 大豆；酱油","space":"n. 空间；太空；间隔；空格","spectrum":"n. 光谱；频谱；范围；系列","speech":"n. 演讲；言语；说话能力","speed":"n. 速度；速率；v. 加速；飞驰","spirit":"n. 精神；灵魂；情绪；烈酒","sports":"n. 体育运动；运动会","staff":"n. 全体员工；教职工；手杖","stage":"n. 阶段；舞台；v. 上演；筹办","stagnation":"n. 停滞；不景气；萧条","state":"n. 状态；国家；州；v. 陈述；声明","statistic":"n. 统计数字；统计量","statistically":"adv. 在统计上；从统计学角度","staunchly":"adv. 坚定地；忠实地","steam":"n. 蒸汽；水汽；v. 蒸；冒热气","steel":"n. 钢；钢铁","sth":"abbr. 某事/某物（something 的缩写）","storage":"n. 存储；储存；仓库","store":"n. 商店；储备；v. 储存","storm":"n. 风暴；暴风雨；轰动；v. 猛攻","story":"n. 故事；报道；楼层","strata":"n. 地层；社会阶层（stratum 复数）","strength":"n. 力量；强度；长处；兵力","strict":"adj. 严格的；严厉的；精确的","strictly":"adv. 严格地；严谨地；完全地","stroke":"n. 中风；一击；笔画；抚摸；v. 轻抚","structure":"n. 结构；构造；建筑物；v. 组织","student":"n. 学生；学者","students":"n. 学生们（student 复数）","study":"n./v. 学习；研究；书房","stunt":"n. 特技；噱头；v. 阻碍生长","subjective":"adj. 主观的；个人的","subsidiary":"adj. 附属的；次要的；n. 子公司","success":"n. 成功；成就；成功的人/事","sum":"n. 总和；金额；算术；v. 总结","summer":"n. 夏天；夏季","sunshine":"n. 阳光；日照；愉快","superiority":"n. 优势；优越性；优越感","supply":"n./v. 供应；供给；补给品","surface":"n. 表面；外表；v. 浮出水面；显露","suspension":"n. 暂停；停职；悬架；悬浮液","sustainability":"n. 可持续性；环保续航力","syndrome":"n. 综合征；典型症状","synthesis":"n. 合成；综合；融合","system":"n. 系统；体系；制度","t":"n. 字母 T；T 形物","taiwan":"n. 台湾","take":"v. 拿；带；花费；采取；接受","takeover":"n. 收购；接管","talents":"n. 人才；天赋（talent 复数）","tariff":"n. 关税；价目表","tax":"n. 税；税款；负担；v. 征税；使费力","teaching":"n. 教学；教导；学说","tears":"n. 眼泪；泪水（tear 复数）","technical":"adj. 技术的；专业的；工艺的","technological":"adj. 科技的；技术的","technology":"n. 技术；科技；工艺","telescope":"n. 望远镜；v. 缩短；嵌套","temperature":"n. 温度；气温；体温","tennis":"n. 网球","term":"n. 术语；期限；学期；条款；v. 把…称为","terms":"n. 条款；条件；措辞；关系（term 复数）","terrestrial":"adj. 陆地的；地球的；陆生的","test":"n./v. 测试；试验；测验；检验","testing":"n. 测试；检测；adj. 极具考验的","tests":"n. 测试；化验；考试（test 复数）","textual":"adj. 文本的；原文的","that":"pron./det. 那；那个；conj. 引导从句","the":"art. 这；那（定冠词）","theorem":"n. 定理；原理","theoretical":"adj. 理论的；假设的","theory":"n. 理论；学说；推测","thermal":"adj. 热的；热量的；保暖的","thermodynamics":"n. 热力学","thinking":"n. 思考；思维；想法","this":"pron./det. 这；这个","thought":"n. 想法；思想；思考","through":"prep./adv. 穿过；通过；自始至终","time":"n. 时间；次数；时代；v. 计时","times":"n. 时代；次数；倍（time 复数）","to":"prep. 向；到；对于；part. 不定式符号","toast":"n. 烤面包；祝酒；v. 烤；敬酒","together":"adv. 一起；共同；同时","tools":"n. 工具；手段（tool 复数）","torch":"n. 火炬；手电筒；焊枪","tourist":"n. 游客；观光客","trade":"n. 贸易；行业；v. 交易；交换","traffic":"n. 交通；车流；流量；非法交易","train":"n. 火车；一连串；v. 训练；培养","training":"n. 训练；培训；锻炼","translation":"n. 翻译；译文；转化","treasure":"n. 财富；珍宝；v. 珍视","treat":"v. 对待；治疗；请客；n. 款待；乐事","tree":"n. 树；树状图","trial":"n. 试验；审判；考验","triple":"adj. 三倍的；三重的；v. 增至三倍","tunnel":"n. 隧道；地道；v. 挖隧道","turn":"v. 转；变成；轮到；n. 转弯；轮次","turns":"n. 轮流；转弯（turn 复数）","twill":"n. 斜纹织物；斜纹布","twin":"n. 双胞胎之一；adj. 双胞胎的；成对的","two":"num. 二；两个","type":"n. 类型；种类；铅字；v. 打字","ultrasonic":"adj. 超声的；超声波的","unchecked":"adj. 不受约束的；未加遏制的；未检查的","under":"prep./adv. 在…下面；处于…下；少于","underground":"adj./adv. 地下的；秘密的；n. 地铁","understanding":"n. 理解；谅解；协议；adj. 体谅的","union":"n. 工会；联盟；联合；联邦","unique":"adj. 独特的；独一无二的","universal":"adj. 普遍的；全世界的；通用的","up":"adv./prep. 向上；起来；完全","upon":"prep. 在…之上；一…就（同 on）","upward":"adj./adv. 向上的；上升的","valuable":"adj. 贵重的；有价值的；宝贵的","value":"n. 价值；价值观；数值；v. 重视；估价","valve":"n. 阀门；瓣膜；电子管","various":"adj. 各种各样的；不同的","vast":"adj. 广阔的；巨大的；大量的","velocity":"n. 速度；速率（物理）","vena":"n. 静脉（vena cava 腔静脉）","ventricular":"adj. 心室的；脑室的","verification":"n. 验证；核实；确认","versa":"adv. 反之亦然（vice versa）","vibration":"n. 振动；震动；颤动","video":"n. 视频；录像；adj. 视频的","visa":"n. 签证","viscosity":"n. 黏度；黏性","visual":"adj. 视觉的；视力的；直观的","voltage":"n. 电压","wages":"n. 工资；报酬（wage 复数）","waiver":"n. 放弃；豁免；弃权声明","wall":"n. 墙；壁；屏障","war":"n. 战争；冲突；斗争","warehouse":"n. 仓库；货栈","warm":"adj. 温暖的；热情的；v. 使变暖","waste":"n. 浪费；废物；v. 浪费；adj. 废弃的","water":"n. 水；水域；v. 浇水","watergate":"n. 水门事件；水闸","waters":"n. 水域；领海（water 复数）","watery":"adj. 含水的；稀薄的；泪汪汪的","wax":"n. 蜡；v. 打蜡；（月亮）渐盈","way":"n. 方法；道路；方向；方面","wealth":"n. 财富；富裕；大量","wear":"v. 穿戴；磨损；n. 穿着；磨损","weather":"n. 天气；气象；v. 经受住；风化","web":"n. 网；蜘蛛网；万维网","website":"n. 网站","wedding":"n. 婚礼；结婚庆典","weight":"n. 重量；体重；砝码；重要性","welding":"n. 焊接；熔接","wheel":"n. 轮子；方向盘；v. 推（车）；盘旋","wind":"n. 风；v. 蜿蜒；上发条；缠绕","window":"n. 窗户；窗口；机会之窗","wire":"n. 电线；金属丝；电报；v. 接线","wiring":"n. 布线；线路系统","with":"prep. 和；用；具有；随着","without":"prep. 没有；不；在…之外","women":"n. 女性；妇女（woman 复数）","wording":"n. 措辞；用词；表达方式","work":"n. 工作；作品；工厂；v. 工作；起作用","worker":"n. 工人；工作者；员工","works":"n. 作品；著作；工厂；工程（work 复数）","wrist":"n. 手腕；腕关节","written":"adj. 书面的；笔试的；写好的","year":"n. 年；年度；年代","you":"pron. 你；你们","your":"det. 你的；你们的","youth":"n. 青年；青春；年轻人","zero":"num./n. 零；零点；v. 归零","zone":"n. 区域；地带；时区"};
+
+    // Offline Word Index (combines BUILTIN_WORDS + Word Family entries + Mini-Glossary)
+    const OFFLINE_WORD_INDEX = (() => {
+      const byWord = new Map();
+      const relCnMap = new Map();
+      BUILTIN_WORDS.forEach(w => {
+        const key = String(w.w || "").toLowerCase();
+        if (key && !byWord.has(key)) byWord.set(key, w);
+        (w.rel || []).forEach(r => {
+          const m = String(r || "").trim().match(/^([a-zA-Z]+(?:-[a-zA-Z]+)*)\s*[（(](.+)[）)]$/);
+          if (m) {
+            const rk = m[1].toLowerCase();
+            if (!relCnMap.has(rk)) relCnMap.set(rk, m[2].trim());
+          }
+        });
+      });
+      return { byWord, relCnMap };
+    })();
+
+    function parseCollocationEntry(raw) {
+      const str = String(raw || "").trim();
+      const idx = str.search(/[（(]/);
+      if (idx > 0) {
+        const en = str.slice(0, idx).trim();
+        const cn = str.slice(idx).replace(/^[（(]/, "").replace(/[）)]$/, "").trim();
+        return { en, cn };
+      }
+      return { en: str, cn: "" };
+    }
+
+    function parseRelEntry(raw) {
+      const str = String(raw || "").trim();
+      const m = str.match(/^([a-zA-Z]+(?:-[a-zA-Z]+)*)\s*[（(](.+)[）)]$/);
+      if (m) {
+        return { word: m[1].trim(), cn: m[2].trim() };
+      }
+      const fallback = str.match(/^([a-zA-Z]+(?:-[a-zA-Z]+)*)/);
+      return { word: fallback ? fallback[1] : str, cn: str };
+    }
+
+    function extractPosFromCn(cnStr) {
+      const m = String(cnStr || "").trim().match(/^([a-z]{1,5}\.(?:\/[a-z]{1,5}\.)*)\s*/i);
+      return m ? m[1] : "";
+    }
+
+    function lookupOfflineWord(rawWord, overrideCn = "") {
+      const displayWord = String(rawWord || "").trim();
+      const low = displayWord.toLowerCase();
+      const customMatch = (typeof appState !== "undefined" && Array.isArray(appState.customWords))
+        ? appState.customWords.find(cw => String(cw.w || "").toLowerCase() === low)
+        : null;
+      const corpusEntry = customMatch || OFFLINE_WORD_INDEX.byWord.get(low) || null;
+
+      if (overrideCn) {
+        return {
+          word: displayWord,
+          pos: extractPosFromCn(overrideCn) || (corpusEntry ? (corpusEntry.pos || "") : ""),
+          ipa: corpusEntry ? (corpusEntry.ipa || "") : "",
+          uk: corpusEntry ? (corpusEntry.uk || "") : "",
+          cn: overrideCn,
+          en: corpusEntry ? (corpusEntry.en || "") : "",
+          ex: corpusEntry ? (corpusEntry.ex || "") : "",
+          exCn: corpusEntry ? (corpusEntry.exCn || "") : "",
+          af: corpusEntry ? (corpusEntry.af || "") : "",
+          corpusWord: corpusEntry
+        };
+      }
+
+      if (corpusEntry) {
+        return {
+          word: displayWord,
+          pos: corpusEntry.pos || extractPosFromCn(corpusEntry.cn),
+          ipa: corpusEntry.ipa || "",
+          uk: corpusEntry.uk || "",
+          cn: corpusEntry.cn || "",
+          en: corpusEntry.en || "",
+          ex: corpusEntry.ex || "",
+          exCn: corpusEntry.exCn || "",
+          af: corpusEntry.af || "",
+          corpusWord: corpusEntry
+        };
+      }
+
+      if (OFFLINE_WORD_INDEX.relCnMap.has(low)) {
+        const cn = OFFLINE_WORD_INDEX.relCnMap.get(low);
+        return { word: displayWord, pos: extractPosFromCn(cn), ipa: "", uk: "", cn, en: "", ex: "", exCn: "", af: "", corpusWord: null };
+      }
+
+      if (Object.prototype.hasOwnProperty.call(COLLOCATION_MINI_GLOSSARY, low)) {
+        const cn = COLLOCATION_MINI_GLOSSARY[low];
+        return { word: displayWord, pos: extractPosFromCn(cn), ipa: "", uk: "", cn, en: "", ex: "", exCn: "", af: "", corpusWord: null };
+      }
+
+      // Simple morphological lemmatization fallback (-ies, -es, -s, -ied, -ed, -ing)
+      const lemmaCandidates = [];
+      if (low.endsWith("ies") && low.length > 4) lemmaCandidates.push(low.slice(0, -3) + "y");
+      if (low.endsWith("es") && low.length > 3) lemmaCandidates.push(low.slice(0, -2), low.slice(0, -1));
+      if (low.endsWith("s") && low.length > 3) lemmaCandidates.push(low.slice(0, -1));
+      if (low.endsWith("ied") && low.length > 4) lemmaCandidates.push(low.slice(0, -3) + "y");
+      if (low.endsWith("ed") && low.length > 3) lemmaCandidates.push(low.slice(0, -2), low.slice(0, -1));
+      if (low.endsWith("ing") && low.length > 5) lemmaCandidates.push(low.slice(0, -3), low.slice(0, -3) + "e");
+
+      for (const cand of lemmaCandidates) {
+        const cEntry = OFFLINE_WORD_INDEX.byWord.get(cand);
+        if (cEntry) {
+          return {
+            word: displayWord,
+            pos: cEntry.pos || extractPosFromCn(cEntry.cn),
+            ipa: cEntry.ipa || "",
+            uk: cEntry.uk || "",
+            cn: `${cEntry.cn}（原形：${cEntry.w}）`,
+            en: cEntry.en || "",
+            ex: cEntry.ex || "",
+            exCn: cEntry.exCn || "",
+            af: cEntry.af || "",
+            corpusWord: cEntry
+          };
+        }
+        if (OFFLINE_WORD_INDEX.relCnMap.has(cand)) {
+          const cn = OFFLINE_WORD_INDEX.relCnMap.get(cand);
+          return { word: displayWord, pos: extractPosFromCn(cn), ipa: "", uk: "", cn: `${cn}（原形：${cand}）`, en: "", ex: "", exCn: "", af: "", corpusWord: null };
+        }
+        if (Object.prototype.hasOwnProperty.call(COLLOCATION_MINI_GLOSSARY, cand)) {
+          const cn = COLLOCATION_MINI_GLOSSARY[cand];
+          return { word: displayWord, pos: extractPosFromCn(cn), ipa: "", uk: "", cn: `${cn}（原形：${cand}）`, en: "", ex: "", exCn: "", af: "", corpusWord: null };
+        }
+      }
+
+      return { word: displayWord, pos: "", ipa: "", uk: "", cn: "", en: "", ex: "", exCn: "", af: "", corpusWord: null };
+    }
 
     // Safe Storage Helper (lossless merge across updates, v1 migration & embedded HTML state)
     const STORAGE_KEY = "cet6_550_studio_v2_github";
@@ -3518,7 +3798,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const colEl = document.getElementById("fc-collocations");
       if (hasPh) {
         colWrap.classList.remove("hidden");
-        colEl.innerHTML = w.ph.map(c => `<span class="px-2.5 py-1 rounded-lg text-xs bg-[#F5F4EF] text-[#1F2328]">${escapeHtml(c)}</span>`).join("");
+        colEl.innerHTML = w.ph.map(c => {
+          const { en, cn } = parseCollocationEntry(c);
+          const enTokens = en.split(/([a-zA-Z]+(?:-[a-zA-Z]+)*)/g).map(part => {
+            if (/^[a-zA-Z]+(?:-[a-zA-Z]+)*$/.test(part)) {
+              return `<button type="button" class="lookup-token" data-lookup-word="${escapeHtml(part)}" data-phrase-en="${escapeHtml(en)}" data-phrase-cn="${escapeHtml(cn)}">${escapeHtml(part)}</button>`;
+            }
+            return escapeHtml(part);
+          }).join("");
+          const cnBtn = cn
+            ? `<button type="button" class="ph-cn-btn" data-lookup-phrase="1" data-phrase-en="${escapeHtml(en)}" data-phrase-cn="${escapeHtml(cn)}">（${escapeHtml(cn)}）</button>`
+            : "";
+          return `<span class="ph-chip">${enTokens}${cnBtn}</span>`;
+        }).join("");
       } else {
         colWrap.classList.add("hidden");
       }
@@ -3527,7 +3819,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const relEl = document.getElementById("fc-rel");
       if (hasRel) {
         relWrap.classList.remove("hidden");
-        relEl.innerHTML = w.rel.map(r => `<span class="px-2.5 py-1 rounded-lg text-xs bg-[#EDF4F1]/75 text-[#2D5A4C]">${escapeHtml(r)}</span>`).join("");
+        relEl.innerHTML = w.rel.map(r => {
+          const { word, cn } = parseRelEntry(r);
+          return `<button type="button" class="rel-chip" data-rel-word="${escapeHtml(word)}" data-rel-cn="${escapeHtml(cn)}"><span class="rel-chip-word">${escapeHtml(word)}</span><span>(${escapeHtml(cn)})</span></button>`;
+        }).join("");
       } else {
         relWrap.classList.add("hidden");
       }
@@ -4187,7 +4482,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       clone.querySelectorAll(".tab-btn").forEach(b => {
         b.setAttribute("data-active", String(b.getAttribute("data-tab") === "flashcard"));
       });
-      ["#checkin-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -4936,6 +5231,166 @@ Check your Browserslist config to be sure that your targets are set up correctly
     bindSpellProxy("cloze-mobile-input", "cloze", clozeSpeller);
     syncTouchKeyboardVisibility();
 
+    // Word Lookup Modal Controller (Collocations & Word Family Quick Lookup + Auto-Pronounce)
+    const wordLookupModal = document.getElementById("word-lookup-modal");
+    let activeLookupSpeakText = "";
+    let activeLookupPhraseEn = "";
+    let activeLookupPhraseCn = "";
+    let activeLookupCorpusWord = null;
+
+    function closeWordLookup() {
+      if (wordLookupModal) wordLookupModal.classList.add("hidden");
+    }
+
+    function openWordLookup({ word, source = "word", overrideCn = "", phraseEn = "", phraseCn = "" }) {
+      const target = String(word || "").trim();
+      if (!target || !wordLookupModal) return;
+
+      const isPhrase = source === "collocation-phrase";
+      const info = isPhrase
+        ? { word: target, pos: "", ipa: "", uk: "", cn: overrideCn || phraseCn || "", en: "", ex: "", exCn: "", af: "", corpusWord: null }
+        : lookupOfflineWord(target, overrideCn);
+
+      activeLookupSpeakText = info.word;
+      activeLookupPhraseEn = phraseEn || "";
+      activeLookupPhraseCn = phraseCn || "";
+      activeLookupCorpusWord = info.corpusWord || null;
+
+      const badgeMap = {
+        "rel": "同根派生",
+        "collocation-word": "高频搭配 · 单词速查",
+        "collocation-phrase": "高频搭配"
+      };
+      document.getElementById("wl-badge").textContent = badgeMap[source] || "单词速查";
+      document.getElementById("wl-word").textContent = info.word;
+      document.getElementById("wl-pos").textContent = info.pos || "";
+
+      const isUK = document.getElementById("toggle-accent").checked;
+      const ipaText = (isUK && info.uk) ? info.uk : (info.ipa || "");
+      const ipaEl = document.getElementById("wl-ipa");
+      if (ipaText) {
+        ipaEl.textContent = ipaText;
+        ipaEl.classList.remove("hidden");
+      } else {
+        ipaEl.classList.add("hidden");
+      }
+
+      document.getElementById("wl-cn").textContent = info.cn || (phraseCn ? `所属搭配义：${phraseCn}` : "暂未收录该词条释义");
+
+      const enEl = document.getElementById("wl-en");
+      if (info.en) {
+        enEl.textContent = info.en;
+        enEl.classList.remove("hidden");
+      } else {
+        enEl.classList.add("hidden");
+      }
+
+      const exWrap = document.getElementById("wl-example-wrap");
+      if (info.ex) {
+        document.getElementById("wl-example").innerHTML = formatSentenceWithHighlight(info.ex, info.af || info.word, false);
+        document.getElementById("wl-example-cn").textContent = info.exCn || "";
+        exWrap.classList.remove("hidden");
+      } else {
+        exWrap.classList.add("hidden");
+      }
+
+      const phraseWrap = document.getElementById("wl-phrase-wrap");
+      if (phraseEn) {
+        document.getElementById("wl-phrase-en").textContent = phraseEn;
+        document.getElementById("wl-phrase-cn").textContent = phraseCn || "";
+        const wordsBox = document.getElementById("wl-phrase-words");
+        const tokens = phraseEn.match(/[a-zA-Z]+(?:-[a-zA-Z]+)*/g) || [];
+        const uniqueTokens = Array.from(new Set(tokens));
+        wordsBox.innerHTML = uniqueTokens.map(tok => {
+          const isCur = !isPhrase && tok.toLowerCase() === info.word.toLowerCase();
+          return `<button type="button" data-sib-word="${escapeHtml(tok)}" class="px-2.5 py-1 rounded-full text-xs cursor-pointer border-0 transition ${isCur ? "bg-[#2D5A4C] text-white font-medium" : "bg-[#F3F2EC] text-[#1F2328] hover:bg-[#EDF4F1] hover:text-[#2D5A4C]"}">${escapeHtml(tok)}</button>`;
+        }).join("");
+        phraseWrap.classList.remove("hidden");
+      } else {
+        phraseWrap.classList.add("hidden");
+      }
+
+      const jumpWrap = document.getElementById("wl-jump-wrap");
+      const canJump = !!(info.corpusWord && (!currentCard || info.corpusWord.id !== currentCard.id));
+      jumpWrap.classList.toggle("hidden", !canJump);
+
+      wordLookupModal.classList.remove("hidden");
+
+      // Auto-pronounce once immediately inside click gesture (works cleanly on desktop, iOS & Android)
+      speak(activeLookupSpeakText);
+    }
+
+    document.getElementById("fc-collocations").addEventListener("click", e => {
+      const tokBtn = e.target.closest(".lookup-token");
+      if (tokBtn) {
+        tokBtn.blur();
+        openWordLookup({
+          word: tokBtn.dataset.lookupWord,
+          source: "collocation-word",
+          phraseEn: tokBtn.dataset.phraseEn || "",
+          phraseCn: tokBtn.dataset.phraseCn || ""
+        });
+        return;
+      }
+      const cnBtn = e.target.closest(".ph-cn-btn");
+      if (cnBtn) {
+        cnBtn.blur();
+        openWordLookup({
+          word: cnBtn.dataset.phraseEn || "",
+          source: "collocation-phrase",
+          overrideCn: cnBtn.dataset.phraseCn || "",
+          phraseEn: cnBtn.dataset.phraseEn || "",
+          phraseCn: cnBtn.dataset.phraseCn || ""
+        });
+      }
+    });
+
+    document.getElementById("fc-rel").addEventListener("click", e => {
+      const chip = e.target.closest(".rel-chip");
+      if (!chip) return;
+      chip.blur();
+      openWordLookup({
+        word: chip.dataset.relWord || "",
+        source: "rel",
+        overrideCn: chip.dataset.relCn || ""
+      });
+    });
+
+    document.getElementById("wl-phrase-words").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-sib-word]");
+      if (!btn) return;
+      btn.blur();
+      openWordLookup({
+        word: btn.dataset.sibWord,
+        source: "collocation-word",
+        phraseEn: activeLookupPhraseEn,
+        phraseCn: activeLookupPhraseCn
+      });
+    });
+
+    document.getElementById("btn-wl-speak").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (activeLookupSpeakText) speak(activeLookupSpeakText);
+    });
+    document.getElementById("btn-wl-speak-phrase").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (activeLookupPhraseEn) speak(activeLookupPhraseEn);
+    });
+    document.getElementById("btn-wl-jump").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (!activeLookupCorpusWord) return;
+      const target = activeLookupCorpusWord;
+      closeWordLookup();
+      currentCard = target;
+      cardRevealed = true;
+      renderFlashcard();
+      if (isAutoReadOn()) speak(target.w);
+    });
+    document.getElementById("btn-close-lookup").addEventListener("click", closeWordLookup);
+    wordLookupModal.addEventListener("click", e => {
+      if (e.target === wordLookupModal) closeWordLookup();
+    });
+
     // Global Keyboard Listener (Qwerty-Learner Real-time Typing + Flashcard Shortcuts)
     function isTypingInTextField() {
       const el = document.activeElement;
@@ -4947,6 +5402,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     window.addEventListener("keydown", e => {
+      if (wordLookupModal && !wordLookupModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeWordLookup();
+        else if (e.key.toLowerCase() === "p" && activeLookupSpeakText) speak(activeLookupSpeakText);
+        return;
+      }
       if (!checkinModal.classList.contains("hidden")) {
         if (e.key === "Escape") checkinModal.classList.add("hidden");
         return;
