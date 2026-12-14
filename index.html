@@ -585,88 +585,456 @@ Check your Browserslist config to be sure that your targets are set up correctly
       text-underline-offset: 3px;
     }
 
-    /* Confusable Words Vertical Bracket Board */
-    .conf-card {
-      background-color: #FFFFFF;
-      border-radius: 20px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      border: 1.5px solid transparent;
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    /* Confusable Words Editorial Bracket Board (Oxford Root Notes Aesthetic) */
+    .conf-topbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 6px 0 18px;
+      border-bottom: 1px solid rgba(30, 77, 64, 0.09);
     }
-    .conf-card.conf-drop-active {
-      border-color: #2D5A4C;
-      background-color: #F7FBF9;
-      box-shadow: 0 6px 28px rgba(45, 90, 76, 0.12);
+    .conf-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
+    .conf-search-input {
+      width: 186px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(252, 251, 248, 0.85);
+      border: 1px solid rgba(30, 77, 64, 0.12);
+      color: #1B2A24;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .conf-search-input::placeholder {
+      color: rgba(27, 42, 36, 0.4);
+    }
+    .conf-search-input:focus {
+      background: #FCFBF8;
+      border-color: rgba(30, 77, 64, 0.36);
+      box-shadow: 0 0 0 3px rgba(30, 77, 64, 0.08);
+    }
+    .conf-ctrl-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid rgba(30, 77, 64, 0.13);
+      background: rgba(252, 251, 248, 0.82);
+      color: #1B2A24;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .conf-ctrl-btn:hover {
+      background: #FCFBF8;
+      border-color: rgba(30, 77, 64, 0.28);
+      color: #1E4D40;
+    }
+    .conf-ctrl-btn[data-active="true"] {
+      background: rgba(30, 77, 64, 0.1);
+      border-color: rgba(30, 77, 64, 0.28);
+      color: #1E4D40;
+      font-weight: 600;
+    }
+    .conf-ctrl-primary {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid #1E4D40;
+      background: #1E4D40;
+      color: #FCFBF8;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+    .conf-ctrl-primary:hover {
+      background: #173D32;
+      box-shadow: 0 6px 18px -10px rgba(30, 77, 64, 0.55);
+    }
+    .conf-ctrl-primary:active,
+    .conf-ctrl-btn:active {
+      transform: scale(0.97);
+    }
+    @media (max-width: 640px) {
+      .conf-controls {
+        width: 100%;
+        gap: 8px;
+      }
+      .conf-search-input {
+        flex: 1 1 0%;
+        min-width: 96px;
+        width: auto;
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+      .conf-ctrl-btn,
+      .conf-ctrl-primary {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+    }
+
+    /* On-Demand Drag-to-Create Zone (hidden at rest, slides out on dragstart) */
     .conf-drop-new {
-      border: 1.5px dashed #D6D3CA;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      padding: 0 16px;
+      border: 0 dashed rgba(30, 77, 64, 0.3);
       border-radius: 16px;
-      background-color: #FAF9F5;
-      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+      background: rgba(252, 251, 248, 0.72);
+      color: rgba(30, 77, 64, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition:
+        height 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        margin 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+    }
+    #panel-confusable.conf-is-dragging .conf-drop-new {
+      height: 54px;
+      opacity: 1;
+      margin: 14px 0 4px;
+      border-width: 1.5px;
+      pointer-events: auto;
+      transform: translateY(0);
     }
     .conf-drop-new.conf-drop-active {
-      border-color: #2D5A4C;
-      background-color: #EDF4F1;
-      color: #2D5A4C;
+      border-color: #1E4D40 !important;
+      background: rgba(30, 77, 64, 0.08) !important;
+      color: #1E4D40 !important;
     }
+
+    /* Two-Column Natural-Height Editorial Grid */
+    .conf-groups-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 22px;
+    }
+    @media (min-width: 860px) {
+      .conf-groups-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Editorial Bracket Contrast Card */
+    .conf-card {
+      background-color: #FCFBF8;
+      border-radius: 20px;
+      border: 1px solid rgba(30, 77, 64, 0.09);
+      box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.08);
+      padding: 22px 24px 16px;
+      transition: border-color 0.24s ease, background-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .conf-card:hover {
+      border-color: rgba(30, 77, 64, 0.16);
+      box-shadow: 0 16px 36px -22px rgba(27, 42, 36, 0.12);
+    }
+    .conf-card.conf-drop-active {
+      border-color: #1E4D40;
+      background-color: #F8FBF9;
+      box-shadow: 0 16px 36px -18px rgba(30, 77, 64, 0.18);
+    }
+    .conf-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .conf-card-title {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #1E4D40;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.18s ease;
+    }
+    .conf-card-title:hover {
+      opacity: 0.72;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+    .conf-card-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.38);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .conf-card-del {
+      opacity: 0;
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: rgba(27, 42, 36, 0.42);
+      cursor: pointer;
+      transition: opacity 0.22s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+    .conf-card:hover .conf-card-del,
+    .conf-card:focus-within .conf-card-del {
+      opacity: 1;
+    }
+    .conf-card-del:hover {
+      color: #B85D3B;
+      background-color: rgba(184, 93, 59, 0.08);
+    }
+
+    /* Slender Vertical Curly Brace + De-Nested Word Rows */
     .conf-bracket-layout {
       display: flex;
       align-items: stretch;
-      gap: 8px;
+      gap: 10px;
     }
     .conf-brace-svg {
-      width: 22px;
-      min-height: 54px;
+      width: 18px;
+      min-height: 52px;
       flex-shrink: 0;
-      color: #2D5A4C;
-      opacity: 0.78;
+      margin: 10px 0;
+      color: rgba(30, 77, 64, 0.32);
+      transition: color 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .conf-card:hover .conf-brace-svg,
+    .conf-card.conf-drop-active .conf-brace-svg {
+      color: rgba(30, 77, 64, 0.85);
+    }
+    .conf-rows-stack {
+      flex: 1 1 0%;
+      min-width: 0;
     }
     .conf-word-row {
-      border-radius: 12px;
-      background-color: #FAF9F5;
-      border: 1.5px solid transparent;
-      transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 8px 11px 4px;
+      background: transparent;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.16s ease;
+    }
+    .conf-word-row + .conf-word-row {
+      border-top-color: rgba(27, 42, 36, 0.06);
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
     }
     .conf-word-row:hover {
-      background-color: #F4F2EC;
+      background-color: rgba(30, 77, 64, 0.03);
+      border-radius: 10px;
     }
     .conf-word-row.conf-dragging {
-      opacity: 0.45;
+      opacity: 0.42;
     }
     .conf-word-row.conf-row-over {
-      border-color: #2D5A4C;
-      background-color: #EDF4F1;
+      border-color: rgba(30, 77, 64, 0.45);
+      background-color: rgba(30, 77, 64, 0.06);
+      border-radius: 10px;
     }
     .conf-drag-handle {
+      opacity: 0;
       cursor: grab;
-      color: #B0AEA6;
+      color: rgba(27, 42, 36, 0.32);
       user-select: none;
       line-height: 1;
-      padding: 2px 3px;
+      padding: 3px 2px;
+      font-size: 11px;
+      letter-spacing: -1px;
+      transition: opacity 0.18s ease, color 0.18s ease;
+    }
+    .conf-word-row:hover .conf-drag-handle,
+    .conf-word-row:focus-within .conf-drag-handle {
+      opacity: 1;
+    }
+    .conf-drag-handle:hover {
+      color: #1E4D40;
     }
     .conf-drag-handle:active {
       cursor: grabbing;
     }
+
+    /* Print-Grade Terracotta Diff Letter Highlight (preserves serif kerning) */
     .conf-diff {
-      background-color: #FAF0D7;
-      color: #9A5B13;
-      border-radius: 4px;
+      background-color: rgba(184, 93, 59, 0.12);
+      color: #A84A28;
+      border-radius: 3px;
       padding: 0 2px;
       font-weight: 700;
+      box-shadow: inset 0 -1.5px 0 rgba(184, 93, 59, 0.52);
     }
+    .conf-ipa {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: rgba(27, 42, 36, 0.45);
+    }
+    .conf-item-cn {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(27, 42, 36, 0.72);
+      margin-top: 2px;
+    }
+
+    /* Frosted-Glass Blur Mask Mode (Hover Row or Tap to Peek) */
     .conf-cn-masked {
-      color: transparent !important;
-      background-color: #ECEAE3;
-      border-radius: 6px;
+      filter: blur(5px);
+      opacity: 0.62;
       user-select: none;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: filter 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
     }
-    .conf-cn-masked:hover,
+    .conf-word-row:hover .conf-cn-masked,
     .conf-cn-masked.conf-cn-revealed {
-      color: #6E7781 !important;
-      background-color: transparent;
+      filter: blur(0);
+      opacity: 1;
     }
+
+    /* Minimalist Borderless Audio Icon & Silent Row Delete */
+    .conf-speak-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: rgba(30, 77, 64, 0.52);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.14s ease, background-color 0.18s ease;
+    }
+    .conf-speak-btn:hover {
+      color: #1E4D40;
+      background-color: rgba(30, 77, 64, 0.06);
+    }
+    .conf-speak-btn:active {
+      transform: scale(0.92);
+    }
+    .conf-speak-btn.is-speaking {
+      color: #1E4D40;
+      background-color: rgba(30, 77, 64, 0.1);
+    }
+    .conf-del-item {
+      opacity: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: rgba(27, 42, 36, 0.36);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.18s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+    .conf-word-row:hover .conf-del-item,
+    .conf-word-row:focus-within .conf-del-item {
+      opacity: 1;
+    }
+    .conf-del-item:hover {
+      color: #B85D3B;
+      background-color: rgba(184, 93, 59, 0.09);
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .conf-card-del,
+      .conf-drag-handle,
+      .conf-del-item {
+        opacity: 0.5;
+      }
+    }
+
+    /* Collapsible Reading/Editing Card Footer (0fr -> 1fr smooth expand) */
+    .conf-card-foot {
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(27, 42, 36, 0.06);
+    }
+    .conf-foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .conf-foot-toggle {
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.52);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .conf-foot-toggle:hover,
+    .conf-foot-toggle[data-open="true"] {
+      color: #1E4D40;
+      background-color: rgba(30, 77, 64, 0.05);
+    }
+    .conf-foot-chevron {
+      display: inline-block;
+      font-size: 10px;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .conf-foot-toggle[data-open="true"] .conf-foot-chevron {
+      transform: rotate(180deg);
+    }
+    .conf-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.24s ease,
+        margin-top 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .conf-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+    }
+    .conf-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .conf-collapse.is-open.is-overflow-visible .conf-collapse-inner {
+      overflow: visible;
+    }
+
+    /* Autocomplete & Hairline Transparent Recommendation Pills */
     .conf-ac-wrap {
       position: relative;
     }
@@ -676,10 +1044,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       right: 0;
       top: calc(100% + 4px);
       z-index: 30;
-      background: #FFFFFF;
+      background: #FCFBF8;
       border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      border: 1px solid #ECEAE3;
+      box-shadow: 0 12px 30px rgba(27, 42, 36, 0.11);
+      border: 1px solid rgba(30, 77, 64, 0.13);
       overflow: hidden;
       max-height: 220px;
       overflow-y: auto;
@@ -699,35 +1067,38 @@ Check your Browserslist config to be sure that your targets are set up correctly
       transition: background-color 0.12s ease;
     }
     .conf-ac-item:hover {
-      background-color: #EDF4F1;
+      background-color: rgba(30, 77, 64, 0.07);
     }
     .conf-sim-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 9999px;
-      background-color: #F3F2EC;
-      color: #4B5563;
+      background-color: transparent;
+      color: rgba(27, 42, 36, 0.72);
       font-size: 11.5px;
-      border: none;
+      border: 1px solid rgba(27, 42, 36, 0.14);
       cursor: grab;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
     .conf-sim-pill:hover {
-      background-color: #EDF4F1;
-      color: #2D5A4C;
+      border-color: #1E4D40;
+      background-color: rgba(30, 77, 64, 0.05);
+      color: #1E4D40;
     }
 
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
-      padding-top: 66px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 66px 24px 64px;
       transform: scale(1) translateX(0);
       transform-origin: center top;
       transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: transform;
     }
-    @media (min-width: 1180px) {
+    @media (min-width: 1320px) {
       .app-canvas {
         padding-top: 26px;
       }
@@ -1204,7 +1575,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </div>
   </aside>
 
-  <div id="app-canvas" class="app-canvas max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 space-y-5">
+  <div id="app-canvas" class="app-canvas space-y-5">
 
     <!-- Minimalist Editorial Header -->
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 hairline-b">
@@ -2681,34 +3052,36 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     <!-- TAB 6: CONFUSABLE WORDS VERTICAL BRACKET BOARD -->
     <section id="panel-confusable" class="hidden space-y-5">
-      <!-- Top Header & Controls -->
-      <article class="reading-card p-6 sm:p-8 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 hairline-b">
-          <div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h2 class="text-base sm:text-lg font-bold text-[#1F2328]">形近易混词 · 大括号对比板</h2>
-              <span id="conf-group-count" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EDF4F1] text-[#2D5A4C] tabular-nums">0 组</span>
+      <!-- De-carded Editorial Top Header & Strict Single-Row Controls -->
+      <div>
+        <div class="conf-topbar">
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <h2 class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1B2A24] leading-tight">
+                形近易混词 · 大括号对比板
+              </h2>
+              <span id="conf-group-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1E4D40]/70 tabular-nums">04 组</span>
             </div>
-            <p class="text-xs text-[#6E7781] mt-1">自动标出差异字母与形近推荐；支持直接拖拽单词跨组归类、调整顺序或拖入新建区域。</p>
+            <p class="text-xs text-[#1B2A24]/50 mt-1.5">自动标出差异字母与形近推荐；拖拽任意单词可跨组归类、调整顺序或拆出新组。</p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <input id="conf-search" type="text" placeholder="搜索易混词或标签..." class="soft-input w-40 sm:w-44 px-3 py-1.5 text-xs">
-            <button id="btn-conf-mask" type="button" class="soft-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer" title="隐藏中文释义进行考前自测">
+          <div class="conf-controls">
+            <input id="conf-search" type="text" placeholder="搜索易混词或标签..." class="conf-search-input">
+            <button id="btn-conf-mask" type="button" data-active="false" class="conf-ctrl-btn" title="隐藏中文释义进行考前自测">
               遮义自测
             </button>
-            <button id="btn-conf-new-toggle" type="button" class="primary-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
+            <button id="btn-conf-new-toggle" type="button" class="conf-ctrl-primary">
               + 新建大括号组
             </button>
           </div>
         </div>
 
         <!-- Quick-Stage Tray (words sent from Flashcard / Lookup Modal, draggable into any bracket group) -->
-        <div id="conf-tray" class="hidden p-4 rounded-2xl bg-[#EDF4F1]/65 space-y-2.5 card-reveal">
+        <div id="conf-tray" class="hidden mt-4 p-4 rounded-2xl bg-[#EDF4F1]/75 border border-[#1E4D40]/10 space-y-2.5 card-reveal">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="text-xs font-medium text-[#2D5A4C]">
-              待归类单词 <span class="text-[#6E7781] font-normal">（拖到下方任意大括号组，或点击直接新建一组）</span>
+            <div class="text-xs font-medium text-[#1E4D40]">
+              待归类单词 <span class="text-[#1B2A24]/55 font-normal">（拖到下方任意大括号组，或点击直接新建一组）</span>
             </div>
-            <button id="btn-conf-clear-tray" type="button" class="text-xs text-[#6E7781] hover:text-[#1F2328] bg-transparent border-0 cursor-pointer">
+            <button id="btn-conf-clear-tray" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">
               清空暂存
             </button>
           </div>
@@ -2716,10 +3089,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
 
         <!-- Inline New Group Creator (collapsible) -->
-        <div id="conf-new-box" class="hidden p-4 sm:p-5 rounded-2xl bg-[#F9F8F4] space-y-3 card-reveal">
+        <div id="conf-new-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FCFBF8] border border-[#1E4D40]/10 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.08);">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[#1F2328]">新建形近词大括号组</span>
-            <button id="btn-conf-new-cancel" type="button" class="text-xs text-[#6E7781] hover:text-[#1F2328] bg-transparent border-0 cursor-pointer">收起</button>
+            <span class="text-xs font-semibold text-[#1B2A24]">新建形近词大括号组</span>
+            <button id="btn-conf-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <input id="conf-new-title" type="text" placeholder="括号标签（可选，如 ad-pt / 一字之差）" class="soft-input px-3.5 py-2 text-xs">
@@ -2731,21 +3104,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
           </div>
           <div id="conf-new-similar" class="hidden flex items-center flex-wrap gap-1.5 text-xs"></div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
-            <span id="conf-new-msg" class="text-xs text-[#6E7781]">输入英文单词后可点下方形近词一起收进同一组</span>
-            <button id="btn-conf-create" type="button" class="primary-btn px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer shrink-0">
+            <span id="conf-new-msg" class="text-xs text-[#1B2A24]/50">输入英文单词后可点下方形近词一起收进同一组</span>
+            <button id="btn-conf-create" type="button" class="conf-ctrl-primary">
               创建大括号组
             </button>
           </div>
         </div>
 
-        <!-- Drag-here-to-create Drop Zone -->
-        <div id="conf-drop-new" class="conf-drop-new px-4 py-3 text-center text-xs text-[#6E7781]">
-          将任意单词卡片或形近词胶囊拖拽到这里，即可快速拆出一个新的大括号组
+        <!-- On-Demand Drag-here-to-create Drop Zone (slides open only while dragging) -->
+        <div id="conf-drop-new" class="conf-drop-new">
+          松手即可将此词拆出为一个新的大括号组
         </div>
-      </article>
+      </div>
 
-      <!-- Bracket Cards Grid -->
-      <div id="conf-groups-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      <!-- Two-Column Natural-Height Bracket Cards Grid -->
+      <div id="conf-groups-grid" class="conf-groups-grid"></div>
     </section>
 
   </div>
@@ -6317,6 +6690,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
     let confDragPayload = null;
     let confNewExtraItems = []; // extra similar words picked while creating a new group
     let confSearchPoolCache = null;
+    const confCardOpenPanel = {}; // { [groupId]: "add" | "sim" | null }
+
+    function setConfDraggingState(active) {
+      const panel = document.getElementById("panel-confusable");
+      if (panel) panel.classList.toggle("conf-is-dragging", !!active);
+    }
 
     function getConfusableSearchPool() {
       if (confSearchPoolCache && confSearchPoolCache._customCount === (appState.customWords || []).length) {
@@ -6664,13 +7043,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
     function renderConfusableBoard() {
       const groups = ensureConfusableGroups();
       const q = (document.getElementById("conf-search").value || "").trim().toLowerCase();
-      document.getElementById("conf-group-count").textContent = `${groups.length} 组`;
+      document.getElementById("conf-group-count").textContent = `${String(groups.length).padStart(2, "0")} 组`;
 
       const maskBtn = document.getElementById("btn-conf-mask");
       if (maskBtn) {
-        maskBtn.textContent = confMaskMode ? "显示全部释义" : "遮义自测";
-        maskBtn.style.color = confMaskMode ? "#2D5A4C" : "#1F2328";
-        maskBtn.style.backgroundColor = confMaskMode ? "#EDF4F1" : "#F3F2EC";
+        maskBtn.textContent = confMaskMode ? "显示释义" : "遮义自测";
+        maskBtn.dataset.active = String(confMaskMode);
       }
 
       renderConfusableTray();
@@ -6685,115 +7063,141 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const grid = document.getElementById("conf-groups-grid");
       if (!filtered.length) {
         grid.innerHTML = `
-          <div class="col-span-full reading-card p-10 text-center space-y-2">
-            <div class="text-sm font-medium text-[#1F2328]">${q ? "未找到匹配的形近易混词组" : "还没有形近易混词组"}</div>
-            <div class="text-xs text-[#6E7781]">点击右上角「+ 新建大括号组」，或在闪卡精研中点击「+ 易混组」随手收录易混词。</div>
+          <div class="col-span-full conf-card py-12 text-center space-y-2">
+            <div class="text-sm font-medium text-[#1B2A24]">${q ? "未找到匹配的形近易混词组" : "还没有形近易混词组"}</div>
+            <div class="text-xs text-[#1B2A24]/50">点击右上角「+ 新建大括号组」，或在闪卡精研中点击「+ 易混组」随手收录易混词。</div>
           </div>
         `;
         return;
       }
 
       const braceSvg = `
-        <svg class="conf-brace-svg" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22,2 C12,2 13,12 13,26 L13,38 C13,46 8,50 2,50 C8,50 13,54 13,62 L13,74 C13,88 12,98 22,98"
-            fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+        <svg class="conf-brace-svg" viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20,3 C11,3 12,12 12,26 L12,39 C12,46 7.5,50 2,50 C7.5,50 12,54 12,61 L12,74 C12,88 11,97 20,97"
+            fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
         </svg>
       `;
 
       grid.innerHTML = filtered.map(g => {
         const groupWords = g.items.map(it => it.w);
         const simWords = findSimilarWords(groupWords, 5);
+        const openPanel = confCardOpenPanel[g.id] || null;
+        const addOpen = openPanel === "add";
+        const simOpen = openPanel === "sim" && simWords.length > 0;
+        const countBadge = String(g.items.length).padStart(2, "0");
+
         const rowsHtml = g.items.length
           ? g.items.map((it, idx) => {
               const info = lookupOfflineWord(it.w);
-              const cnDisplay = it.cn || info.cn || "点击右侧编辑或查词";
+              const cnDisplay = it.cn || info.cn || "点击词条查看详情";
               const isUK = document.getElementById("toggle-accent").checked;
               const ipa = (isUK && info.uk) ? info.uk : (info.ipa || "");
               return `
                 <div draggable="true" data-gid="${escapeHtml(g.id)}" data-idx="${idx}" data-word="${escapeHtml(it.w)}" data-cn="${escapeHtml(cnDisplay)}"
-                  class="conf-word-row px-3 py-2.5 flex items-center justify-between gap-2">
+                  class="conf-word-row">
                   <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <span class="conf-drag-handle text-xs shrink-0" title="拖动排序或拖入其他大括号组">⋮⋮</span>
+                    <span class="conf-drag-handle shrink-0" title="拖动排序或拖入其他大括号组">⋮⋮</span>
                     <div class="min-w-0 flex-1">
-                      <div class="flex items-baseline gap-2 flex-wrap">
+                      <div class="flex items-baseline gap-2.5 flex-wrap">
                         <button type="button" data-conf-lookup="${escapeHtml(it.w)}" data-conf-cn="${escapeHtml(cnDisplay)}"
-                          class="font-editorial text-lg font-semibold text-[#1F2328] hover:text-[#2D5A4C] transition bg-transparent border-0 p-0 cursor-pointer text-left">
+                          class="font-editorial text-[19px] leading-snug font-semibold text-[#1B2A24] hover:text-[#1E4D40] transition bg-transparent border-0 p-0 cursor-pointer text-left">
                           ${renderDiffHighlightedWord(it.w, groupWords)}
                         </button>
-                        ${ipa ? `<span class="text-[11px] font-mono text-[#8C959F]">${escapeHtml(ipa)}</span>` : ""}
+                        ${ipa ? `<span class="conf-ipa">${escapeHtml(ipa)}</span>` : ""}
                       </div>
-                      <div class="conf-item-cn text-xs text-[#6E7781] leading-snug mt-0.5 ${confMaskMode ? "conf-cn-masked inline-block px-1.5" : ""}" title="${confMaskMode ? "点击揭晓释义" : ""}">
+                      <div class="conf-item-cn ${confMaskMode ? "conf-cn-masked inline-block" : ""}" title="${confMaskMode ? "悬停或点击揭晓释义" : ""}">
                         ${escapeHtml(cnDisplay)}
                       </div>
                     </div>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" data-conf-speak="${escapeHtml(it.w)}" class="soft-btn w-7 h-7 rounded-full inline-flex items-center justify-center text-[#2D5A4C] cursor-pointer" title="朗读 ${escapeHtml(it.w)}">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" data-conf-speak="${escapeHtml(it.w)}" class="conf-speak-btn" title="朗读 ${escapeHtml(it.w)}" aria-label="朗读 ${escapeHtml(it.w)}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"></path></svg>
                     </button>
-                    <button type="button" data-conf-del-item="${idx}" data-gid="${escapeHtml(g.id)}" class="w-6 h-6 rounded-full text-xs text-[#8C959F] hover:text-[#B9382C] hover:bg-[#FCF2F1] bg-transparent border-0 cursor-pointer" title="移出此组">✕</button>
+                    <button type="button" data-conf-del-item="${idx}" data-gid="${escapeHtml(g.id)}" class="conf-del-item" title="移出此组" aria-label="移出此组">×</button>
                   </div>
                 </div>
               `;
             }).join("")
-          : `<div class="py-4 px-3 text-xs text-[#8C959F] text-center">暂无词条，可在下方添加或直接拖入单词</div>`;
+          : `<div class="py-5 px-2 text-xs text-[#1B2A24]/40 text-center">暂无词条，可点下方「+ 添加形近词」或直接拖入单词</div>`;
 
         const trayQuickBtn = confTray.length
-          ? `<button type="button" data-conf-drop-tray="${escapeHtml(g.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#EDF4F1] text-[#2D5A4C] hover:opacity-85 border-0 cursor-pointer">+ 放入「${escapeHtml(confTray[0].w)}」</button>`
+          ? `<button type="button" data-conf-drop-tray="${escapeHtml(g.id)}" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#EDF4F1] text-[#1E4D40] hover:opacity-85 border-0 cursor-pointer">+ 放入「${escapeHtml(confTray[0].w)}」</button>`
           : "";
 
-        const simHtml = simWords.length
+        const simToggleHtml = simWords.length
           ? `
-            <div class="flex items-center flex-wrap gap-1.5 pt-1">
-              <span class="text-[11px] text-[#8C959F]">形近推荐：</span>
-              ${simWords.map(sw => `
-                <button type="button" draggable="true" class="conf-sim-pill" data-sim-gid="${escapeHtml(g.id)}" data-sim-word="${escapeHtml(sw.w)}" data-sim-cn="${escapeHtml(sw.cn)}" title="点击或拖入此大括号组：${escapeHtml(sw.cn)}">
-                  <span class="font-medium">+ ${escapeHtml(sw.w)}</span>
-                </button>
-              `).join("")}
+            <button type="button" class="conf-foot-toggle" data-conf-toggle="sim" data-gid="${escapeHtml(g.id)}" data-open="${simOpen}">
+              <span>形近推荐 (${simWords.length})</span>
+              <span class="conf-foot-chevron">▾</span>
+            </button>
+          `
+          : "";
+
+        const simDrawerHtml = simWords.length
+          ? `
+            <div class="conf-collapse ${simOpen ? "is-open" : ""}" data-conf-drawer="sim" data-gid="${escapeHtml(g.id)}">
+              <div class="conf-collapse-inner">
+                <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                  ${simWords.map(sw => `
+                    <button type="button" draggable="true" class="conf-sim-pill" data-sim-gid="${escapeHtml(g.id)}" data-sim-word="${escapeHtml(sw.w)}" data-sim-cn="${escapeHtml(sw.cn)}" title="点击加入或拖入其他组：${escapeHtml(sw.cn)}">
+                      <span>+ ${escapeHtml(sw.w)}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
             </div>
           `
           : "";
 
         return `
-          <article class="conf-card p-5 sm:p-6 space-y-4 flex flex-col justify-between" data-group-id="${escapeHtml(g.id)}">
-            <div class="space-y-4">
-              <!-- Card Header -->
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <button type="button" data-conf-rename="${escapeHtml(g.id)}" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EDF4F1] text-[#2D5A4C] border-0 cursor-pointer hover:opacity-85 truncate max-w-[200px]" title="点击修改括号标签">
-                    ${escapeHtml(g.title)}
-                  </button>
-                  <span class="text-[11px] text-[#8C959F] tabular-nums">${g.items.length} 词</span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${trayQuickBtn}
-                  <button type="button" data-conf-del-group="${escapeHtml(g.id)}" class="text-xs text-[#8C959F] hover:text-[#B9382C] bg-transparent border-0 cursor-pointer px-1.5 py-0.5" title="删除整个大括号组">删除</button>
-                </div>
+          <article class="conf-card" data-group-id="${escapeHtml(g.id)}">
+            <!-- De-pill Editorial Card Header -->
+            <div class="conf-card-head">
+              <div class="flex items-baseline gap-2 min-w-0">
+                <button type="button" data-conf-rename="${escapeHtml(g.id)}" class="conf-card-title truncate max-w-[260px]" title="点击修改组名">
+                  ${escapeHtml(g.title)}
+                </button>
+                <span class="conf-card-count">${countBadge}</span>
               </div>
-
-              <!-- Vertical Curly Brace + Stacked Words -->
-              <div class="conf-bracket-layout">
-                ${braceSvg}
-                <div class="flex-1 min-w-0 space-y-2">
-                  ${rowsHtml}
-                </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${trayQuickBtn}
+                <button type="button" data-conf-del-group="${escapeHtml(g.id)}" class="conf-card-del" title="删除整个大括号组">删除</button>
               </div>
             </div>
 
-            <!-- Inline Quick Add Word + Autocomplete + Offline Levenshtein Recommendations -->
-            <div class="pt-3 hairline-t space-y-2">
-              <div class="flex items-center gap-1.5">
-                <div class="conf-ac-wrap flex-1 min-w-0">
-                  <input type="text" data-conf-add-word="${escapeHtml(g.id)}" autocomplete="off" placeholder="输入形近词自动补全..." class="soft-input w-full px-3 py-1.5 text-xs">
-                  <div class="conf-ac-list hidden" data-conf-ac-list="${escapeHtml(g.id)}"></div>
-                </div>
-                <input type="text" data-conf-add-cn="${escapeHtml(g.id)}" placeholder="中文（可选）" class="soft-input w-28 sm:w-32 px-2.5 py-1.5 text-xs">
-                <button type="button" data-conf-add-submit="${escapeHtml(g.id)}" class="soft-btn px-3 py-1.5 rounded-xl text-xs font-medium text-[#2D5A4C] cursor-pointer shrink-0">
-                  添加
-                </button>
+            <!-- Slender Vertical Curly Brace + De-nested Word Rows -->
+            <div class="conf-bracket-layout">
+              ${braceSvg}
+              <div class="conf-rows-stack">
+                ${rowsHtml}
               </div>
-              ${simHtml}
+            </div>
+
+            <!-- Minimalist Collapsible Reading/Editing Footer -->
+            <div class="conf-card-foot">
+              <div class="conf-foot-bar">
+                <button type="button" class="conf-foot-toggle" data-conf-toggle="add" data-gid="${escapeHtml(g.id)}" data-open="${addOpen}">
+                  <span>+ 添加形近词</span>
+                </button>
+                ${simToggleHtml}
+              </div>
+
+              <div class="conf-collapse ${addOpen ? "is-open is-overflow-visible" : ""}" data-conf-drawer="add" data-gid="${escapeHtml(g.id)}">
+                <div class="conf-collapse-inner">
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <div class="conf-ac-wrap flex-1 min-w-0">
+                      <input type="text" data-conf-add-word="${escapeHtml(g.id)}" autocomplete="off" placeholder="输入形近词自动补全..." class="soft-input w-full px-3 py-1.5 text-xs">
+                      <div class="conf-ac-list hidden" data-conf-ac-list="${escapeHtml(g.id)}"></div>
+                    </div>
+                    <input type="text" data-conf-add-cn="${escapeHtml(g.id)}" placeholder="中文（可选）" class="soft-input w-24 sm:w-28 px-2.5 py-1.5 text-xs">
+                    <button type="button" data-conf-add-submit="${escapeHtml(g.id)}" class="conf-ctrl-btn" style="padding: 5px 12px; font-size: 12px;">
+                      添加
+                    </button>
+                  </div>
+                </div>
+              </div>
+              ${simDrawerHtml}
             </div>
           </article>
         `;
@@ -6959,11 +7363,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const chip = e.target.closest(".conf-tray-chip");
       if (!chip) return;
       confDragPayload = { kind: "tray-item", w: chip.dataset.trayWord, cn: chip.dataset.trayCn || "" };
+      setConfDraggingState(true);
       e.dataTransfer.effectAllowed = "move";
       try { e.dataTransfer.setData("text/plain", chip.dataset.trayWord); } catch (err) {}
     });
     confTrayEl.addEventListener("dragend", () => {
       confDragPayload = null;
+      setConfDraggingState(false);
       document.querySelectorAll(".conf-drop-active, .conf-row-over").forEach(el => el.classList.remove("conf-drop-active", "conf-row-over"));
     });
 
@@ -6979,6 +7385,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     dropNewZone.addEventListener("drop", e => {
       e.preventDefault();
       dropNewZone.classList.remove("conf-drop-active");
+      setConfDraggingState(false);
       handleConfusableDrop("__NEW__");
     });
 
@@ -7002,9 +7409,41 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     confGrid.addEventListener("click", e => {
+      const toggleBtn = e.target.closest("button[data-conf-toggle]");
+      if (toggleBtn) {
+        toggleBtn.blur();
+        const gid = toggleBtn.dataset.gid;
+        const mode = toggleBtn.dataset.confToggle;
+        const nextMode = confCardOpenPanel[gid] === mode ? null : mode;
+        confCardOpenPanel[gid] = nextMode;
+        const card = toggleBtn.closest(".conf-card");
+        if (card) {
+          card.querySelectorAll("button[data-conf-toggle]").forEach(btn => {
+            btn.dataset.open = String(btn.dataset.confToggle === nextMode);
+          });
+          card.querySelectorAll(".conf-collapse[data-conf-drawer]").forEach(dr => {
+            const shouldOpen = dr.dataset.confDrawer === nextMode;
+            dr.classList.toggle("is-open", shouldOpen);
+            if (!shouldOpen) {
+              dr.classList.remove("is-overflow-visible");
+            } else if (dr.dataset.confDrawer === "add") {
+              setTimeout(() => {
+                if (dr.classList.contains("is-open")) dr.classList.add("is-overflow-visible");
+              }, 340);
+            }
+          });
+          if (nextMode === "add") {
+            const inp = card.querySelector("input[data-conf-add-word]");
+            if (inp) setTimeout(() => inp.focus(), 60);
+          }
+        }
+        return;
+      }
       const speakBtn = e.target.closest("button[data-conf-speak]");
       if (speakBtn) {
         speakBtn.blur();
+        speakBtn.classList.add("is-speaking");
+        setTimeout(() => speakBtn.classList.remove("is-speaking"), 520);
         speak(speakBtn.dataset.confSpeak);
         return;
       }
@@ -7039,6 +7478,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const idx = groups.findIndex(x => x.id === gid);
         if (idx >= 0) {
           groups.splice(idx, 1);
+          delete confCardOpenPanel[gid];
           saveState();
           renderConfusableBoard();
         }
@@ -7125,6 +7565,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           cn: row.dataset.cn || ""
         };
         row.classList.add("conf-dragging");
+        setConfDraggingState(true);
         e.dataTransfer.effectAllowed = "move";
         try { e.dataTransfer.setData("text/plain", row.dataset.word); } catch (err) {}
         return;
@@ -7132,6 +7573,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const sim = e.target.closest(".conf-sim-pill");
       if (sim) {
         confDragPayload = { kind: "sim-item", w: sim.dataset.simWord, cn: sim.dataset.simCn || "" };
+        setConfDraggingState(true);
         e.dataTransfer.effectAllowed = "copyMove";
         try { e.dataTransfer.setData("text/plain", sim.dataset.simWord); } catch (err) {}
       }
@@ -7139,9 +7581,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     confGrid.addEventListener("dragend", () => {
       confDragPayload = null;
+      setConfDraggingState(false);
       document.querySelectorAll(".conf-dragging, .conf-drop-active, .conf-row-over").forEach(el => {
         el.classList.remove("conf-dragging", "conf-drop-active", "conf-row-over");
       });
+    });
+
+    window.addEventListener("dragend", () => {
+      confDragPayload = null;
+      setConfDraggingState(false);
     });
 
     confGrid.addEventListener("dragover", e => {
@@ -7171,6 +7619,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.querySelectorAll(".conf-drop-active, .conf-row-over, .conf-dragging").forEach(el => {
         el.classList.remove("conf-drop-active", "conf-row-over", "conf-dragging");
       });
+      setConfDraggingState(false);
       handleConfusableDrop(card.dataset.groupId, targetIdx);
     });
 
