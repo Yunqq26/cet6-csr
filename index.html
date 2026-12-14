@@ -426,10 +426,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <div class="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-xs text-[#6E7781] tabular-nums">
         <span>词库 <strong id="stat-total" class="font-semibold text-[#1F2328]">1,259</strong></span>
         <span class="opacity-35">·</span>
-        <span>已掌握 <strong id="stat-mastered" class="font-semibold text-[#2D5A4C]">0</strong></span>
+        <span>闪卡掌握 <strong id="stat-mastered" class="font-semibold text-[#2D5A4C]">0</strong></span>
         <span class="opacity-35">·</span>
-        <button id="btn-jump-review" title="点击立即复习强化中的单词" class="bg-transparent border-0 p-0 text-xs text-[#6E7781] hover:text-[#B4690E] transition cursor-pointer underline-offset-2 hover:underline">
-          强化中 <strong id="stat-review" class="font-semibold text-[#B4690E]">0</strong>
+        <span>听写掌握 <strong id="stat-dict-mastered" class="font-semibold text-[#2D5A4C]">0</strong></span>
+        <span class="opacity-35">·</span>
+        <button id="btn-jump-review" title="点击立即复习当前模式中需强化的单词" class="bg-transparent border-0 p-0 text-xs text-[#6E7781] hover:text-[#B4690E] transition cursor-pointer underline-offset-2 hover:underline">
+          <span id="stat-review-label">强化中</span> <strong id="stat-review" class="font-semibold text-[#B4690E]">0</strong>
         </button>
         <span class="opacity-35">·</span>
         <span>连胜 <strong id="stat-streak" class="font-semibold text-[#1F2328]">0</strong></span>
@@ -487,12 +489,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </button>
       
         <button data-scope="weak" data-active="false" class="scope-pill whitespace-nowrap px-3 py-1 text-xs cursor-pointer">
-          强化复习 (25)
+          强化复习 (0)
         </button>
       </div>
 
         <div class="flex items-center gap-3 shrink-0 flex-wrap">
-          <select id="unit-select" class="px-3 py-1.5 rounded-full text-xs bg-[#EFECE6] text-[#1F2328] border-0 focus:outline-none focus:ring-2 focus:ring-[#2D5A4C]/25 cursor-pointer"><option value="all">全部单元 (Unit 1–25)</option><option value="1" selected="">Unit 1 (1–50) · 34/50</option><option value="2">Unit 2 (51–100) · 0/50</option><option value="3">Unit 3 (101–150) · 2/50</option><option value="4">Unit 4 (151–200) · 1/50</option><option value="5">Unit 5 (201–250) · 0/50</option><option value="6">Unit 6 (251–300) · 0/50</option><option value="7">Unit 7 (301–350) · 0/50</option><option value="8">Unit 8 (351–400) · 0/50</option><option value="9">Unit 9 (401–450) · 0/50</option><option value="10">Unit 10 (451–500) · 0/50</option><option value="11">Unit 11 (501–550) · 0/50</option><option value="12">Unit 12 (551–600) · 0/50</option><option value="13">Unit 13 (601–650) · 0/50</option><option value="14">Unit 14 (651–700) · 0/50</option><option value="15">Unit 15 (701–750) · 0/50</option><option value="16">Unit 16 (751–800) · 0/50</option><option value="17">Unit 17 (801–850) · 1/50</option><option value="18">Unit 18 (851–900) · 1/50</option><option value="19">Unit 19 (901–950) · 1/50</option><option value="20">Unit 20 (951–1000) · 0/50</option><option value="21">Unit 21 (1001–1050) · 0/50</option><option value="22">Unit 22 (1051–1100) · 0/50</option><option value="23">Unit 23 (1101–1150) · 0/50</option><option value="24">Unit 24 (1151–1200) · 0/50</option><option value="25">Unit 25 (1201–1228) · 0/28</option></select>
+          <select id="unit-select" class="px-3 py-1.5 rounded-full text-xs bg-[#EFECE6] text-[#1F2328] border-0 focus:outline-none focus:ring-2 focus:ring-[#2D5A4C]/25 cursor-pointer"><option value="all" selected="">全部单元 (Unit 1–25)</option></select>
           <label class="flex items-center gap-1.5 text-xs text-[#6E7781] hover:text-[#1F2328] cursor-pointer select-none">
             <input id="toggle-accent" type="checkbox" class="accent-[#2D5A4C]">
             <span>英音 UK</span>
@@ -503,8 +505,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <!-- Subtle Reading Progress Hairline -->
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs text-[#6E7781]">
-          <span id="scope-summary-label">全部六级核心词 · Unit 1（50 词）</span>
-          <span id="deck-progress-label" class="tabular-nums">34 / 50 已掌握</span>
+          <span id="scope-summary-label">第一轮 · 闪卡精研 ｜ 全部六级核心词</span>
+          <span id="deck-progress-label" class="tabular-nums">0 / 1259 闪卡已掌握</span>
         </div>
         <div class="w-full h-1 rounded-full bg-[#EAE7DF] overflow-hidden">
           <div id="deck-progress-bar" class="progress-bar-fill h-full rounded-full bg-[#2D5A4C]" style="width: 0%;"></div>
@@ -750,8 +752,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         <!-- Audio Play + Centered Qwerty Letter Slots Stage -->
         <div class="py-3 flex flex-col items-center text-center space-y-5">
-          <div class="flex items-center gap-2 text-xs text-[#6E7781]">
+          <div class="flex items-center justify-center gap-2 flex-wrap text-xs text-[#6E7781]">
             <span id="dict-meta">Unit 1 · 真题核心词 · v.</span>
+            <span id="dict-status-badge"></span>
             <span class="opacity-35">·</span>
             <label class="inline-flex items-center gap-1 cursor-pointer select-none">
               <input id="dict-autoplay" type="checkbox" checked="" class="accent-[#2D5A4C]">
@@ -784,6 +787,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div id="dict-meaning-sub" class="text-xs text-[#6E7781]"></div>
           </div>
 
+          <!-- Manual Next CTA (shown upon completing current word) -->
+          <div id="dict-next-wrap" class="hidden pt-1 card-reveal">
+            <button id="btn-dict-next" type="button" class="primary-btn px-7 py-2.5 rounded-full text-sm font-medium cursor-pointer">
+              下一个 (Enter) →
+            </button>
+          </div>
+
           <!-- Primary Escape Action + Minimal Auxiliary Actions -->
           <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap text-xs pt-1">
             <button id="btn-dict-learn" type="button" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#FAF6EB] text-[#9A6312] hover:opacity-85 transition cursor-pointer border-0">
@@ -807,6 +817,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <!-- Subtle Keyboard Shortcut Bar -->
       <div class="hidden sm:flex items-center justify-center gap-5 text-xs text-[#6E7781] pt-1">
         <span>直接键入字母</span>
+        <span><span class="kbd-hint">Enter</span> 下一个</span>
         <span><span class="kbd-hint">Tab</span> 填充字母</span>
         <span><span class="kbd-hint">Shift</span> 重播发音</span>
         <span><span class="kbd-hint">Esc</span> 不会去学习</span>
@@ -850,7 +861,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <button data-cfilter="weak" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">错题强化</button>
             <button data-cfilter="exam" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">真题原题</button>
             <button data-cfilter="trap" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">熟词僻义</button>
-            <button data-cfilter="mastered" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">已掌握</button>
+            <button data-cfilter="mastered" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">闪卡已掌握</button>
+            <button data-cfilter="dict_mastered" data-active="false" class="cfilter-btn scope-pill px-3 py-1 text-xs cursor-pointer">听写已掌握</button>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <input id="corpus-search" type="text" placeholder="检索全部 1,259 词..." class="soft-input flex-1 sm:w-48 px-3.5 py-1.5 text-xs">
@@ -2077,10 +2089,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, customWords: [], streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
+        dictProgress: (raw.dictProgress && typeof raw.dictProgress === "object") ? raw.dictProgress : {},
         customWords: Array.isArray(raw.customWords) ? raw.customWords : [],
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
@@ -2089,26 +2102,32 @@ Check your Browserslist config to be sure that your targets are set up correctly
       };
     }
 
-    function mergeAppStates(primaryRaw, secondaryRaw) {
-      const a = normalizeState(primaryRaw);
-      const b = normalizeState(secondaryRaw);
-
-      // Merge word progress (keep richer review history / higher mastery)
-      const progress = { ...b.progress };
-      Object.keys(a.progress).forEach(id => {
-        const pa = a.progress[id] || { level: 0, reviews: 0, misses: 0 };
-        const pb = progress[id];
+    function mergeProgressMaps(mapA, mapB) {
+      const merged = { ...(mapB || {}) };
+      Object.keys(mapA || {}).forEach(id => {
+        const pa = mapA[id] || { level: 0, reviews: 0, misses: 0 };
+        const pb = merged[id];
         if (!pb) {
-          progress[id] = { ...pa };
+          merged[id] = { ...pa };
         } else {
           const revA = pa.reviews || 0, revB = pb.reviews || 0;
-          progress[id] = {
+          merged[id] = {
             level: revA > revB ? pa.level : (revB > revA ? pb.level : Math.max(pa.level || 0, pb.level || 0)),
             reviews: Math.max(revA, revB),
             misses: Math.max(pa.misses || 0, pb.misses || 0)
           };
         }
       });
+      return merged;
+    }
+
+    function mergeAppStates(primaryRaw, secondaryRaw) {
+      const a = normalizeState(primaryRaw);
+      const b = normalizeState(secondaryRaw);
+
+      // Merge flashcard & dictation word progress independently (keep richer history / higher mastery)
+      const progress = mergeProgressMaps(a.progress, b.progress);
+      const dictProgress = mergeProgressMaps(a.dictProgress, b.dictProgress);
 
       // Merge daily check-in logs (union masteredIds per day)
       const dailyLog = {};
@@ -2142,6 +2161,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       return {
         progress,
+        dictProgress,
         customWords,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
@@ -2528,12 +2548,33 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return appState.progress[id] || { level: 0, reviews: 0, misses: 0 };
     }
 
+    function getDictProgress(id) {
+      return (appState.dictProgress && appState.dictProgress[id]) || { level: 0, reviews: 0, misses: 0 };
+    }
+
+    function isDictationTrack() {
+      return activeTab === "dictation";
+    }
+
+    function getProgressByTrack(id, track = (isDictationTrack() ? "dictation" : "flashcard")) {
+      return track === "dictation" ? getDictProgress(id) : getWordProgress(id);
+    }
+
     function isWordInReview(w) {
       const p = getWordProgress(w.id);
       return p.level < 3 && (p.level > 0 || p.misses > 0);
     }
 
-    function getFilteredWords() {
+    function isDictInReview(w) {
+      const p = getDictProgress(w.id);
+      return p.level < 3 && (p.level > 0 || p.misses > 0);
+    }
+
+    function isInReviewByTrack(w, track = (isDictationTrack() ? "dictation" : "flashcard")) {
+      return track === "dictation" ? isDictInReview(w) : isWordInReview(w);
+    }
+
+    function getFilteredWords(track = (isDictationTrack() ? "dictation" : "flashcard")) {
       let pool = getAllWords();
       if (activeScope === "elite") {
         pool = pool.filter(w => w.elite);
@@ -2542,7 +2583,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       } else if (activeScope === "trap") {
         pool = pool.filter(w => !!w.trap);
       } else if (activeScope === "weak") {
-        const weak = pool.filter(isWordInReview);
+        const weak = pool.filter(w => isInReviewByTrack(w, track));
         pool = weak.length ? weak : pool;
       } else if (activeScope === "custom") {
         pool = appState.customWords || [];
@@ -2556,43 +2597,103 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return pool.length ? pool : getAllWords();
     }
 
-    // Cross-browser Race-Safe Speech Synthesis Helpers
-    // Fixes Chrome/Edge/Safari bug where cancel() + immediate speak() swallows the 2nd+ utterance
+    // Cross-browser Low-Latency Local-First Speech Synthesis Helpers
+    // Prioritizes instant offline OS voices (localService === true) over remote/cloud voices
+    // (e.g. Google US English / Microsoft Online) that cause 2-3s network latency or timeouts.
     let speechSeqId = 0;
     let speechSeqTimer = null;
+    let speechWatchdogTimer = null;
     let activeUtterance = null;
     let cachedVoices = [];
+    let pickedVoiceCache = {};
     let lastCancelTs = 0;
+
+    const NOVELTY_VOICE_RE = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+    const PREFERRED_US_VOICE_RE = /\b(samantha|alex|ava|allison|zira|david|mark|jenny|nicky|aaron|siri|enhanced|premium)\b/i;
+    const PREFERRED_GB_VOICE_RE = /\b(daniel|serena|kate|oliver|martha|arthur|hazel|george|susan|siri|enhanced|premium)\b/i;
+
+    function normalizeLangTag(lang) {
+      return String(lang || "").replace(/_/g, "-").toLowerCase();
+    }
 
     function refreshVoices() {
       if (!("speechSynthesis" in window)) return;
       try {
         const v = window.speechSynthesis.getVoices();
-        if (v && v.length) cachedVoices = v;
+        if (v && v.length) {
+          cachedVoices = v;
+          pickedVoiceCache = {};
+          // Pre-warm voice selection for instant first playback
+          pickVoice("en-US");
+          pickVoice("en-GB");
+        }
       } catch (e) {}
     }
+
+    function pickVoice(targetLang) {
+      if (Object.prototype.hasOwnProperty.call(pickedVoiceCache, targetLang)) {
+        return pickedVoiceCache[targetLang];
+      }
+      if (!cachedVoices.length) {
+        try {
+          const v = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+          if (v && v.length) cachedVoices = v;
+        } catch (e) {}
+      }
+      if (!cachedVoices.length) return null;
+
+      const lower = normalizeLangTag(targetLang);
+      const base = lower.slice(0, 2);
+      const prefRe = lower === "en-gb" ? PREFERRED_GB_VOICE_RE : PREFERRED_US_VOICE_RE;
+
+      let best = null;
+      let bestScore = -1;
+      for (let i = 0; i < cachedVoices.length; i++) {
+        const v = cachedVoices[i];
+        const vLang = normalizeLangTag(v.lang);
+        if (!vLang.startsWith(base)) continue;
+        const name = String(v.name || "");
+        const isNovelty = NOVELTY_VOICE_RE.test(name);
+        const isOnlineName = /\bonline\b|\bgoogle\b|\bremote\b/i.test(name);
+        const isLocal = v.localService === true && !isOnlineName;
+
+        let score = 0;
+        if (isLocal) score += 200; // Always prefer zero-latency offline OS voices
+        if (vLang === lower) score += 100;
+        else score += 40;
+        if (!isNovelty) score += 25;
+        if (prefRe.test(name)) score += 30;
+        if (/\b(enhanced|premium|natural)\b/i.test(name) && isLocal) score += 12;
+        if (v.default) score += 5;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = v;
+        }
+      }
+      pickedVoiceCache[targetLang] = best;
+      return best;
+    }
+
     if ("speechSynthesis" in window) {
       refreshVoices();
       try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
     }
 
-    function pickVoice(targetLang) {
-      if (!cachedVoices.length) refreshVoices();
-      if (!cachedVoices.length) return null;
-      const lower = targetLang.toLowerCase();
-      return (
-        cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lower) ||
-        cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(lower.slice(0, 2))) ||
-        null
-      );
-    }
-
-    function stopSpeech() {
-      speechSeqId++;
+    function clearSpeechTimers() {
       if (speechSeqTimer) {
         clearTimeout(speechSeqTimer);
         speechSeqTimer = null;
       }
+      if (speechWatchdogTimer) {
+        clearTimeout(speechWatchdogTimer);
+        speechWatchdogTimer = null;
+      }
+    }
+
+    function stopSpeech() {
+      speechSeqId++;
+      clearSpeechTimers();
       activeUtterance = null;
       if (!("speechSynthesis" in window)) return false;
       try {
@@ -2610,10 +2711,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     function getCancelCooldownMs() {
       const elapsed = Date.now() - lastCancelTs;
-      return elapsed < 100 ? (100 - elapsed) : 0;
+      return elapsed < 35 ? (35 - elapsed) : 0;
     }
 
-    function enqueueUtterance(text, rate, seq, onStart, onEnd) {
+    function enqueueUtterance(text, rate, seq, onStart, onEnd, isRetry = false) {
       if (seq !== speechSeqId || !text || !("speechSynthesis" in window)) {
         if (seq === speechSeqId && onEnd) onEnd();
         return;
@@ -2625,22 +2726,50 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const isUK = document.getElementById("toggle-accent").checked;
         const lang = isUK ? "en-GB" : "en-US";
         utter.lang = lang;
-        const voice = pickVoice(lang);
-        if (voice) utter.voice = voice;
+        if (!isRetry) {
+          const voice = pickVoice(lang);
+          if (voice) utter.voice = voice;
+        }
         utter.rate = rate;
+        let started = false;
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          if (speechWatchdogTimer) {
+            clearTimeout(speechWatchdogTimer);
+            speechWatchdogTimer = null;
+          }
+          if (activeUtterance === utter) activeUtterance = null;
+          if (seq === speechSeqId && onEnd) onEnd();
+        };
         activeUtterance = utter; // Hold strong reference to prevent Chromium GC before onend
         utter.onstart = () => {
+          started = true;
+          if (speechWatchdogTimer) {
+            clearTimeout(speechWatchdogTimer);
+            speechWatchdogTimer = null;
+          }
           if (seq === speechSeqId && onStart) onStart();
         };
-        utter.onend = () => {
-          if (activeUtterance === utter) activeUtterance = null;
-          if (seq === speechSeqId && onEnd) onEnd();
-        };
-        utter.onerror = () => {
-          if (activeUtterance === utter) activeUtterance = null;
-          if (seq === speechSeqId && onEnd) onEnd();
-        };
+        utter.onend = done;
+        utter.onerror = done;
         synth.speak(utter);
+
+        // Stall-recovery watchdog: if browser TTS engine wedges without starting, recover once
+        if (!isRetry) {
+          speechWatchdogTimer = setTimeout(() => {
+            speechWatchdogTimer = null;
+            if (!started && !finished && seq === speechSeqId && activeUtterance === utter) {
+              try {
+                synth.cancel();
+                synth.resume();
+              } catch (e) {}
+              activeUtterance = null;
+              enqueueUtterance(text, rate, seq, onStart, onEnd, true);
+            }
+          }, 850);
+        }
       } catch (e) {
         activeUtterance = null;
         if (seq === speechSeqId && onEnd) onEnd();
@@ -2665,7 +2794,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
-    function speakSequence(texts, rate = 0.94, pauseMs = 260) {
+    function speakSequence(texts, rate = 0.94, pauseMs = 220) {
       stopSpeech();
       const queue = (texts || []).map(t => String(t || "").trim()).filter(Boolean);
       if (!queue.length || !("speechSynthesis" in window)) return;
@@ -2754,19 +2883,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return { typedHtml, targetHtml };
     }
 
-    // Populate Unit Select
+    // Populate Unit Select (tracks Flashcard vs Dictation progress independently)
     function renderUnitSelect() {
       const sel = document.getElementById("unit-select");
       const all = BUILTIN_WORDS;
       const maxU = Math.max(...all.map(w => w.u || 0));
+      const inDict = isDictationTrack();
+      const trackPrefix = inDict ? "听写 " : "闪卡 ";
       let html = `<option value="all"${activeUnit === "all" ? " selected" : ""}>全部单元 (Unit 1–${maxU})</option>`;
       for (let u = 1; u <= maxU; u++) {
         const uw = all.filter(w => w.u === u);
         if (!uw.length) continue;
-        const m = uw.filter(w => getWordProgress(w.id).level >= 3).length;
+        const m = uw.filter(w => getProgressByTrack(w.id, inDict ? "dictation" : "flashcard").level >= 3).length;
         const start = (u - 1) * 50 + 1;
         const end = start + uw.length - 1;
-        html += `<option value="${u}"${String(activeUnit) === String(u) ? " selected" : ""}>Unit ${u} (${start}–${end}) · ${m}/${uw.length}</option>`;
+        html += `<option value="${u}"${String(activeUnit) === String(u) ? " selected" : ""}>Unit ${u} (${start}–${end}) · ${trackPrefix}${m}/${uw.length}</option>`;
       }
       sel.innerHTML = html;
     }
@@ -2891,37 +3022,52 @@ Check your Browserslist config to be sure that your targets are set up correctly
       hist.innerHTML = rows.join("");
     }
 
-    // Stats & Scope Filter Rendering
+    // Stats & Scope Filter Rendering (separate Round 1 Flashcard vs Round 2 Dictation progress)
     function renderStats() {
       const all = getAllWords();
-      let mastered = 0, reviewing = 0;
+      let fcMastered = 0, fcReviewing = 0;
+      let dictMastered = 0, dictReviewing = 0;
       all.forEach(w => {
-        const p = getWordProgress(w.id);
-        if (p.level >= 3) mastered++;
-        else if (p.level > 0 || p.misses > 0) reviewing++;
+        const fp = getWordProgress(w.id);
+        if (fp.level >= 3) fcMastered++;
+        else if (fp.level > 0 || fp.misses > 0) fcReviewing++;
+
+        const dp = getDictProgress(w.id);
+        if (dp.level >= 3) dictMastered++;
+        else if (dp.level > 0 || dp.misses > 0) dictReviewing++;
       });
+
+      const inDict = isDictationTrack();
+      const activeReviewing = inDict ? dictReviewing : fcReviewing;
+
       document.getElementById("stat-total").textContent = all.length.toLocaleString();
-      document.getElementById("stat-mastered").textContent = mastered;
-      document.getElementById("stat-review").textContent = reviewing;
+      document.getElementById("stat-mastered").textContent = fcMastered;
+      const dictMasteredEl = document.getElementById("stat-dict-mastered");
+      if (dictMasteredEl) dictMasteredEl.textContent = dictMastered;
+      const reviewLabelEl = document.getElementById("stat-review-label");
+      if (reviewLabelEl) reviewLabelEl.textContent = inDict ? "听写强化" : "闪卡强化";
+      document.getElementById("stat-review").textContent = activeReviewing;
       document.getElementById("stat-streak").textContent = appState.streak || 0;
 
-      const scopeWords = getFilteredWords();
-      const scopeMastered = scopeWords.filter(w => getWordProgress(w.id).level >= 3).length;
+      const track = inDict ? "dictation" : "flashcard";
+      const scopeWords = getFilteredWords(track);
+      const scopeMastered = scopeWords.filter(w => getProgressByTrack(w.id, track).level >= 3).length;
       const scopeNames = {
         all: "全部六级核心词",
         elite: "550+ 精编专题",
         exam: "六级真题原题词",
         trap: "熟词僻义陷阱",
-        weak: "强化中复习队列",
+        weak: inDict ? "听写强化队列" : "闪卡强化队列",
         custom: "自定义词库"
       };
+      const roundPrefix = inDict ? "第二轮 · 听音拼写 ｜ " : "第一轮 · 闪卡精研 ｜ ";
       const unitText = activeUnit === "all" ? "" : ` · Unit ${activeUnit}`;
-      if (activeScope === "weak" && reviewing === 0) {
-        document.getElementById("scope-summary-label").textContent = `强化中的单词已全部清零掌握！当前暂用全库练习`;
+      if (activeScope === "weak" && activeReviewing === 0) {
+        document.getElementById("scope-summary-label").textContent = `${roundPrefix}当前模式的强化词已全部清零掌握，暂用全库练习`;
       } else {
-        document.getElementById("scope-summary-label").textContent = `${scopeNames[activeScope] || activeScope}${unitText}（${scopeWords.length} 词）`;
+        document.getElementById("scope-summary-label").textContent = `${roundPrefix}${scopeNames[activeScope] || activeScope}${unitText}（${scopeWords.length} 词）`;
       }
-      document.getElementById("deck-progress-label").textContent = `${scopeMastered} / ${scopeWords.length} 已掌握`;
+      document.getElementById("deck-progress-label").textContent = `${scopeMastered} / ${scopeWords.length} ${inDict ? "听写已掌握" : "闪卡已掌握"}`;
       const pct = scopeWords.length ? Math.round((scopeMastered / scopeWords.length) * 100) : 0;
       document.getElementById("deck-progress-bar").style.width = `${pct}%`;
       renderUnitSelect();
@@ -2932,7 +3078,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const all = getAllWords();
       const examCount = all.filter(w => !!w.exam).length;
       const eliteCount = all.filter(w => w.elite).length;
-      const weakCount = all.filter(isWordInReview).length;
+      const track = isDictationTrack() ? "dictation" : "flashcard";
+      const weakCount = all.filter(w => isInReviewByTrack(w, track)).length;
 
       const scopes = [
         { id: "all", label: `全部 (${all.length})` },
@@ -2961,14 +3108,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
           renderStats();
           pickNextFlashcard();
           pickNextCloze();
-          pickNextDictation(false);
+          pickNextDictation(activeTab === "dictation");
         });
       });
     }
 
-    // Weighted SRS Picker
-    function pickWeightedWord(excludeId, requireBlankOrExam = false) {
-      let pool = getFilteredWords();
+    // Weighted SRS Picker (independent progress track for flashcard vs dictation)
+    function pickWeightedWord(excludeId, requireBlankOrExam = false, track = "flashcard") {
+      let pool = getFilteredWords(track);
       if (requireBlankOrExam) {
         const valid = pool.filter(w => w.exam || (w.ex && w.ex.includes("{{blank}}")));
         if (valid.length) pool = valid;
@@ -2977,7 +3124,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const candidates = pool.length > 1 ? pool.filter(w => w.id !== excludeId) : pool;
       let totalWeight = 0;
       const weights = candidates.map(w => {
-        const p = getWordProgress(w.id);
+        const p = getProgressByTrack(w.id, track);
         let wt = 6;
         if (p.level === 1) wt = 14;
         else if (p.level === 2) wt = 8;
@@ -2996,7 +3143,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     // TAB 1: FLASHCARD LOGIC
     function pickNextFlashcard(shouldAutoRead = true) {
-      currentCard = pickWeightedWord(currentCard ? currentCard.id : null, false);
+      currentCard = pickWeightedWord(currentCard ? currentCard.id : null, false, "flashcard");
       cardRevealed = false;
       renderFlashcard();
       if (shouldAutoRead && activeTab === "flashcard" && isAutoReadOn() && currentCard) {
@@ -3393,6 +3540,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
       );
     }
 
+    function renderDictStatusBadge(w) {
+      const badgeEl = document.getElementById("dict-status-badge");
+      if (!badgeEl || !w) return;
+      const p = getDictProgress(w.id);
+      if (p.level >= 3) {
+        badgeEl.innerHTML = `<span class="text-xs text-[#2D5A4C] font-medium inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#2D5A4C]"></span>听写已掌握</span>`;
+      } else if (p.level === 1 || p.misses > 0) {
+        badgeEl.innerHTML = `<span class="text-xs text-[#B9382C] font-medium inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#B9382C]"></span>听写需强化 (${p.misses})</span>`;
+      } else if (p.level === 2) {
+        badgeEl.innerHTML = `<span class="text-xs text-[#A46110] font-medium inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D4932A]"></span>听写巩固中</span>`;
+      } else {
+        badgeEl.innerHTML = `<span class="text-xs text-[#8C959F] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D0CEC7]"></span>听写新词</span>`;
+      }
+    }
+
     const dictSpeller = createSlotSpeller("dict-slots", {
       onError({ errorCount, hintCount }) {
         dictSessionErrors++;
@@ -3406,14 +3568,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
         st.style.color = "#6E7781";
         st.textContent = `${errorCount ? `错误 ${errorCount} 次 · ` : ""}已提示 ${hintCount} 个字母`;
       },
-      onComplete({ errorCount, hintCount, scheduleNext }) {
+      onComplete({ errorCount, hintCount }) {
         if (!currentDict) return;
         const w = currentDict;
         const perfect = errorCount === 0 && hintCount === 0;
         dictSessionDone++;
         document.getElementById("dict-session-stat").textContent = `本轮 ${dictSessionDone} 词 · 错 ${dictSessionErrors}`;
 
-        const p = getWordProgress(w.id);
+        const p = getDictProgress(w.id);
         p.reviews = (p.reviews || 0) + 1;
         if (perfect) {
           p.level = Math.min(4, Math.max(p.level || 0, 3));
@@ -3423,10 +3585,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
           if (p.level < 3) p.level = errorCount > 0 ? 1 : 2;
           appState.streak = 0;
         }
-        appState.progress[w.id] = p;
+        if (!appState.dictProgress || typeof appState.dictProgress !== "object") {
+          appState.dictProgress = {};
+        }
+        appState.dictProgress[w.id] = p;
         recordDailyActivity(w.id, perfect, perfect);
         renderScopeFilters();
         renderStats();
+        renderDictStatusBadge(w);
 
         if (dictMode === "sentence" && w.ex) {
           document.getElementById("dict-sentence-prompt").innerHTML = formatSentenceWithHighlight(w.ex, w.af || w.w, false);
@@ -3435,25 +3601,23 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const st = document.getElementById("dict-live-status");
         st.style.color = "#2D5A4C";
         st.textContent = perfect
-          ? "完美拼出 · 已计入今日掌握"
-          : `完成拼写（错 ${errorCount} · 提示 ${hintCount}，已留待强化）`;
+          ? "完美拼出 · 已计入听写掌握，按 Enter 或点击「下一个」继续"
+          : `完成拼写（错 ${errorCount} · 提示 ${hintCount}，已入听写强化）· 按 Enter 或点击「下一个」继续`;
 
         const isUK = document.getElementById("toggle-accent").checked;
         document.getElementById("dict-meaning-cn").textContent = `${w.w}  ${(isUK && w.uk) ? w.uk : (w.ipa || "")} · ${w.cn}`;
         document.getElementById("dict-meaning-sub").textContent = w.rem || w.exCn || "";
         document.getElementById("dict-meaning-bar").classList.remove("hidden");
+        document.getElementById("dict-next-wrap").classList.remove("hidden");
 
-        // Auto-play target word pronunciation on completion, then advance after 800ms
+        // Confirm target word pronunciation on completion; wait for manual Next click or Enter key
         playDictationAudio(true);
-        scheduleNext(() => {
-          if (activeTab === "dictation") pickNextDictation(true);
-        }, 800);
       }
     });
 
     function pickNextDictation(shouldAutoPlay = true) {
       dictSpeller.cancelTimers();
-      currentDict = pickWeightedWord(currentDict ? currentDict.id : null, dictMode === "sentence");
+      currentDict = pickWeightedWord(currentDict ? currentDict.id : null, dictMode === "sentence", "dictation");
       renderDictation(shouldAutoPlay);
     }
 
@@ -3463,6 +3627,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const targetWord = (dictMode === "sentence" && w.af) ? w.af : w.w;
 
       document.getElementById("dict-meta").textContent = `${w.u ? "Unit " + w.u + " · " : ""}${w.domain || "真题核心词"}${w.pos ? " · " + w.pos : ""}`;
+      renderDictStatusBadge(w);
       document.getElementById("dict-session-stat").textContent = `本轮 ${dictSessionDone} 词 · 错 ${dictSessionErrors}`;
 
       const sentWrap = document.getElementById("dict-sentence-wrap");
@@ -3477,11 +3642,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       st.style.color = "#6E7781";
       st.textContent = "直接键入字母开始拼写 · 按 Shift 重播发音";
       document.getElementById("dict-meaning-bar").classList.add("hidden");
+      document.getElementById("dict-next-wrap").classList.add("hidden");
 
       dictSpeller.load(targetWord);
 
       if (activeTab === "dictation" && shouldAutoPlay && document.getElementById("dict-autoplay").checked) {
-        setTimeout(() => playDictationAudio(false), 120);
+        playDictationAudio(false);
       }
     }
 
@@ -3578,13 +3744,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const q = (document.getElementById("corpus-search").value || "").trim().toLowerCase();
       let list = getAllWords();
       if (corpusFilter === "weak") {
-        list = list.filter(isWordInReview);
+        list = list.filter(w => isWordInReview(w) || isDictInReview(w));
       } else if (corpusFilter === "exam") {
         list = list.filter(w => !!w.exam);
       } else if (corpusFilter === "trap") {
         list = list.filter(w => !!w.trap);
       } else if (corpusFilter === "mastered") {
         list = list.filter(w => getWordProgress(w.id).level >= 3);
+      } else if (corpusFilter === "dict_mastered") {
+        list = list.filter(w => getDictProgress(w.id).level >= 3);
       }
       if (q) {
         list = list.filter(w =>
@@ -3613,10 +3781,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       container.innerHTML = pageItems.map(w => {
-        const p = getWordProgress(w.id);
-        const inReview = isWordInReview(w);
-        const statusText = p.level >= 3 ? "已掌握" : (inReview ? "强化中" : "未学");
-        const statusColor = p.level >= 3 ? "#2D5A4C" : (inReview ? "#B4690E" : "#8C959F");
+        const fp = getWordProgress(w.id);
+        const fcReview = isWordInReview(w);
+        const fcText = fp.level >= 3 ? "闪卡 已掌握" : (fcReview ? "闪卡 强化中" : "闪卡 未学");
+        const fcColor = fp.level >= 3 ? "#2D5A4C" : (fcReview ? "#B4690E" : "#8C959F");
+
+        const dp = getDictProgress(w.id);
+        const dictReview = isDictInReview(w);
+        const dictText = dp.level >= 3 ? "听写 已掌握" : (dictReview ? "听写 强化中" : "听写 未学");
+        const dictColor = dp.level >= 3 ? "#2D5A4C" : (dictReview ? "#B4690E" : "#8C959F");
         return `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="space-y-0.5 min-w-0">
@@ -3631,8 +3804,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
               </div>
               <div class="text-xs text-[#6E7781] truncate">${escapeHtml(w.cn)}</div>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <span class="text-xs font-medium" style="color: ${statusColor}">${statusText}</span>
+            <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <span class="text-xs font-medium" style="color: ${fcColor}">${fcText}</span>
+              <span class="text-xs text-[#D0CEC7]">·</span>
+              <span class="text-xs font-medium" style="color: ${dictColor}">${dictText}</span>
               <button data-speak="${escapeHtml(w.w)}" class="corpus-speak soft-btn px-2.5 py-1 rounded-full text-xs cursor-pointer">朗读</button>
             </div>
           </div>
@@ -3701,7 +3876,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const headEl = clone.querySelector("head");
         if (headEl) headEl.appendChild(stateScript);
       } else {
-        ["#stat-mastered", "#stat-review", "#stat-streak"].forEach(sel => {
+        ["#stat-mastered", "#stat-dict-mastered", "#stat-review", "#stat-streak"].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) el.textContent = "0";
         });
@@ -3719,7 +3894,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       clone.querySelectorAll(".tab-btn").forEach(b => {
         b.setAttribute("data-active", String(b.getAttribute("data-tab") === "flashcard"));
       });
-      ["#checkin-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#backup-msg"].forEach(sel => {
+      ["#checkin-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#backup-msg"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -3771,12 +3946,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
       ["flashcard", "cloze", "dictation", "upgrade", "corpus"].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
       });
+      // Refresh scope pills, unit counters, and progress bar for the active round (Flashcard vs Dictation)
+      renderScopeFilters();
+      renderStats();
       if (tab === "flashcard" && !cardRevealed && isAutoReadOn() && currentCard) {
         speak(currentCard.w);
       }
       if (tab === "dictation") {
-        if (!currentDict) pickNextDictation(true);
-        else renderDictation(true);
+        if (!currentDict || (activeScope === "weak" && !isDictInReview(currentDict))) {
+          pickNextDictation(true);
+        } else {
+          renderDictation(true);
+        }
       }
       if (tab === "cloze" && clozeMode === "spell") {
         renderCloze();
@@ -3890,13 +4071,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
       clozeSpeller.cancelTimers();
       dictSpeller.cancelTimers();
 
-      // Queue unfamiliar word into 强化中 so it can be reviewed later
-      const p = getWordProgress(wordObj.id);
-      p.reviews = (p.reviews || 0) + 1;
-      p.misses = (p.misses || 0) + 1;
-      if (p.level < 3) p.level = 1;
-      appState.streak = 0;
-      appState.progress[wordObj.id] = p;
+      // Queue unfamiliar word into the originating mode's 强化中 queue
+      if (fromTab === "dictation") {
+        const dp = getDictProgress(wordObj.id);
+        dp.reviews = (dp.reviews || 0) + 1;
+        dp.misses = (dp.misses || 0) + 1;
+        if (dp.level < 3) dp.level = 1;
+        appState.streak = 0;
+        if (!appState.dictProgress || typeof appState.dictProgress !== "object") {
+          appState.dictProgress = {};
+        }
+        appState.dictProgress[wordObj.id] = dp;
+      } else {
+        const p = getWordProgress(wordObj.id);
+        p.reviews = (p.reviews || 0) + 1;
+        p.misses = (p.misses || 0) + 1;
+        if (p.level < 3) p.level = 1;
+        appState.streak = 0;
+        appState.progress[wordObj.id] = p;
+      }
       saveState();
       renderScopeFilters();
       renderStats();
@@ -3963,6 +4156,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
     document.getElementById("btn-dict-play").addEventListener("click", e => {
       e.currentTarget.blur();
       playDictationAudio(false);
+    });
+    document.getElementById("btn-dict-next").addEventListener("click", e => {
+      e.currentTarget.blur();
+      pickNextDictation(true);
     });
     document.getElementById("btn-dict-learn").addEventListener("click", e => {
       e.currentTarget.blur();
@@ -4123,11 +4320,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             renderScopeFilters();
             renderStats();
             renderFlashcard();
+            if (currentDict) renderDictStatusBadge(currentDict);
             renderCorpusList();
             const totalMastered = Object.values(appState.progress).filter(p => (p.level || 0) >= 3).length;
+            const totalDictMastered = Object.values(appState.dictProgress || {}).filter(p => (p.level || 0) >= 3).length;
             if (msg) {
               msg.classList.remove("hidden");
-              msg.textContent = `已无损合并学习进度与打卡记录！当前累计已掌握 ${totalMastered} 词。`;
+              msg.textContent = `已无损合并学习进度与打卡记录！当前闪卡已掌握 ${totalMastered} 词 · 听写已掌握 ${totalDictMastered} 词。`;
             }
           } else {
             throw new Error("empty");
@@ -4143,13 +4342,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       reader.readAsText(file);
     });
     document.getElementById("btn-reset-progress").addEventListener("click", () => {
-      if (!window.confirm("确定要重置单词掌握进度吗？（点击取消可保留现有记录）")) return;
+      if (!window.confirm("确定要重置闪卡精研与听音拼写的掌握进度吗？（点击取消可保留现有记录）")) return;
       appState.progress = {};
+      appState.dictProgress = {};
       appState.streak = 0;
       saveState();
       renderScopeFilters();
       renderStats();
       renderFlashcard();
+      if (currentDict) renderDictStatusBadge(currentDict);
       renderCorpusList();
     });
 
@@ -4233,6 +4434,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const isDictActive = activeTab === "dictation";
       const isClozeSpellActive = activeTab === "cloze" && clozeMode === "spell";
       if (isDictActive || isClozeSpellActive) {
+        // Enter advances to next word in Dictation once current word is completed
+        if (isDictActive && e.key === "Enter") {
+          if (!e.repeat && dictSpeller.isCompleted()) {
+            e.preventDefault();
+            pickNextDictation(true);
+          }
+          return;
+        }
         // Esc jumps straight to deep-study page for unfamiliar words
         if (e.key === "Escape") {
           e.preventDefault();
