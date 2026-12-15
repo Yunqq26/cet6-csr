@@ -96,46 +96,93 @@ Check your Browserslist config to be sure that your targets are set up correctly
       -moz-osx-font-smoothing: grayscale;
     }
 
+    /* Soft-Focus Sakura Watercolor Ambient Backdrop (Scheme A) */
+    .studio-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #E8F1F6 0%, #F2F3EE 52%, #EEF2E9 100%);
+    }
+    .studio-ambient-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.12);
+      filter: blur(28px) saturate(1.12) brightness(1.04);
+      opacity: 0.78;
+      display: block;
+      user-select: none;
+    }
+    .studio-ambient-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 74% 58% at 50% 42%, rgba(252, 250, 245, 0.56) 0%, rgba(246, 244, 238, 0.34) 100%),
+        linear-gradient(180deg, rgba(246, 244, 238, 0.44) 0%, rgba(246, 244, 238, 0.56) 50%, rgba(246, 244, 238, 0.68) 100%);
+    }
+
     /* Editorial Serif Typography */
     .font-editorial {
       font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
     }
 
-    /* Main Reading Card Surface */
+    /* Main Reading Card Surface (Frosted Watercolor Glass) */
     .reading-card {
-      background-color: #FFFFFF;
-      border: none;
+      background-color: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       border-radius: 20px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      box-shadow:
+        0 14px 38px -16px rgba(27, 42, 36, 0.1),
+        0 2px 8px rgba(27, 42, 36, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+    .modal-backdrop .reading-card {
+      background-color: rgba(253, 252, 249, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
     /* Clean internal hairlines */
-    .hairline-t { border-top: 1px solid #ECEAE2; }
-    .hairline-b { border-bottom: 1px solid #ECEAE2; }
-    .hairline-divide > * + * { border-top: 1px solid #ECEAE2; }
+    .hairline-t { border-top: 1px solid rgba(30, 77, 64, 0.1); }
+    .hairline-b { border-bottom: 1px solid rgba(30, 77, 64, 0.1); }
+    .hairline-divide > * + * { border-top: 1px solid rgba(30, 77, 64, 0.09); }
 
     /* Borderless Scope / Filter Pills */
     .scope-pill {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: #6E7781;
+      color: rgba(27, 42, 36, 0.66);
       border-radius: 9999px;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .scope-pill:hover {
-      color: #1F2328;
-      background-color: rgba(0, 0, 0, 0.03);
+      color: #1B2A24;
+      background-color: rgba(255, 255, 255, 0.45);
     }
     .scope-pill[data-active="true"] {
-      background-color: #EDF4F1;
-      color: #2D5A4C;
+      background-color: rgba(255, 255, 255, 0.72);
+      border-color: rgba(30, 77, 64, 0.14);
+      color: #1E4D40;
       font-weight: 600;
+      box-shadow: 0 2px 10px -4px rgba(27, 42, 36, 0.1);
+    }
+    #unit-select {
+      background-color: rgba(255, 255, 255, 0.66) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(30, 77, 64, 0.12) !important;
+      color: #1B2A24 !important;
     }
 
     /* Highlighted target word inside example sentence */
     .word-highlight {
-      background-color: #EDF4F1;
-      color: #2D5A4C;
+      background-color: rgba(237, 244, 241, 0.88);
+      color: #1E4D40;
       padding: 1px 8px;
       border-radius: 6px;
       font-weight: 600;
@@ -150,8 +197,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       min-width: 96px;
       padding: 0 10px;
       margin: 0 2px;
-      background-color: #EDF4F1;
-      color: #2D5A4C;
+      background-color: rgba(237, 244, 241, 0.9);
+      color: #1E4D40;
       border-radius: 6px;
       font-weight: 600;
       text-align: center;
@@ -160,24 +207,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     /* Notion-style Callout for Polysemy Traps */
     .trap-callout {
-      background-color: #FAF6EB;
+      background-color: rgba(250, 246, 235, 0.82);
       border: none;
       border-left: 3px solid #D4932A;
       border-radius: 0 12px 12px 0;
     }
 
-    /* Minimal soft controls */
+    /* Minimal soft controls (Frosted Porcelain Glass) */
     .soft-btn {
-      background-color: #F3F2EC;
-      color: #1F2328;
-      border: none;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      background-color: rgba(255, 255, 255, 0.58);
+      color: #1B2A24;
+      border: 1px solid rgba(30, 77, 64, 0.09);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .soft-btn:hover {
-      background-color: #E8E6DE;
+      background-color: rgba(255, 255, 255, 0.86);
+      border-color: rgba(30, 77, 64, 0.16);
     }
     .primary-btn {
-      background-color: #2D5A4C;
+      background-color: #1E4D40;
       color: #FFFFFF;
       border: none;
       transition: opacity 0.16s ease, transform 0.12s ease;
@@ -196,36 +244,36 @@ Check your Browserslist config to be sure that your targets are set up correctly
       transition: transform 0.14s ease, background-color 0.16s ease;
     }
     .srs-btn:hover { transform: translateY(-1px); }
-    .srs-1 { background-color: #FCF2F1; }
+    .srs-1 { background-color: rgba(252, 242, 241, 0.88); }
     .srs-1:hover { background-color: #F8E5E3; }
-    .srs-2 { background-color: #FAF6EB; }
+    .srs-2 { background-color: rgba(250, 246, 235, 0.88); }
     .srs-2:hover { background-color: #F4ECDA; }
-    .srs-3 { background-color: #EDF4F1; }
+    .srs-3 { background-color: rgba(237, 244, 241, 0.88); }
     .srs-3:hover { background-color: #E0ECE7; }
-    .srs-4 { background-color: #E6F2EC; }
+    .srs-4 { background-color: rgba(230, 242, 236, 0.88); }
     .srs-4:hover { background-color: #D7EADF; }
 
     /* Choice Option Cards */
     .choice-opt {
-      background-color: #F9F8F4;
-      border: 1.5px solid transparent;
+      background-color: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(30, 77, 64, 0.09);
       border-radius: 14px;
       transition: all 0.16s ease;
     }
     .choice-opt:hover:not(:disabled) {
-      background-color: #EDF4F1;
-      border-color: rgba(45, 90, 76, 0.25);
+      background-color: rgba(237, 244, 241, 0.82);
+      border-color: rgba(30, 77, 64, 0.25);
     }
 
     /* Soft Inputs */
     .soft-input {
-      background-color: #F4F3EE;
-      border: 1.5px solid transparent;
-      color: #1F2328;
+      background-color: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(30, 77, 64, 0.11);
+      color: #1B2A24;
       border-radius: 12px;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
-    .soft-input::placeholder { color: #8C959F; }
+    .soft-input::placeholder { color: rgba(27, 42, 36, 0.42); }
     .soft-input:focus {
       outline: none;
       background-color: #FFFFFF;
@@ -737,22 +785,29 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
-    /* Editorial Bracket Contrast Card */
+    /* Editorial Bracket Contrast Card (Frosted Watercolor Glass) */
     .conf-card {
-      background-color: #FCFBF8;
+      background-color: rgba(252, 251, 248, 0.74);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
       border-radius: 20px;
-      border: 1px solid rgba(30, 77, 64, 0.09);
-      box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        0 14px 36px -18px rgba(27, 42, 36, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.86);
       padding: 22px 24px 16px;
       transition: border-color 0.24s ease, background-color 0.2s ease, box-shadow 0.24s ease;
     }
     .conf-card:hover {
-      border-color: rgba(30, 77, 64, 0.16);
-      box-shadow: 0 16px 36px -22px rgba(27, 42, 36, 0.12);
+      background-color: rgba(252, 251, 248, 0.84);
+      border-color: rgba(30, 77, 64, 0.18);
+      box-shadow:
+        0 18px 40px -20px rgba(27, 42, 36, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
     .conf-card.conf-drop-active {
       border-color: #1E4D40;
-      background-color: #F8FBF9;
+      background-color: rgba(244, 250, 247, 0.88);
       box-shadow: 0 16px 36px -18px rgba(30, 77, 64, 0.18);
     }
     .conf-card-head {
@@ -1090,6 +1145,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
+      position: relative;
+      z-index: 1;
       max-width: 1080px;
       margin: 0 auto;
       padding: 66px 24px 64px;
@@ -1119,11 +1176,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
       gap: 11px;
       padding: 9px 16px 9px 14px;
       border-radius: 9999px;
-      background: rgba(252, 251, 248, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(30, 77, 64, 0.14);
-      box-shadow: 0 4px 18px rgba(27, 42, 36, 0.06), 0 1px 2px rgba(27, 42, 36, 0.03);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 22px -6px rgba(27, 42, 36, 0.1), 0 1px 2px rgba(27, 42, 36, 0.04);
       color: #1B2A24;
       cursor: pointer;
       user-select: none;
@@ -1757,6 +1814,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
   </style>
 </head>
 <body class="m-0 p-0">
+  <!-- SOFT-FOCUS SAKURA WATERCOLOR AMBIENT BACKDROP (Reuses embedded cover artwork, 0 extra bytes) -->
+  <div id="studio-ambient-bg" class="studio-ambient-bg" aria-hidden="true">
+    <img id="studio-ambient-img" class="studio-ambient-img" alt="">
+  </div>
+
   <!-- FULL-SCREEN 3D SAKURA & PARALLAX EDITORIAL COVER -->
   <section id="cover-overlay" class="cover-overlay" aria-label="六级核心词研习室封面">
     <div id="cover-bg-layer" class="cover-bg-layer">
@@ -6011,6 +6073,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneBody) cloneBody.classList.remove("drawer-open");
       const cloneCover = clone.querySelector("#cover-overlay");
       if (cloneCover) cloneCover.classList.remove("is-dismissed");
+      const cloneAmbientImg = clone.querySelector("#studio-ambient-img");
+      if (cloneAmbientImg) cloneAmbientImg.removeAttribute("src");
       const cloneConfPanel = clone.querySelector("#panel-confusable");
       if (cloneConfPanel) cloneConfPanel.classList.remove("conf-is-dragging");
       const cloneTrigger = clone.querySelector("#nav-trigger");
@@ -8828,6 +8892,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
     pickNextCloze();
     pickNextDictation(false);
     updateCoverProgressPill();
+    const coverImgForAmbient = document.getElementById("cover-bg-img");
+    const studioAmbientImg = document.getElementById("studio-ambient-img");
+    if (coverImgForAmbient && studioAmbientImg && coverImgForAmbient.src) {
+      studioAmbientImg.src = coverImgForAmbient.src;
+    }
     if (isCoverVisible()) CoverSakuraEngine.start();
   </script>
 
