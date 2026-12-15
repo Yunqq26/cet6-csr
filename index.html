@@ -2017,14 +2017,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
           全部 (1259)
         </button>
       
-        <button data-scope="elite" data-active="false" class="scope-pill whitespace-nowrap px-3 py-1 text-xs cursor-pointer">
-          550+ 精编 (48)
-        </button>
-      
-        <button data-scope="exam" data-active="false" class="scope-pill whitespace-nowrap px-3 py-1 text-xs cursor-pointer">
-          真题原题 (81)
-        </button>
-      
         <button data-scope="trap" data-active="false" class="scope-pill whitespace-nowrap px-3 py-1 text-xs cursor-pointer">
           熟词僻义
         </button>
@@ -5228,15 +5220,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     function renderScopeFilters() {
       const all = getAllWords();
-      const examCount = all.filter(w => !!w.exam).length;
-      const eliteCount = all.filter(w => w.elite).length;
+      if (activeScope === "elite" || activeScope === "exam") activeScope = "all";
       const track = isDictationTrack() ? "dictation" : "flashcard";
       const weakCount = all.filter(w => isInReviewByTrack(w, track)).length;
 
       const scopes = [
         { id: "all", label: `全部 (${all.length})` },
-        { id: "elite", label: `550+ 精编 (${eliteCount})` },
-        { id: "exam", label: `真题原题 (${examCount})` },
         { id: "trap", label: `熟词僻义` },
         { id: "weak", label: `强化复习 (${weakCount})` }
       ];
