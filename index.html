@@ -1143,6 +1143,128 @@ Check your Browserslist config to be sure that your targets are set up correctly
       color: #1E4D40;
     }
 
+    /* Translation High-Frequency Verbs Notebook (Unified Frosted Editorial Style) */
+    .tv-row {
+      position: relative;
+      padding: 12px 8px 12px 6px;
+      border-radius: 10px;
+      transition: background-color 0.18s ease;
+    }
+    .tv-row + .tv-row {
+      border-top: 1px solid rgba(27, 42, 36, 0.06);
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+    .tv-row:hover {
+      background-color: rgba(30, 77, 64, 0.032);
+      border-radius: 10px;
+    }
+    .tv-en-wrap {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tv-en-masked {
+      filter: blur(5.5px);
+      opacity: 0.58;
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+    }
+    .tv-row:hover .tv-en-masked,
+    .tv-en-masked.tv-en-revealed {
+      filter: blur(0);
+      opacity: 1;
+    }
+    .tv-en-primary {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #1E4D40;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.16s ease;
+    }
+    .tv-en-primary:hover {
+      opacity: 0.78;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+    .tv-en-alt {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #A84A28;
+      background: rgba(184, 93, 59, 0.08);
+      border: none;
+      border-radius: 6px;
+      padding: 1px 7px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .tv-en-alt:hover {
+      background: rgba(184, 93, 59, 0.15);
+      color: #8F3C1E;
+    }
+    .tv-example {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(27, 42, 36, 0.58);
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tv-example:hover {
+      color: #1E4D40;
+    }
+    .tv-star-btn {
+      opacity: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: rgba(27, 42, 36, 0.34);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.18s ease, color 0.16s ease, transform 0.14s ease;
+    }
+    .tv-row:hover .tv-star-btn,
+    .tv-row:focus-within .tv-star-btn,
+    .tv-star-btn[data-starred="true"] {
+      opacity: 1;
+    }
+    .tv-star-btn[data-starred="true"] {
+      color: #B85D3B;
+    }
+    .tv-star-btn:hover {
+      color: #B85D3B;
+      transform: scale(1.1);
+    }
+    .tv-row:hover .conf-del-item,
+    .tv-row:focus-within .conf-del-item {
+      opacity: 1;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .tv-star-btn {
+        opacity: 0.6;
+      }
+    }
+
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
       position: relative;
@@ -1954,9 +2076,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </span>
       </button>
 
-      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 5;">
+      <button type="button" data-tab="transverbs" data-label="翻译高频动词" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 5;">
         <span class="nav-item-inner">
           <span class="nav-item-idx">06</span>
+          <span class="nav-item-copy">
+            <span class="nav-item-cn">翻译高频动词</span>
+            <span class="nav-item-en">TRANSLATION VERBS</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 6;">
+        <span class="nav-item-inner">
+          <span class="nav-item-idx">07</span>
           <span class="nav-item-copy">
             <span class="nav-item-cn">全词库与导出</span>
             <span class="nav-item-en">CORPUS &amp; ARCHIVE</span>
@@ -3509,6 +3641,64 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <div id="conf-groups-grid" class="conf-groups-grid"></div>
     </section>
 
+    <!-- TAB 7: TRANSLATION HIGH-FREQUENCY VERBS NOTEBOOK (Semantic Scene Cards) -->
+    <section id="panel-transverbs" class="hidden space-y-5">
+      <div>
+        <div class="conf-topbar">
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <h2 class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1B2A24] leading-tight">
+                翻译高频动词 · 场景手记
+              </h2>
+              <span id="tv-group-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1E4D40]/70 tabular-nums">06 场景 · 28 条</span>
+            </div>
+            <p class="text-xs text-[#1B2A24]/50 mt-1.5">随手收录六级汉译英高频动词与 550+ 升级替换；开启「遮英自测」可看中文练口译。</p>
+          </div>
+          <div class="conf-controls">
+            <input id="tv-search" type="text" placeholder="搜索中文、英文或场景..." class="conf-search-input">
+            <button id="btn-tv-star-only" type="button" data-active="false" class="conf-ctrl-btn" title="仅筛选星标高频必背表达">
+              仅看星标
+            </button>
+            <button id="btn-tv-mask" type="button" data-active="false" class="conf-ctrl-btn" title="毛玻璃模糊英文，悬停或点击揭晓自测">
+              遮英自测
+            </button>
+            <button id="btn-tv-new-toggle" type="button" class="conf-ctrl-primary">
+              + 记一条
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Quick-Record Box (supports adding to existing scene or creating a new scene) -->
+        <div id="tv-new-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FCFBF8]/90 backdrop-blur-md border border-white/80 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.1);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#1B2A24]">随手收录翻译高频动词</span>
+            <button id="btn-tv-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="tv-new-group-select" class="soft-input px-3.5 py-2 text-xs cursor-pointer"></select>
+            <input id="tv-new-group-title" type="text" placeholder="新场景名称（如：融合 · 创新 · 转型）" class="hidden soft-input px-3.5 py-2 text-xs">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="tv-new-cn" type="text" placeholder="中文表达（必填，如：大力推进 / 显著改善）" class="soft-input px-3.5 py-2 text-xs">
+            <input id="tv-new-en" type="text" placeholder="英文动词表达（多个高分替换用 / 隔开）" class="soft-input px-3.5 py-2 text-xs">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="tv-new-colloc" type="text" placeholder="常见搭配对象（可选，如：+ 改革 / 绿色转型）" class="soft-input px-3.5 py-2 text-xs">
+            <input id="tv-new-ex" type="text" placeholder="真题微例句（可选）" class="soft-input px-3.5 py-2 text-xs">
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span id="tv-new-msg" class="text-xs text-[#1B2A24]/50">首个英文作为保底表达，用 / 分隔的后续表达自动标为 550+ 升级替换</span>
+            <button id="btn-tv-create" type="button" class="conf-ctrl-primary">
+              收录到手记
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Natural-Height Frosted Scene Cards Grid -->
+      <div id="tv-groups-grid" class="conf-groups-grid"></div>
+    </section>
+
   </div>
 
   <!-- DAILY CHECK-IN MODAL (Minimalist Notion / Apple Books Sheet) -->
@@ -4048,15 +4238,158 @@ Check your Browserslist config to be sure that your targets are set up correctly
         });
     }
 
+    const DEFAULT_TRANS_VERB_GROUPS = [
+      {
+        id: "tv_promote",
+        title: "推进 · 促进 · 助力",
+        items: [
+          { cn: "大力推进", en: ["vigorously promote", "press ahead with", "give a strong boost to"], colloc: "+ 改革 / 绿色转型 / 城镇化", ex: "China is vigorously promoting green transition and low-carbon development.", star: true },
+          { cn: "推动……高质量发展", en: ["drive high-quality development", "propel ... forward"], colloc: "+ 经济 / 制造业 / 文旅产业", ex: "Technological innovation drives high-quality economic development.", star: true },
+          { cn: "为……注入新动力", en: ["inject fresh impetus into", "breathe new life into"], colloc: "+ 经济增长 / 传统文化", ex: "Digital technology has injected fresh impetus into traditional crafts.", star: true },
+          { cn: "加快 / 加速步伐", en: ["accelerate the pace of", "speed up"], colloc: "+ 现代化 / 数字化进程", ex: "Cities are accelerating the pace of smart transportation construction.", star: false },
+          { cn: "激发活力 / 潜能", en: ["unleash the vitality of", "tap into the potential of"], colloc: "+ 市场 / 创新 / 消费", ex: "Policy reforms help unleash the vitality of private enterprises.", star: false }
+        ]
+      },
+      {
+        id: "tv_improve",
+        title: "改善 · 提升 · 增强",
+        items: [
+          { cn: "显著改善", en: ["significantly improve", "markedly enhance", "bring about a notable improvement in"], colloc: "+ 民生 / 生态环境 / 交通条件", ex: "High-speed rail has significantly improved intercity connectivity.", star: true },
+          { cn: "大幅提高 / 提升", en: ["substantially raise", "dramatically elevate", "boost"], colloc: "+ 生活水平 / 效率 / 国际影响力", ex: "Education reform has substantially raised the overall literacy rate.", star: true },
+          { cn: "增强……意识 / 自信", en: ["foster a stronger sense of", "bolster", "strengthen"], colloc: "+ 文化自信 / 环保意识", ex: "Museum exhibitions foster a stronger sense of cultural pride among youth.", star: false },
+          { cn: "优化结构 / 配置", en: ["optimize the structure of", "streamline"], colloc: "+ 产业结构 / 资源配置", ex: "Enterprises continue to optimize their industrial structure for sustainability.", star: false },
+          { cn: "拓宽视野 / 渠道", en: ["broaden one's horizons", "expand access to"], colloc: "+ 国际视野 / 就业渠道", ex: "Cultural exchanges broaden young people's global horizons.", star: false }
+        ]
+      },
+      {
+        id: "tv_heritage",
+        title: "传承 · 保护 · 弘扬",
+        items: [
+          { cn: "弘扬传统文化", en: ["carry forward traditional culture", "promote and uphold"], colloc: "+ 传统美德 / 民族精神", ex: "Festivals play a vital role in carrying forward traditional Chinese culture.", star: true },
+          { cn: "代代相传 / 传承", en: ["pass down from generation to generation", "hand down"], colloc: "+ 非遗技艺 / 农耕智慧", ex: "Traditional paper-cutting skills have been passed down for centuries.", star: true },
+          { cn: "保护生态 / 文化遗产", en: ["preserve and protect", "safeguard", "conserve"], colloc: "+ 古建筑 / 生物多样性", ex: "Strict regulations are enacted to safeguard intangible cultural heritage.", star: false },
+          { cn: "植根于 / 源于", en: ["be deeply rooted in", "stem from"], colloc: "+ 历史土壤 / 农耕文明", ex: "Chinese tea culture is deeply rooted in centuries-old philosophy.", star: false },
+          { cn: "焕发新生 / 活力", en: ["take on a new lease of life", "revitalize"], colloc: "+ 古老工艺 / 传统村落", ex: "Ancient silk weaving has taken on a new lease of life through modern design.", star: false }
+        ]
+      },
+      {
+        id: "tv_solve",
+        title: "缓解 · 应对 · 解决",
+        items: [
+          { cn: "有效缓解", en: ["effectively alleviate", "ease", "mitigate"], colloc: "+ 交通拥堵 / 就业压力", ex: "Expanded metro networks effectively alleviate urban traffic congestion.", star: true },
+          { cn: "积极应对挑战", en: ["actively address challenges", "rise to the challenge", "tackle"], colloc: "+ 气候变化 / 人口老龄化", ex: "Nations must work together to actively address climate challenges.", star: true },
+          { cn: "消除贫困 / 缩小差距", en: ["eradicate poverty", "bridge the gap between"], colloc: "+ 城乡差距 / 数字鸿沟", ex: "Rural e-commerce helps bridge the income gap between urban and rural areas.", star: false },
+          { cn: "克服困难 / 障碍", en: ["overcome obstacles", "surmount difficulties"], colloc: "+ 技术瓶颈 / 重重难关", ex: "Researchers overcame numerous technical obstacles to achieve the breakthrough.", star: false },
+          { cn: "遏制 / 减少不良现象", en: ["curb", "stem the tide of", "reduce"], colloc: "+ 污染 / 食物浪费", ex: "Public campaigns aim to curb food waste across campuses and restaurants.", star: false }
+        ]
+      },
+      {
+        id: "tv_witness",
+        title: "呈现 · 见证 · 凸显",
+        items: [
+          { cn: "蓬勃发展", en: ["flourish", "thrive", "boom vigorously"], colloc: "+ 数字经济 / 文旅融合", ex: "China's green energy sector has flourished rapidly over the past decade.", star: true },
+          { cn: "日益受到欢迎", en: ["gain growing popularity", "enjoy increasing favor among"], colloc: "+ 年轻群体 / 海外消费者", ex: "Hanfu and traditional tea houses are gaining growing popularity among Gen Z.", star: true },
+          { cn: "彰显 / 凸显……魅力", en: ["highlight the charm of", "underscore", "showcase"], colloc: "+ 东方美学 / 独特优势", ex: "Classical gardens showcase the timeless charm of Eastern aesthetics.", star: false },
+          { cn: "见证巨变 / 飞跃", en: ["witness dramatic changes", "undergo a remarkable transformation"], colloc: "+ 过去数十年 / 新时代", ex: "The ancient town has witnessed dramatic changes while keeping its charm.", star: false }
+        ]
+      },
+      {
+        id: "tv_foundation",
+        title: "奠定 · 依托 · 致力于",
+        items: [
+          { cn: "奠定坚实基础", en: ["lay a solid foundation for", "pave the way for"], colloc: "+ 长远发展 / 国际合作", ex: "Compulsory education lays a solid foundation for lifelong learning.", star: true },
+          { cn: "致力于 / 竭力", en: ["be committed to", "spare no effort to", "devote ... to"], colloc: "+ 科技创新 / 改善民生", ex: "The university is committed to cultivating interdisciplinary talent.", star: true },
+          { cn: "依托 / 借助", en: ["rely on", "leverage", "capitalize on"], colloc: "+ 互联网 / 地理优势", ex: "Local farmers leverage livestreaming platforms to reach nationwide buyers.", star: false },
+          { cn: "高度重视", en: ["attach great importance to", "place a high priority on"], colloc: "+ 教育 / 生态文明建设", ex: "Society attaches great importance to both mental health and academic growth.", star: false }
+        ]
+      }
+    ];
+
+    function cloneDefaultTransVerbGroups() {
+      return DEFAULT_TRANS_VERB_GROUPS.map(g => ({
+        id: g.id,
+        title: g.title,
+        items: g.items.map(it => ({
+          cn: it.cn,
+          en: [...it.en],
+          colloc: it.colloc || "",
+          ex: it.ex || "",
+          star: !!it.star
+        }))
+      }));
+    }
+
+    function sanitizeTransVerbGroups(rawList) {
+      if (!Array.isArray(rawList)) return null;
+      return rawList
+        .filter(g => g && typeof g === "object")
+        .map((g, idx) => {
+          const items = [];
+          const seen = new Set();
+          (Array.isArray(g.items) ? g.items : []).forEach(it => {
+            const cn = String(it && it.cn || "").trim();
+            const enList = Array.isArray(it && it.en)
+              ? it.en.map(s => String(s || "").trim()).filter(Boolean)
+              : String(it && it.en || "").split(/[\/|;；]/).map(s => s.trim()).filter(Boolean);
+            if (!cn || !enList.length) return;
+            const key = cn.toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            items.push({
+              cn,
+              en: enList,
+              colloc: String(it.colloc || "").trim(),
+              ex: String(it.ex || "").trim(),
+              star: !!it.star
+            });
+          });
+          return {
+            id: String(g.id || `tv_${Date.now()}_${idx}`),
+            title: String(g.title || "翻译场景").trim(),
+            items
+          };
+        });
+    }
+
+    function mergeTransVerbGroups(listA, listB) {
+      if (listA === null && listB === null) return null;
+      if (listA !== null && listB === null) return listA;
+      if (listA === null && listB !== null) return listB;
+      const byId = new Map();
+      const order = [];
+      [...listA, ...listB].forEach(g => {
+        if (!byId.has(g.id)) {
+          byId.set(g.id, {
+            id: g.id,
+            title: g.title,
+            items: g.items.map(it => ({ ...it, en: [...it.en] }))
+          });
+          order.push(g.id);
+        } else {
+          const existing = byId.get(g.id);
+          const seen = new Set(existing.items.map(it => it.cn.toLowerCase()));
+          g.items.forEach(it => {
+            const key = it.cn.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              existing.items.push({ ...it, en: [...it.en] });
+            }
+          });
+        }
+      });
+      return order.map(id => byId.get(id));
+    }
+
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
         dictProgress: (raw.dictProgress && typeof raw.dictProgress === "object") ? raw.dictProgress : {},
         customWords: Array.isArray(raw.customWords) ? raw.customWords : [],
         confusableGroups: sanitizeConfusableGroups(raw.confusableGroups),
+        transVerbGroups: sanitizeTransVerbGroups(raw.transVerbGroups),
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
         dailyLog: (raw.dailyLog && typeof raw.dailyLog === "object") ? raw.dailyLog : {},
@@ -4116,6 +4449,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const progress = mergeProgressMaps(a.progress, b.progress);
       const dictProgress = mergeProgressMaps(a.dictProgress, b.dictProgress);
       const confusableGroups = mergeConfusableGroups(a.confusableGroups, b.confusableGroups);
+      const transVerbGroups = mergeTransVerbGroups(a.transVerbGroups, b.transVerbGroups);
 
       // Merge daily check-in logs (union masteredIds per day)
       const dailyLog = {};
@@ -4152,6 +4486,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         dictProgress,
         customWords,
         confusableGroups,
+        transVerbGroups,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
         dailyLog,
@@ -4176,6 +4511,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
       } catch (e) {}
       if (!Array.isArray(state.confusableGroups)) {
         state.confusableGroups = cloneDefaultConfusableGroups();
+      }
+      if (!Array.isArray(state.transVerbGroups)) {
+        state.transVerbGroups = cloneDefaultTransVerbGroups();
       }
       return state;
     }
@@ -6051,7 +6389,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       // Reset view state to clean Flashcard landing
-      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "corpus"].forEach(t => {
         const panel = clone.querySelector(`#panel-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== "flashcard");
       });
@@ -6072,7 +6410,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneTriggerLabel) cloneTriggerLabel.textContent = "闪卡精研";
       const cloneDrawer = clone.querySelector("#nav-drawer");
       if (cloneDrawer) cloneDrawer.setAttribute("aria-hidden", "true");
-      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -6115,6 +6453,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       dictation: "听音拼写",
       upgrade: "替换与同根网",
       confusable: "形近易混词",
+      transverbs: "翻译高频动词",
       corpus: "全词库与导出"
     };
     const navTriggerBtn = document.getElementById("nav-trigger");
@@ -6187,7 +6526,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (navTriggerLabelEl && TAB_LABELS[tab]) {
         navTriggerLabelEl.textContent = TAB_LABELS[tab];
       }
-      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "corpus"].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
       });
       // Refresh scope pills, unit counters, and progress bar for the active round (Flashcard vs Dictation)
@@ -6208,6 +6547,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
       if (tab === "upgrade") renderUpgradeMatrix();
       if (tab === "confusable") renderConfusableBoard();
+      if (tab === "transverbs") renderTransVerbsBoard();
       if (tab === "corpus") renderCorpusList();
     }
 
@@ -8364,6 +8704,518 @@ Check your Browserslist config to be sure that your targets are set up correctly
       renderConfQuickSimilar();
       showCqMsg(`已新建大括号组「${created.title}」（共 ${created.items.length} 词）`);
       if (activeTab === "confusable") renderConfusableBoard();
+    });
+
+    // =========================================================================
+    // TRANSLATION HIGH-FREQUENCY VERBS NOTEBOOK (Semantic Scene Cards Controller)
+    // =========================================================================
+    let tvMaskMode = false;
+    let tvStarOnly = false;
+    const tvCardOpenAdd = {}; // { [groupId]: boolean }
+
+    function ensureTransVerbGroups() {
+      if (!Array.isArray(appState.transVerbGroups)) {
+        appState.transVerbGroups = cloneDefaultTransVerbGroups();
+      }
+      return appState.transVerbGroups;
+    }
+
+    function parseTvEnVariants(raw) {
+      return String(raw || "")
+        .split(/[\/|;；]/)
+        .map(s => s.trim())
+        .filter((s, i, arr) => s && arr.findIndex(x => x.toLowerCase() === s.toLowerCase()) === i);
+    }
+
+    function addTransVerbItem(groupId, payload) {
+      const groups = ensureTransVerbGroups();
+      const g = groups.find(x => x.id === groupId);
+      if (!g) return false;
+      const cn = String(payload && payload.cn || "").trim();
+      const enList = Array.isArray(payload && payload.en) ? payload.en : parseTvEnVariants(payload && payload.en);
+      if (!cn || !enList.length) return false;
+      const colloc = String(payload && payload.colloc || "").trim();
+      const ex = String(payload && payload.ex || "").trim();
+      const existing = g.items.find(it => it.cn.trim().toLowerCase() === cn.toLowerCase());
+      if (existing) {
+        const mergedEn = [...existing.en];
+        enList.forEach(e => {
+          if (!mergedEn.some(x => x.toLowerCase() === e.toLowerCase())) mergedEn.push(e);
+        });
+        existing.en = mergedEn;
+        if (colloc) existing.colloc = colloc;
+        if (ex) existing.ex = ex;
+        if (payload && payload.star) existing.star = true;
+      } else {
+        g.items.unshift({
+          cn,
+          en: enList,
+          colloc,
+          ex,
+          star: !!(payload && payload.star)
+        });
+      }
+      saveState();
+      return true;
+    }
+
+    function createTransVerbGroup(title, firstItem) {
+      const groups = ensureTransVerbGroups();
+      const cleanTitle = String(title || "").trim() || `翻译场景 ${groups.length + 1}`;
+      const newGroup = {
+        id: "tv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title: cleanTitle,
+        items: []
+      };
+      if (firstItem && firstItem.cn && firstItem.en && firstItem.en.length) {
+        newGroup.items.push({
+          cn: String(firstItem.cn).trim(),
+          en: Array.isArray(firstItem.en) ? firstItem.en : parseTvEnVariants(firstItem.en),
+          colloc: String(firstItem.colloc || "").trim(),
+          ex: String(firstItem.ex || "").trim(),
+          star: !!firstItem.star
+        });
+      }
+      groups.unshift(newGroup);
+      saveState();
+      return newGroup;
+    }
+
+    function syncTvGroupSelect(preferredId) {
+      const sel = document.getElementById("tv-new-group-select");
+      const titleInp = document.getElementById("tv-new-group-title");
+      if (!sel) return;
+      const groups = ensureTransVerbGroups();
+      const prev = preferredId || sel.value;
+      sel.innerHTML = groups.map(g =>
+        `<option value="${escapeHtml(g.id)}">归入场景：${escapeHtml(g.title)}</option>`
+      ).join("") + `<option value="__NEW__">＋ 新建语义场景...</option>`;
+      if (prev && (prev === "__NEW__" || groups.some(g => g.id === prev))) {
+        sel.value = prev;
+      } else if (groups.length) {
+        sel.value = groups[0].id;
+      } else {
+        sel.value = "__NEW__";
+      }
+      if (titleInp) {
+        titleInp.classList.toggle("hidden", sel.value !== "__NEW__");
+      }
+    }
+
+    function renderTransVerbsBoard() {
+      const groups = ensureTransVerbGroups();
+      const totalItems = groups.reduce((acc, g) => acc + g.items.length, 0);
+      const countEl = document.getElementById("tv-group-count");
+      if (countEl) {
+        countEl.textContent = `${String(groups.length).padStart(2, "0")} 场景 · ${totalItems} 条`;
+      }
+
+      const maskBtn = document.getElementById("btn-tv-mask");
+      if (maskBtn) {
+        maskBtn.dataset.active = String(tvMaskMode);
+        maskBtn.textContent = tvMaskMode ? "显示英文" : "遮英自测";
+      }
+      const starBtn = document.getElementById("btn-tv-star-only");
+      if (starBtn) {
+        starBtn.dataset.active = String(tvStarOnly);
+        starBtn.textContent = tvStarOnly ? "★ 仅看星标" : "仅看星标";
+      }
+
+      syncTvGroupSelect();
+
+      const query = (document.getElementById("tv-search").value || "").trim().toLowerCase();
+      const grid = document.getElementById("tv-groups-grid");
+      if (!grid) return;
+
+      const filteredGroups = groups.map(g => {
+        const titleMatch = query && g.title.toLowerCase().includes(query);
+        const indexedItems = g.items.map((item, idx) => ({ item, idx }));
+        const matchedItems = indexedItems.filter(({ item }) => {
+          if (tvStarOnly && !item.star) return false;
+          if (!query || titleMatch) return true;
+          return (
+            item.cn.toLowerCase().includes(query) ||
+            item.en.some(e => e.toLowerCase().includes(query)) ||
+            (item.colloc && item.colloc.toLowerCase().includes(query)) ||
+            (item.ex && item.ex.toLowerCase().includes(query))
+          );
+        });
+        return { group: g, items: matchedItems, titleMatch };
+      }).filter(entry => {
+        if (tvStarOnly) return entry.items.length > 0;
+        if (query) return entry.titleMatch || entry.items.length > 0;
+        return true;
+      });
+
+      if (!filteredGroups.length) {
+        grid.innerHTML = `
+          <div class="col-span-full conf-card p-12 text-center">
+            <p class="font-editorial text-lg font-medium text-[#1B2A24]/70 mb-1.5">
+              ${tvStarOnly ? "还没有标星的必背动词表达" : (query ? `没有找到包含「${escapeHtml(query)}」的翻译动词` : "暂无翻译高频动词手记")}
+            </p>
+            <p class="text-xs text-[#1B2A24]/45">
+              ${tvStarOnly ? "点击条目右侧的 ☆ 即可加入星标必背清单" : "点击右上角「+ 记一条」随手收录你做真题翻译时遇到的高频表达"}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredGroups.map(({ group: g, items }) => {
+        const addOpen = !!tvCardOpenAdd[g.id];
+        const countBadge = String(items.length).padStart(2, "0");
+
+        const rowsHtml = items.length
+          ? items.map(({ item: it, idx }) => {
+              const primaryEn = it.en[0] || "";
+              const altEnList = it.en.slice(1);
+              return `
+                <div class="tv-row" data-tv-gid="${escapeHtml(g.id)}" data-tv-idx="${idx}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-baseline gap-2 flex-wrap">
+                        <span class="text-[14.5px] font-semibold text-[#1B2A24] leading-snug">${escapeHtml(it.cn)}</span>
+                        ${it.colloc ? `<span class="text-[11.5px] text-[#1B2A24]/46 leading-snug">${escapeHtml(it.colloc)}</span>` : ""}
+                      </div>
+                      <div class="tv-en-wrap ${tvMaskMode ? "tv-en-masked" : ""}" title="${tvMaskMode ? "悬停或点击揭晓英文表达" : ""}">
+                        <div class="flex items-baseline gap-1.5 flex-wrap">
+                          <button type="button" class="tv-en-primary" data-tv-speak="${escapeHtml(primaryEn)}" title="点击朗读：${escapeHtml(primaryEn)}">
+                            ${escapeHtml(primaryEn)}
+                          </button>
+                          ${altEnList.map(alt => `
+                            <button type="button" class="tv-en-alt" data-tv-speak="${escapeHtml(alt)}" title="550+ 升级替换 · 点击朗读">
+                              ${escapeHtml(alt)}
+                            </button>
+                          `).join("")}
+                        </div>
+                        ${it.ex ? `
+                          <button type="button" class="tv-example" data-tv-speak="${escapeHtml(it.ex)}" title="点击朗读例句">
+                            ${escapeHtml(it.ex)}
+                          </button>
+                        ` : ""}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-0.5 shrink-0 pt-0.5">
+                      <button type="button" class="tv-star-btn" data-tv-star="${idx}" data-tv-gid="${escapeHtml(g.id)}" data-starred="${it.star ? "true" : "false"}" title="${it.star ? "取消星标" : "标为高频必背"}" aria-label="切换星标">
+                        ${it.star ? "★" : "☆"}
+                      </button>
+                      <button type="button" class="conf-speak-btn" data-tv-speak="${escapeHtml(primaryEn)}" title="朗读 ${escapeHtml(primaryEn)}" aria-label="朗读 ${escapeHtml(primaryEn)}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"></path></svg>
+                      </button>
+                      <button type="button" class="conf-del-item" data-tv-del-item="${idx}" data-tv-gid="${escapeHtml(g.id)}" title="删除此条表达" aria-label="删除此条表达">×</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="py-5 px-2 text-xs text-[#1B2A24]/40 text-center">此场景暂无词条，点下方「+ 记入此场景」快速添加</div>`;
+
+        return `
+          <article class="conf-card" data-tv-card="${escapeHtml(g.id)}">
+            <div class="conf-card-head">
+              <div class="flex items-baseline gap-2 min-w-0">
+                <button type="button" data-tv-rename="${escapeHtml(g.id)}" class="conf-card-title truncate max-w-[270px]" title="点击修改场景名称">
+                  ${escapeHtml(g.title)}
+                </button>
+                <span class="conf-card-count">${countBadge}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-tv-del-group="${escapeHtml(g.id)}" class="conf-card-del" title="删除整个语义场景">删除</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col">
+              ${rowsHtml}
+            </div>
+
+            <div class="conf-card-foot">
+              <div class="conf-foot-bar">
+                <button type="button" class="conf-foot-toggle" data-tv-toggle="add" data-tv-gid="${escapeHtml(g.id)}" data-open="${addOpen}">
+                  <span>+ 记入此场景</span>
+                </button>
+                <span class="text-[10.5px] text-[#1B2A24]/36 font-mono tracking-wide">点击英文即朗读</span>
+              </div>
+
+              <div class="conf-collapse ${addOpen ? "is-open" : ""}" data-tv-drawer="add" data-tv-gid="${escapeHtml(g.id)}">
+                <div class="conf-collapse-inner">
+                  <div class="space-y-2 pt-1">
+                    <div class="flex items-center gap-1.5">
+                      <input type="text" data-tv-add-cn="${escapeHtml(g.id)}" placeholder="中文（如：大力推进）" class="soft-input w-[38%] px-2.5 py-1.5 text-xs">
+                      <input type="text" data-tv-add-en="${escapeHtml(g.id)}" placeholder="英文（/ 分隔升级替换）" class="soft-input flex-1 min-w-0 px-2.5 py-1.5 text-xs">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <input type="text" data-tv-add-colloc="${escapeHtml(g.id)}" placeholder="常见搭配对象（可选，如：+ 产业升级）" class="soft-input flex-1 min-w-0 px-2.5 py-1.5 text-xs">
+                      <button type="button" data-tv-add-submit="${escapeHtml(g.id)}" class="conf-ctrl-btn shrink-0" style="padding: 5px 12px; font-size: 12px;">
+                        收录
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Top controls & Quick-Record box events
+    document.getElementById("tv-search").addEventListener("input", renderTransVerbsBoard);
+
+    document.getElementById("btn-tv-star-only").addEventListener("click", e => {
+      e.currentTarget.blur();
+      tvStarOnly = !tvStarOnly;
+      renderTransVerbsBoard();
+    });
+
+    document.getElementById("btn-tv-mask").addEventListener("click", e => {
+      e.currentTarget.blur();
+      tvMaskMode = !tvMaskMode;
+      renderTransVerbsBoard();
+    });
+
+    document.getElementById("btn-tv-new-toggle").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const box = document.getElementById("tv-new-box");
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        syncTvGroupSelect();
+        document.getElementById("tv-new-cn").focus();
+      }
+    });
+
+    document.getElementById("btn-tv-new-cancel").addEventListener("click", () => {
+      document.getElementById("tv-new-box").classList.add("hidden");
+    });
+
+    document.getElementById("tv-new-group-select").addEventListener("change", e => {
+      const titleInp = document.getElementById("tv-new-group-title");
+      const isNew = e.target.value === "__NEW__";
+      titleInp.classList.toggle("hidden", !isNew);
+      if (isNew) titleInp.focus();
+    });
+
+    function commitTopTransVerbForm() {
+      const sel = document.getElementById("tv-new-group-select");
+      const titleInp = document.getElementById("tv-new-group-title");
+      const cnInp = document.getElementById("tv-new-cn");
+      const enInp = document.getElementById("tv-new-en");
+      const collocInp = document.getElementById("tv-new-colloc");
+      const exInp = document.getElementById("tv-new-ex");
+      const msg = document.getElementById("tv-new-msg");
+
+      const cn = cnInp.value.trim();
+      const enList = parseTvEnVariants(enInp.value);
+      const isNewGroup = sel.value === "__NEW__";
+
+      if (isNewGroup && !titleInp.value.trim()) {
+        msg.textContent = "请先填写新语义场景的名称（如：融合 · 创新 · 转型）。";
+        titleInp.focus();
+        return;
+      }
+      if (!cn) {
+        msg.textContent = "请填写中文动词表达（如：大力推进 / 显著改善）。";
+        cnInp.focus();
+        return;
+      }
+      if (!enList.length) {
+        msg.textContent = "请至少填写一个英文动词表达（多个用 / 分隔）。";
+        enInp.focus();
+        return;
+      }
+
+      const payload = {
+        cn,
+        en: enList,
+        colloc: collocInp.value.trim(),
+        ex: exInp.value.trim(),
+        star: false
+      };
+
+      let targetGroupTitle = "";
+      if (isNewGroup) {
+        const created = createTransVerbGroup(titleInp.value.trim(), payload);
+        targetGroupTitle = created.title;
+        syncTvGroupSelect(created.id);
+      } else {
+        const groups = ensureTransVerbGroups();
+        const found = groups.find(g => g.id === sel.value);
+        targetGroupTitle = found ? found.title : "";
+        addTransVerbItem(sel.value, payload);
+      }
+
+      titleInp.value = "";
+      cnInp.value = "";
+      enInp.value = "";
+      collocInp.value = "";
+      exInp.value = "";
+      msg.textContent = `已收录「${cn}」至「${targetGroupTitle}」`;
+      document.getElementById("tv-new-box").classList.add("hidden");
+      renderTransVerbsBoard();
+    }
+
+    document.getElementById("btn-tv-create").addEventListener("click", e => {
+      e.currentTarget.blur();
+      commitTopTransVerbForm();
+    });
+
+    ["tv-new-group-title", "tv-new-cn", "tv-new-en", "tv-new-colloc", "tv-new-ex"].forEach(id => {
+      const inp = document.getElementById(id);
+      if (inp) {
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commitTopTransVerbForm();
+          }
+        });
+      }
+    });
+
+    // Delegated events inside Semantic Scene Cards Grid
+    const tvGridEl = document.getElementById("tv-groups-grid");
+
+    function submitInlineTvAdd(gid) {
+      const cnInp = tvGridEl.querySelector(`input[data-tv-add-cn="${CSS.escape(gid)}"]`);
+      const enInp = tvGridEl.querySelector(`input[data-tv-add-en="${CSS.escape(gid)}"]`);
+      const collocInp = tvGridEl.querySelector(`input[data-tv-add-colloc="${CSS.escape(gid)}"]`);
+      if (!cnInp || !enInp) return;
+      const cn = cnInp.value.trim();
+      const enList = parseTvEnVariants(enInp.value);
+      if (!cn) { cnInp.focus(); return; }
+      if (!enList.length) { enInp.focus(); return; }
+      const added = addTransVerbItem(gid, {
+        cn,
+        en: enList,
+        colloc: collocInp ? collocInp.value.trim() : "",
+        ex: "",
+        star: false
+      });
+      if (added) {
+        tvCardOpenAdd[gid] = true;
+        renderTransVerbsBoard();
+        const nextCn = tvGridEl.querySelector(`input[data-tv-add-cn="${CSS.escape(gid)}"]`);
+        if (nextCn) nextCn.focus();
+      }
+    }
+
+    tvGridEl.addEventListener("click", e => {
+      // Smooth collapsible "+ 记入此场景" footer toggle
+      const toggleBtn = e.target.closest("button[data-tv-toggle]");
+      if (toggleBtn) {
+        toggleBtn.blur();
+        const gid = toggleBtn.dataset.tvGid;
+        const willOpen = !tvCardOpenAdd[gid];
+        tvCardOpenAdd[gid] = willOpen;
+        const card = toggleBtn.closest(".conf-card");
+        if (card) {
+          toggleBtn.dataset.open = String(willOpen);
+          const drawer = card.querySelector('.conf-collapse[data-tv-drawer="add"]');
+          if (drawer) drawer.classList.toggle("is-open", willOpen);
+          if (willOpen) {
+            const inp = card.querySelector("input[data-tv-add-cn]");
+            if (inp) setTimeout(() => inp.focus(), 60);
+          }
+        }
+        return;
+      }
+
+      // Frosted mask reveal behavior (touch-friendly first-tap reveal + click toggle)
+      const maskedWrap = e.target.closest(".tv-en-masked");
+      const speakTarget = e.target.closest("[data-tv-speak]");
+      if (maskedWrap) {
+        const isCoarseTouch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+        if (!maskedWrap.classList.contains("tv-en-revealed") && (isCoarseTouch || !speakTarget)) {
+          maskedWrap.classList.add("tv-en-revealed");
+          return;
+        }
+        if (!speakTarget) {
+          maskedWrap.classList.toggle("tv-en-revealed");
+          return;
+        }
+        maskedWrap.classList.add("tv-en-revealed");
+      }
+
+      if (speakTarget) {
+        speakTarget.blur();
+        const text = speakTarget.dataset.tvSpeak;
+        if (text) {
+          if (speakTarget.classList.contains("conf-speak-btn")) {
+            speakTarget.classList.add("is-speaking");
+            setTimeout(() => speakTarget.classList.remove("is-speaking"), 520);
+          }
+          speak(text);
+        }
+        return;
+      }
+
+      const starBtn = e.target.closest("button[data-tv-star]");
+      if (starBtn) {
+        starBtn.blur();
+        const gid = starBtn.dataset.tvGid;
+        const idx = Number(starBtn.dataset.tvStar);
+        const g = ensureTransVerbGroups().find(x => x.id === gid);
+        if (g && g.items[idx]) {
+          g.items[idx].star = !g.items[idx].star;
+          saveState();
+          renderTransVerbsBoard();
+        }
+        return;
+      }
+
+      const delItemBtn = e.target.closest("button[data-tv-del-item]");
+      if (delItemBtn) {
+        const gid = delItemBtn.dataset.tvGid;
+        const idx = Number(delItemBtn.dataset.tvDelItem);
+        const g = ensureTransVerbGroups().find(x => x.id === gid);
+        if (g && idx >= 0 && idx < g.items.length) {
+          g.items.splice(idx, 1);
+          saveState();
+          renderTransVerbsBoard();
+        }
+        return;
+      }
+
+      const delGroupBtn = e.target.closest("button[data-tv-del-group]");
+      if (delGroupBtn) {
+        const gid = delGroupBtn.dataset.tvDelGroup;
+        const groups = ensureTransVerbGroups();
+        const g = groups.find(x => x.id === gid);
+        if (!g) return;
+        if (g.items.length > 0 && !confirm(`确定删除语义场景「${g.title}」（含 ${g.items.length} 条表达）？`)) return;
+        appState.transVerbGroups = groups.filter(x => x.id !== gid);
+        saveState();
+        renderTransVerbsBoard();
+        return;
+      }
+
+      const renameBtn = e.target.closest("button[data-tv-rename]");
+      if (renameBtn) {
+        const gid = renameBtn.dataset.tvRename;
+        const g = ensureTransVerbGroups().find(x => x.id === gid);
+        if (!g) return;
+        const nextTitle = prompt("修改语义场景名称：", g.title);
+        if (nextTitle !== null && nextTitle.trim()) {
+          g.title = nextTitle.trim();
+          saveState();
+          renderTransVerbsBoard();
+        }
+        return;
+      }
+
+      const addSubmitBtn = e.target.closest("button[data-tv-add-submit]");
+      if (addSubmitBtn) {
+        addSubmitBtn.blur();
+        submitInlineTvAdd(addSubmitBtn.dataset.tvAddSubmit);
+      }
+    });
+
+    tvGridEl.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const inp = e.target.closest("input[data-tv-add-cn], input[data-tv-add-en], input[data-tv-add-colloc]");
+      if (!inp) return;
+      e.preventDefault();
+      const gid = inp.dataset.tvAddCn || inp.dataset.tvAddEn || inp.dataset.tvAddColloc;
+      if (gid) submitInlineTvAdd(gid);
     });
 
     // FULL-SCREEN 3D SAKURA COVER ENGINE (Custom Illustration + 3D Canvas Petals + Multi-Layer Mouse Parallax)
