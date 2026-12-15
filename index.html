@@ -1177,40 +1177,31 @@ Check your Browserslist config to be sure that your targets are set up correctly
       filter: blur(0);
       opacity: 1;
     }
-    .tv-en-primary {
-      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
-      font-size: 16.5px;
-      font-weight: 600;
-      color: #1E4D40;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      text-align: left;
-      transition: opacity 0.16s ease;
+    .tv-en-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
     }
-    .tv-en-primary:hover {
-      opacity: 0.78;
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-underline-offset: 3px;
-    }
-    .tv-en-alt {
+    .tv-en-pill {
       font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
       font-size: 14.5px;
       font-weight: 500;
-      color: #A84A28;
-      background: rgba(184, 93, 59, 0.08);
-      border: none;
-      border-radius: 6px;
-      padding: 1px 7px;
+      line-height: 1.35;
+      color: #1E4D40;
+      background: rgba(30, 77, 64, 0.062);
+      border: 1px solid rgba(30, 77, 64, 0.11);
+      border-radius: 7px;
+      padding: 3px 9px;
       cursor: pointer;
       text-align: left;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .tv-en-alt:hover {
-      background: rgba(184, 93, 59, 0.15);
-      color: #8F3C1E;
+    .tv-en-pill:hover {
+      background: rgba(30, 77, 64, 0.125);
+      border-color: rgba(30, 77, 64, 0.24);
+      color: #15392F;
     }
     .tv-example {
       font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
@@ -1221,7 +1212,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       background: transparent;
       border: none;
       padding: 0;
-      margin-top: 2px;
+      margin-top: 4px;
       cursor: pointer;
       text-align: left;
     }
@@ -1282,14 +1273,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
     .tv-en-add-chip {
       opacity: 0;
       pointer-events: none;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.35;
       color: rgba(30, 77, 64, 0.72);
       background: rgba(255, 255, 255, 0.45);
       border: 1px dashed rgba(30, 77, 64, 0.28);
-      border-radius: 6px;
-      padding: 1px 7px;
+      border-radius: 7px;
+      padding: 3px 8px;
       cursor: pointer;
       transition: opacity 0.18s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
@@ -3743,7 +3734,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <input id="tv-new-ex" type="text" placeholder="真题微例句（可选）" class="soft-input px-3.5 py-2 text-xs">
           </div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
-            <span id="tv-new-msg" class="text-xs text-[#1B2A24]/50">首个英文作为保底表达，用 / 分隔的后续表达自动标为 550+ 升级替换</span>
+            <span id="tv-new-msg" class="text-xs text-[#1B2A24]/50">多个英文表达用 / 分隔，全部同级整齐并列展示，点击即可朗读</span>
             <button id="btn-tv-create" type="button" class="conf-ctrl-primary">
               收录到手记
             </button>
@@ -8950,7 +8941,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         <input type="text" data-tv-edit-cn="1" value="${escapeHtml(it.cn)}" placeholder="中文表达（必填）" class="soft-input px-2.5 py-1.5 text-xs">
                         <input type="text" data-tv-edit-colloc="1" value="${escapeHtml(it.colloc || "")}" placeholder="常见搭配对象（可选）" class="soft-input px-2.5 py-1.5 text-xs">
                       </div>
-                      <input type="text" data-tv-edit-en="1" value="${escapeHtml(it.en.join(" / "))}" placeholder="英文表达（用 / 分隔多个，第 1 个为保底表达）" class="soft-input w-full px-2.5 py-1.5 text-xs">
+                      <input type="text" data-tv-edit-en="1" value="${escapeHtml(it.en.join(" / "))}" placeholder="英文表达（多个用 / 隔开，同级并列展示）" class="soft-input w-full px-2.5 py-1.5 text-xs">
                       <input type="text" data-tv-edit-ex="1" value="${escapeHtml(it.ex || "")}" placeholder="真题微例句（可选）" class="soft-input w-full px-2.5 py-1.5 text-xs">
                       <div class="flex items-center justify-between gap-2 pt-0.5">
                         <span class="text-[11px] text-[#1B2A24]/45">用 / 隔开可随时增删或调整英文顺序</span>
@@ -8972,13 +8963,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         ${it.colloc ? `<span class="text-[11.5px] text-[#1B2A24]/46 leading-snug">${escapeHtml(it.colloc)}</span>` : ""}
                       </div>
                       <div class="tv-en-wrap ${tvMaskMode && !isRowActive ? "tv-en-masked" : ""}" title="${tvMaskMode && !isRowActive ? "悬停或点击揭晓英文表达" : ""}">
-                        <div class="flex items-baseline gap-1.5 flex-wrap">
-                          <button type="button" class="tv-en-primary" data-tv-speak="${escapeHtml(primaryEn)}" title="点击朗读：${escapeHtml(primaryEn)}">
-                            ${escapeHtml(primaryEn)}
-                          </button>
-                          ${altEnList.map(alt => `
-                            <button type="button" class="tv-en-alt" data-tv-speak="${escapeHtml(alt)}" title="550+ 升级替换 · 点击朗读">
-                              ${escapeHtml(alt)}
+                        <div class="tv-en-list">
+                          ${it.en.map(expr => `
+                            <button type="button" class="tv-en-pill" data-tv-speak="${escapeHtml(expr)}" title="点击朗读：${escapeHtml(expr)}">
+                              ${escapeHtml(expr)}
                             </button>
                           `).join("")}
                           <button type="button" class="tv-en-add-chip" data-tv-open-append="${idx}" data-tv-gid="${escapeHtml(g.id)}" title="为这条表达补充更多英文替换">+ 补充</button>
