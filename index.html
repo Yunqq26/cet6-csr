@@ -1324,6 +1324,44 @@ Check your Browserslist config to be sure that your targets are set up correctly
       background: rgba(30, 77, 64, 0.08);
       border: 1px solid rgba(30, 77, 64, 0.12);
     }
+    .essay-recite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: rgba(27, 42, 36, 0.5);
+      background: rgba(27, 42, 36, 0.045);
+      border: 1px solid rgba(27, 42, 36, 0.08);
+      white-space: nowrap;
+    }
+    .essay-recite-pill[data-active="true"] {
+      color: #1E4D40;
+      background: rgba(30, 77, 64, 0.09);
+      border-color: rgba(30, 77, 64, 0.16);
+      font-weight: 500;
+    }
+    .essay-recite-plus {
+      margin-left: 2px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(30, 77, 64, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: #1E4D40;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .essay-recite-plus:hover {
+      background: #1E4D40;
+      border-color: #1E4D40;
+      color: #FCFBF8;
+    }
     .essay-filter-chip {
       padding: 4px 12px;
       border-radius: 9999px;
@@ -4021,6 +4059,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <button id="btn-essay-ws-edit" type="button" class="conf-ctrl-btn" style="padding: 5px 12px; font-size: 12px;">
                 微调中英文
               </button>
+              <span id="essay-study-recite-pill" class="essay-recite-pill" data-active="false" style="padding: 4px 10px; font-size: 12px;">
+                <span>一共背了 <strong id="essay-study-recite-count" class="font-semibold">0</strong> 次</span>
+                <button id="btn-essay-recite-plus" type="button" class="essay-recite-plus" title="手动记录多背了一遍">+1</button>
+              </span>
             </div>
             <!-- Gentle Non-Blocking Study Timer -->
             <div class="flex items-center gap-1.5 text-xs text-[#1B2A24]/60">
@@ -4919,7 +4961,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     ];
 
     function cloneDefaultEssayPassages() {
-      return DEFAULT_ESSAY_PASSAGES.map(p => ({ ...p }));
+      return DEFAULT_ESSAY_PASSAGES.map(p => ({ recites: 0, ...p }));
     }
 
     function sanitizeEssayPassages(rawList) {
@@ -4934,13 +4976,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
           const id = String(p.id || `essay_${Date.now()}_${idx}`);
           if (seen.has(id)) return null;
           seen.add(id);
+          const attempts = Math.max(0, Number(p.attempts) || 0);
+          const recites = (p.recites === undefined || p.recites === null) ? attempts : Math.max(0, Number(p.recites) || 0);
           return {
             id,
             title: String(p.title || en.slice(0, 28)).trim(),
             tag: String(p.tag || "自定义").trim() || "自定义",
             en,
             cn,
-            attempts: Math.max(0, Number(p.attempts) || 0),
+            recites,
+            attempts,
             bestScore: (p.bestScore === null || p.bestScore === undefined || p.bestScore === "") ? null : Math.max(0, Math.min(100, Number(p.bestScore) || 0)),
             lastPracticed: String(p.lastPracticed || "").trim()
           };
@@ -4960,6 +5005,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           order.push(p.id);
         } else {
           const existing = byId.get(p.id);
+          existing.recites = Math.max(existing.recites || 0, p.recites || 0);
           existing.attempts = Math.max(existing.attempts || 0, p.attempts || 0);
           if (p.bestScore !== null) {
             existing.bestScore = existing.bestScore === null ? p.bestScore : Math.max(existing.bestScore, p.bestScore);
@@ -10005,6 +10051,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     let essayTimerElapsed = 0;
     let essayTimerTarget = 0; // 0 = count-up, >0 = countdown seconds
     let essaySpeaking = false;
+    let essayReciteCountedThisVisit = false;
 
     function ensureEssayPassages() {
       if (!Array.isArray(appState.essayPassages)) {
@@ -10250,9 +10297,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       grid.innerHTML = filtered.map(p => {
         const wordCount = countEnglishWords(p.en);
         const sentCount = splitEnglishSentences(p.en).length;
+        const reciteCount = Math.max(0, Number(p.recites) || 0);
         const statText = p.attempts > 0
-          ? `已默 ${p.attempts} 次 · 最高 ${p.bestScore !== null ? p.bestScore + "%" : "-"}`
-          : `未默写 · ${wordCount} 词 / ${sentCount} 句`;
+          ? `默写 ${p.attempts} 次 · 最高 ${p.bestScore !== null ? p.bestScore + "%" : "-"}`
+          : `${wordCount} 词 · ${sentCount} 句`;
         return `
           <article class="conf-card" data-essay-card="${escapeHtml(p.id)}">
             <div class="conf-card-head">
@@ -10263,6 +10311,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" class="essay-card-action" data-essay-edit="${escapeHtml(p.id)}" title="编辑这段素材">编辑</button>
                 <button type="button" class="essay-card-action is-danger" data-essay-del="${escapeHtml(p.id)}" title="删除这段素材">删除</button>
+                <span class="essay-recite-pill" data-active="${reciteCount > 0}" title="累计背诵次数">共背 ${reciteCount} 次</span>
               </div>
             </div>
 
@@ -10288,6 +10337,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }).join("");
     }
 
+    function renderEssayStudyRecitePill(passage) {
+      const cnt = Math.max(0, Number(passage && passage.recites) || 0);
+      const countEl = document.getElementById("essay-study-recite-count");
+      const pillEl = document.getElementById("essay-study-recite-pill");
+      if (countEl) countEl.textContent = String(cnt);
+      if (pillEl) pillEl.dataset.active = String(cnt > 0);
+    }
+
     function setEssayStepper(stage) {
       essayStage = stage;
       document.getElementById("essay-stage-study").classList.toggle("hidden", stage !== "study");
@@ -10303,6 +10360,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (!p) return;
       essayActiveId = p.id;
       essayViewMode = "workspace";
+      essayReciteCountedThisVisit = false;
       document.getElementById("essay-view-library").classList.add("hidden");
       document.getElementById("essay-view-workspace").classList.remove("hidden");
 
@@ -10310,6 +10368,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("essay-ws-title").textContent = p.title;
       document.getElementById("essay-study-en").textContent = p.en;
       document.getElementById("essay-study-cn").textContent = p.cn || "（暂无中文参考，请点击右上角「✦ 重新自动翻译」或「微调中英文」补充）";
+      renderEssayStudyRecitePill(p);
 
       document.getElementById("essay-study-bilingual").classList.remove("hidden");
       document.getElementById("essay-study-editor").classList.add("hidden");
@@ -10428,7 +10487,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       document.getElementById("essay-result-meta").innerHTML = `
         <div>写对 <strong class="text-[#1E4D40]">${totalOk}</strong> 词 · 漏写 <strong class="text-[#8F4A16]">${totalIns}</strong> 词 · 误写/多写 <strong class="text-[#A84A28]">${totalDel}</strong> 词</div>
-        <div class="text-[#1B2A24]/45">本次用时 ${formatEssayClock(elapsedSec)} · 历史最高 ${p.bestScore}%（第 ${p.attempts} 次默写）</div>
+        <div class="text-[#1B2A24]/45">本次用时 ${formatEssayClock(elapsedSec)} · 共背 ${p.recites || 0} 次 · 历史最高 ${p.bestScore}%（第 ${p.attempts} 次默写）</div>
       `;
 
       // Render Diff body
@@ -10574,6 +10633,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           tag: tagSel.value || "自定义",
           en,
           cn,
+          recites: 0,
           attempts: 0,
           bestScore: null,
           lastPracticed: ""
@@ -10772,8 +10832,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("btn-essay-mode-sent").dataset.active = "true";
     });
 
+    document.getElementById("btn-essay-recite-plus").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveEssayPassage();
+      if (!p) return;
+      p.recites = (Number(p.recites) || 0) + 1;
+      essayReciteCountedThisVisit = true;
+      saveState();
+      renderEssayStudyRecitePill(p);
+    });
+
     document.getElementById("btn-essay-start-write").addEventListener("click", e => {
       e.currentTarget.blur();
+      const p = getActiveEssayPassage();
+      if (p && !essayReciteCountedThisVisit) {
+        p.recites = (Number(p.recites) || 0) + 1;
+        essayReciteCountedThisVisit = true;
+        saveState();
+        renderEssayStudyRecitePill(p);
+      }
       startEssayWriteStage(null);
     });
 
