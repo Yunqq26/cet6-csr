@@ -1509,6 +1509,161 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
+    /* Sentence-by-Sentence Passage Translation Studio (Unified Quiet Luxury Style) */
+    .ts-sent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.68);
+      background: rgba(252, 251, 248, 0.72);
+      border: 1px solid rgba(30, 77, 64, 0.12);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ts-sent-pill:hover {
+      color: #1E4D40;
+      border-color: rgba(30, 77, 64, 0.28);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .ts-sent-pill[data-active="true"] {
+      color: #FCFBF8;
+      background: #1E4D40;
+      border-color: #1E4D40;
+    }
+    .ts-sent-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(27, 42, 36, 0.22);
+    }
+    .ts-sent-pill[data-done="true"] .ts-sent-dot {
+      background: #2D7A5E;
+    }
+    .ts-sent-pill[data-active="true"] .ts-sent-dot {
+      background: #D9F2E7;
+    }
+    .ts-key-hl {
+      color: #1E4D40;
+      font-weight: 600;
+      background: rgba(30, 77, 64, 0.085);
+      border-bottom: 1.5px solid rgba(30, 77, 64, 0.36);
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+    .ts-phrase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(30, 77, 64, 0.14);
+      color: #1B2A24;
+    }
+    .ts-phrase-chip[data-hit="true"] {
+      background: rgba(30, 77, 64, 0.09);
+      border-color: rgba(30, 77, 64, 0.32);
+    }
+    .ts-save-verb-btn {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(30, 77, 64, 0.3);
+      background: transparent;
+      color: #1E4D40;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ts-save-verb-btn:hover {
+      background: #1E4D40;
+      border-style: solid;
+      border-color: #1E4D40;
+      color: #FCFBF8;
+    }
+    .ts-save-verb-btn[data-saved="true"] {
+      background: rgba(30, 77, 64, 0.12);
+      border-style: solid;
+      border-color: transparent;
+      color: #1E4D40;
+      cursor: default;
+    }
+    .ts-cloze-input {
+      display: inline-block;
+      min-width: 110px;
+      padding: 1px 8px;
+      margin: 0 3px;
+      border: none;
+      border-bottom: 1.5px solid rgba(30, 77, 64, 0.45);
+      border-radius: 4px 4px 0 0;
+      background: rgba(30, 77, 64, 0.055);
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #1B2A24;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+    .ts-cloze-input:focus {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #1E4D40;
+    }
+    .ts-cloze-input[data-state="ok"] {
+      background: rgba(30, 77, 64, 0.12);
+      border-bottom-color: #1E4D40;
+      color: #1E4D40;
+    }
+    .ts-cloze-input[data-state="err"] {
+      background: rgba(184, 93, 59, 0.12);
+      border-bottom-color: #B85D3B;
+      color: #A84A28;
+    }
+    .ts-ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(252, 251, 248, 0.78);
+      border: 1px solid rgba(30, 77, 64, 0.14);
+      color: rgba(27, 42, 36, 0.72);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ts-ai-pill:hover {
+      border-color: rgba(30, 77, 64, 0.35);
+      color: #1E4D40;
+    }
+    .ts-ai-pill[data-ready="true"] {
+      background: rgba(30, 77, 64, 0.1);
+      border-color: rgba(30, 77, 64, 0.25);
+      color: #1E4D40;
+    }
+    .ts-ai-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 9999px;
+      background: rgba(27, 42, 36, 0.3);
+    }
+    .ts-ai-pill[data-ready="true"] .ts-ai-dot {
+      background: #1E7A56;
+    }
+    .ts-ai-feedback-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(252, 251, 248, 0.88);
+      border: 1px solid rgba(30, 77, 64, 0.18);
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: #1B2A24;
+    }
+
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
       position: relative;
@@ -2330,9 +2485,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </span>
       </button>
 
-      <button type="button" data-tab="essay" data-label="作文回译默写" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 6;">
+      <button type="button" data-tab="transsent" data-label="段落逐句翻译" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 6;">
         <span class="nav-item-inner">
           <span class="nav-item-idx">07</span>
+          <span class="nav-item-copy">
+            <span class="nav-item-cn">段落逐句翻译</span>
+            <span class="nav-item-en">SENTENCE TRANSLATION</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" data-tab="essay" data-label="作文回译默写" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 7;">
+        <span class="nav-item-inner">
+          <span class="nav-item-idx">08</span>
           <span class="nav-item-copy">
             <span class="nav-item-cn">作文回译默写</span>
             <span class="nav-item-en">ESSAY DICTATION</span>
@@ -2340,9 +2505,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </span>
       </button>
 
-      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 7;">
+      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 8;">
         <span class="nav-item-inner">
-          <span class="nav-item-idx">08</span>
+          <span class="nav-item-idx">09</span>
           <span class="nav-item-copy">
             <span class="nav-item-cn">全词库与导出</span>
             <span class="nav-item-en">CORPUS &amp; ARCHIVE</span>
@@ -4206,6 +4371,280 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     </section>
 
+    <!-- TAB 7: SENTENCE-BY-SENTENCE PASSAGE TRANSLATION STUDIO (3-in-1: Offline Drill + BYOK AI + Copy Prompt) -->
+    <section id="panel-transsent" class="hidden space-y-5">
+
+      <!-- VIEW 1: TRANSLATION PASSAGES LIBRARY & SMART IMPORTER -->
+      <div id="ts-view-library" class="space-y-4">
+        <div>
+          <div class="conf-topbar">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2.5 flex-wrap">
+                <h2 class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1B2A24] leading-tight">
+                  段落逐句翻译 · 真题精练
+                </h2>
+                <span id="ts-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1E4D40]/70 tabular-nums">04 篇</span>
+              </div>
+              <p class="text-xs text-[#1B2A24]/50 mt-1.5">整段中文自动拆句精练：离线支持关键词提示、亮点词块核对与挖空二刷，填入自己的 API Key 可解锁 AI 逐句精批。</p>
+            </div>
+            <div class="conf-controls">
+              <input id="ts-search" type="text" placeholder="搜索篇目、中文或短语..." class="conf-search-input">
+              <button id="btn-ts-ai-config" type="button" class="ts-ai-pill" data-ready="false" title="可选配置自己的 OpenAI 兼容 API Key（仅存于本机浏览器，不上传仓库）">
+                <span class="ts-ai-dot"></span>
+                <span id="ts-ai-status-label">AI 精批设置</span>
+              </button>
+              <button id="btn-ts-new-toggle" type="button" class="conf-ctrl-primary">
+                + 导入/新建篇目
+              </button>
+            </div>
+          </div>
+
+          <!-- Tag Filter Pills -->
+          <div id="ts-tag-filters" class="flex items-center flex-wrap gap-1.5 mt-3.5"></div>
+
+          <!-- Collapsible Smart Importer (supports "句1：... 翻译：..." paste OR pure Chinese paragraph) -->
+          <div id="ts-new-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FCFBF8]/92 backdrop-blur-md border border-white/80 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.1);">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ts-form-heading" class="text-xs font-semibold text-[#1B2A24]">导入六级段落翻译（自动拆句）</span>
+              <button id="btn-ts-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
+            </div>
+            <input type="hidden" id="ts-edit-id" value="">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="ts-new-title" type="text" placeholder="篇目标题（如：春节非遗与数字技术）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
+              <select id="ts-new-tag" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
+                <option value="传统文化">主题：传统文化</option>
+                <option value="科技与数字">主题：科技与数字</option>
+                <option value="社会与民生">主题：社会与民生</option>
+                <option value="绿色与生态">主题：绿色与生态</option>
+                <option value="经济与基建">主题：经济与基建</option>
+                <option value="自定义真题">主题：自定义真题</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                <label for="ts-new-raw" class="text-[11px] font-medium text-[#1B2A24]/58">直接粘贴解析文本（支持「句1：... 翻译：...」格式）或整段纯中文真题</label>
+                <button id="btn-ts-ai-generate" type="button" class="text-[11.5px] font-medium text-[#1E4D40] hover:underline bg-transparent border-0 p-0 cursor-pointer" title="需先在右上角配置 AI Key，将整段纯中文自动拆句并生成 550+ 参考译文与亮点解析">✦ AI 自动拆句并生成参考精讲</button>
+              </div>
+              <textarea id="ts-new-raw" rows="6" placeholder="示例一（粘贴带参考译文的解析，自动识别括号内亮点词）：&#10;句1：春节是中华民族最重要的传统节日……&#10;翻译：The Spring Festival ... inscribed on（列入）...&#10;&#10;示例二（直接粘贴一整段纯中文真题，自动按句号拆为句1、句2…）：&#10;近年来，中国新能源汽车产业快速发展。越来越多的消费者开始选择绿色出行。" class="soft-input w-full px-3.5 py-2.5 text-xs leading-relaxed resize-y"></textarea>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <span id="ts-new-msg" class="text-xs text-[#1B2A24]/55">支持离线直接按「句1/翻译」或中文句号自动拆分入库</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-ts-save-only" type="button" class="conf-ctrl-btn">仅保存至篇目库</button>
+                <button id="btn-ts-save-start" type="button" class="conf-ctrl-primary">解析并开始逐句翻译 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Natural-Height Frosted Passage Cards -->
+        <div id="ts-grid" class="conf-groups-grid"></div>
+      </div>
+
+      <!-- VIEW 2: SENTENCE-BY-SENTENCE INTERACTIVE WORKSPACE -->
+      <div id="ts-view-workspace" class="hidden space-y-4">
+        <!-- Workspace Top Bar -->
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="btn-ts-back-lib" type="button" class="conf-ctrl-btn" style="padding: 5px 12px; font-size: 12px;">
+              ← 篇目库
+            </button>
+            <span id="ts-ws-tag" class="essay-tag-pill shrink-0"></span>
+            <h3 id="ts-ws-title" class="font-editorial text-lg sm:text-xl font-semibold text-[#1B2A24] truncate"></h3>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="essay-seg-group" role="group" aria-label="练习模式">
+              <button id="btn-ts-mode-translate" type="button" class="essay-seg-btn" data-active="true">逐句试译</button>
+              <button id="btn-ts-mode-cloze" type="button" class="essay-seg-btn" data-active="false">亮点挖空二刷</button>
+            </div>
+            <button id="btn-ts-ws-ai-config" type="button" class="ts-ai-pill" data-ready="false">
+              <span class="ts-ai-dot"></span>
+              <span id="ts-ws-ai-label">AI 设置</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sentence Stepper Pills (句 1 / 句 2 / 句 3 / 句 4) -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="ts-sent-pills" class="flex items-center flex-wrap gap-1.5"></div>
+          <button id="btn-ts-toggle-fullcn" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1E4D40] bg-transparent border-0 cursor-pointer">
+            查看整段中文语境 ▾
+          </button>
+        </div>
+
+        <!-- Collapsible Full Chinese Passage Context -->
+        <div id="ts-full-cn-box" class="hidden p-4 rounded-2xl bg-[#FCFBF8]/82 backdrop-blur-md border border-[#1E4D40]/10 text-xs leading-[1.85] text-[#1B2A24]/78"></div>
+
+        <!-- MODE A: SENTENCE-BY-SENTENCE TRANSLATION & 3-IN-1 INTERACTIVE FEEDBACK -->
+        <div id="ts-mode-translate" class="reading-card p-6 sm:p-8 space-y-5">
+          <!-- Chinese Prompt + Progressive Keyword Hint -->
+          <div class="p-4 sm:p-5 rounded-xl bg-[#1E4D40]/[0.045] border border-[#1E4D40]/10 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="ts-cur-sent-label" class="font-mono text-[11.5px] font-semibold tracking-wider text-[#1E4D40]">句 1 / 4</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-ts-hint" type="button" class="conf-ctrl-btn" style="padding: 3px 10px; font-size: 11.5px;">
+                  💡 关键词提示 (0/0)
+                </button>
+              </div>
+            </div>
+            <p id="ts-cur-cn" class="text-[16px] leading-[1.85] text-[#1B2A24] font-medium"></p>
+            <div id="ts-revealed-hints" class="hidden flex items-center flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <!-- User English Translation Input -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-[#1B2A24]/48">
+              <span>请试着将上方中文译为地道六级英文（不求逐字死板，重在句式通顺与高分表达）</span>
+              <span id="ts-input-wordcount" class="font-mono tabular-nums">已输入 0 词</span>
+            </div>
+            <textarea id="ts-write-input" class="essay-write-area" style="min-height: 118px;" spellcheck="false" autocomplete="off" placeholder="输入你的英文译文...（支持 Ctrl/Cmd + Enter 快速核对采分点）"></textarea>
+          </div>
+
+          <!-- Action Row (Offline Check + AI Grade + Copy Prompt) -->
+          <div class="flex items-center justify-between gap-2.5 flex-wrap pt-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btn-ts-prev" type="button" class="conf-ctrl-btn" style="padding: 6px 12px; font-size: 12px;">← 上一句</button>
+              <button id="btn-ts-next" type="button" class="conf-ctrl-btn" style="padding: 6px 12px; font-size: 12px;">下一句 →</button>
+              <button id="btn-ts-copy-prompt" type="button" class="conf-ctrl-btn" style="padding: 6px 12px; font-size: 12px;" title="一键复制本句中文、你的译文、参考译文与六级批改指令，直接贴给豆包/DeepSeek/ChatGPT">
+                📋 复制给外部 AI 批改
+              </button>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btn-ts-ai-grade" type="button" class="conf-ctrl-btn" style="padding: 7px 14px; font-size: 12.5px; border-color: rgba(30, 77, 64, 0.3); color: #1E4D40;">
+                ✦ AI 逐句精批
+              </button>
+              <button id="btn-ts-check" type="button" class="conf-ctrl-primary" style="padding: 7px 18px; font-size: 13px;">
+                对答案 · 核对采分点
+              </button>
+            </div>
+          </div>
+
+          <!-- Offline Reference & Scoring Points Result Card -->
+          <div id="ts-result-card" class="hidden space-y-4 pt-4 border-t border-[#1E4D40]/12 card-reveal">
+            <div class="p-4 sm:p-5 rounded-xl bg-white/75 border border-[#1E4D40]/12 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-[#1E4D40]/70">550+ 参考译文 · 亮点表达高亮</span>
+                <div class="flex items-center gap-2">
+                  <button id="btn-ts-speak-ref" type="button" class="text-xs text-[#1E4D40] hover:underline bg-transparent border-0 p-0 cursor-pointer">🔊 朗读参考句</button>
+                  <button id="btn-ts-edit-ref" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1E4D40] bg-transparent border-0 p-0 cursor-pointer">✎ 编辑本句</button>
+                </div>
+              </div>
+              <p id="ts-ref-en-html" class="font-editorial text-[17.5px] leading-[1.85] text-[#1B2A24]"></p>
+            </div>
+
+            <!-- Inline Sentence Editor (hidden unless editing) -->
+            <div id="ts-sent-inline-editor" class="hidden p-4 rounded-xl bg-white/85 border border-[#1E4D40]/16 space-y-2.5">
+              <textarea id="ts-edit-sent-cn" rows="2" placeholder="中文句子" class="soft-input w-full px-3 py-1.5 text-xs"></textarea>
+              <textarea id="ts-edit-sent-en" rows="2" placeholder="参考英文译文" class="soft-input w-full px-3 py-1.5 text-sm font-editorial"></textarea>
+              <input id="ts-edit-sent-notes" type="text" placeholder="句式采分点提示（可选）" class="soft-input w-full px-3 py-1.5 text-xs">
+              <div class="flex items-center justify-end gap-2">
+                <button id="btn-ts-edit-sent-cancel" type="button" class="conf-ctrl-btn" style="padding: 4px 10px; font-size: 11.5px;">取消</button>
+                <button id="btn-ts-edit-sent-save" type="button" class="conf-ctrl-primary" style="padding: 4px 12px; font-size: 11.5px;">保存本句</button>
+              </div>
+            </div>
+
+            <!-- Key Phrases Hit Check + 1-Click Save to Translation Verbs -->
+            <div id="ts-phrases-section" class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-[#1B2A24]">本句 550+ 亮点表达核对 <span id="ts-hit-summary" class="font-mono text-[11px] font-normal text-[#1E4D40]/75 ml-1"></span></span>
+                <span class="text-[11px] text-[#1B2A24]/45">等价地道表达同样给分；未用出的高分短语可一键收入「翻译高频动词」</span>
+              </div>
+              <div id="ts-phrases-list" class="flex items-center flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Grammar / Structure Scoring Notes -->
+            <div id="ts-grammar-box" class="hidden p-3.5 rounded-xl bg-[#FDF8F4]/85 border border-[#B85D3B]/18 text-xs leading-relaxed text-[#1B2A24]/80"></div>
+
+            <!-- Self-Assessment & Next Sentence -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-[#1B2A24]/50">本句自评：</span>
+                <button id="btn-ts-mark-done" type="button" class="conf-ctrl-btn" style="padding: 4px 12px; font-size: 12px;">✓ 标记已掌握</button>
+                <button id="btn-ts-mark-retry" type="button" class="conf-ctrl-btn" style="padding: 4px 12px; font-size: 12px;">↺ 仍需再练</button>
+              </div>
+              <button id="btn-ts-go-cloze" type="button" class="text-xs font-medium text-[#1E4D40] hover:underline bg-transparent border-0 p-0 cursor-pointer">
+                去「亮点挖空二刷」巩固本篇短语 →
+              </button>
+            </div>
+          </div>
+
+          <!-- BYOK AI Teacher Critique Box -->
+          <div id="ts-ai-feedback" class="hidden ts-ai-feedback-box space-y-2.5 card-reveal"></div>
+        </div>
+
+        <!-- MODE B: KEY PHRASE CLOZE DRILL (100% Offline Exact Verification) -->
+        <div id="ts-mode-cloze" class="hidden reading-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-[#1E4D40]/10">
+            <div>
+              <h4 class="text-sm font-semibold text-[#1B2A24]">本篇 550+ 亮点表达挖空二刷</h4>
+              <p class="text-xs text-[#1B2A24]/50 mt-0.5">只挖空各句核心加分表达，100% 离线精准判错，强化考场肌肉记忆。</p>
+            </div>
+            <span id="ts-cloze-score" class="font-mono text-xs font-semibold text-[#1E4D40] tabular-nums"></span>
+          </div>
+
+          <div id="ts-cloze-list" class="space-y-4"></div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-2">
+            <button id="btn-ts-cloze-reset" type="button" class="conf-ctrl-btn">清空重填</button>
+            <div class="flex items-center gap-2">
+              <button id="btn-ts-cloze-reveal" type="button" class="conf-ctrl-btn">显示全部答案</button>
+              <button id="btn-ts-cloze-check" type="button" class="conf-ctrl-primary">检查填空</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- BYOK AI SETTINGS MODAL (Stored in Dedicated Browser-Only LocalStorage Key, Never Exported) -->
+  <div id="ts-ai-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="reading-card w-full max-w-lg p-6 sm:p-7 space-y-4 card-reveal my-auto" style="box-shadow: 0 18px 54px rgba(27,42,36,0.16);">
+      <div class="flex items-start justify-between gap-3 pb-3 hairline-b">
+        <div>
+          <h3 class="text-base font-bold text-[#1B2A24]">AI 逐句精批设置（自带 Key · 可选）</h3>
+          <p class="text-xs text-[#1B2A24]/55 mt-1">密钥仅保存在你当前浏览器的独立本地存储中，绝不写入 GitHub 仓库，也不会包含在导出的备份或离线 HTML 文件内。</p>
+        </div>
+        <button id="btn-close-ts-ai" type="button" class="soft-btn w-8 h-8 rounded-full flex items-center justify-center text-sm text-[#6E7781] hover:text-[#1B2A24] cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#1B2A24]/65 mb-1">快捷预设（均兼容 OpenAI Chat Completions 协议）</label>
+          <select id="ts-ai-preset" class="soft-input w-full px-3 py-2 text-xs cursor-pointer">
+            <option value="deepseek">DeepSeek（国内直连推荐 · deepseek-chat）</option>
+            <option value="siliconflow">硅基流动 SiliconFlow（国内直连 · Qwen2.5-72B）</option>
+            <option value="zhipu">智谱清言 GLM（国内直连 · glm-4-flash）</option>
+            <option value="qwen">通义千问 DashScope（国内直连 · qwen-plus）</option>
+            <option value="custom">自定义 OpenAI 兼容接口</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#1B2A24]/65 mb-1">API Endpoint（完整 chat/completions 地址）</label>
+          <input id="ts-ai-url" type="text" placeholder="https://api.deepseek.com/chat/completions" class="soft-input w-full px-3 py-2 text-xs font-mono">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11.5px] font-medium text-[#1B2A24]/65 mb-1">模型名称 (Model)</label>
+            <input id="ts-ai-model" type="text" placeholder="deepseek-chat" class="soft-input w-full px-3 py-2 text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-medium text-[#1B2A24]/65 mb-1">API Key（仅当前浏览器独立存储）</label>
+            <input id="ts-ai-key" type="password" autocomplete="off" placeholder="sk-..." class="soft-input w-full px-3 py-2 text-xs font-mono">
+          </div>
+        </div>
+        <div id="ts-ai-modal-msg" class="text-xs text-[#1B2A24]/60 min-h-[18px]"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-2 hairline-t">
+        <button id="btn-ts-ai-clear" type="button" class="text-xs text-[#A84A28] hover:underline bg-transparent border-0 cursor-pointer">清除已存 Key</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-ts-ai-test" type="button" class="conf-ctrl-btn" style="padding: 6px 12px; font-size: 12px;">测试连通性</button>
+          <button id="btn-ts-ai-save" type="button" class="conf-ctrl-primary" style="padding: 6px 16px; font-size: 12.5px;">保存设置</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- DAILY CHECK-IN MODAL (Minimalist Notion / Apple Books Sheet) -->
@@ -5046,9 +5485,291 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return order.map(id => byId.get(id));
     }
 
+    const DEFAULT_TRANS_PASSAGES = [
+      {
+        id: "ts_spring_festival",
+        title: "春节非遗与数字技术",
+        tag: "传统文化",
+        sentences: [
+          {
+            cn: "春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录（Representative List of the Intangible Cultural Heritage of Humanity），承载着深厚的民族文化底蕴，彰显着国人的文化自信。",
+            en: "The Spring Festival, the most important traditional festival of the Chinese nation, has been inscribed on the Representative List of the Intangible Cultural Heritage of Humanity, embodying the profound cultural heritage of the nation and demonstrating the Chinese people's cultural confidence.",
+            keys: [
+              { en: "inscribed on", cn: "列入（名录）" },
+              { en: "embodying", cn: "承载着（非谓语）" },
+              { en: "demonstrating", cn: "彰显着（非谓语）" }
+            ],
+            notes: "核心采分点：① 用同位语（the most important traditional festival...）紧凑处理“是……”；② 主谓用现在完成被动语态 has been inscribed on；③ 后两句用现在分词 embodying ... and demonstrating ... 作伴随状语，避免中文式双谓语硬伤。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "近些年，数字技术为这一古老节日注入全新活力。",
+            en: "In recent years, digital technology has injected fresh vitality into this time-honored festival.",
+            keys: [
+              { en: "has injected fresh vitality into", cn: "注入全新活力" },
+              { en: "time-honored", cn: "古老的 / 历久弥新的" }
+            ],
+            notes: "核心采分点：① “近些年（In recent years）”强烈提示主句使用现在完成时 has injected；② inject fresh vitality into 与 time-honored 是六级汉译英高频 550+ 加分表达。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "春节联欢晚会借助先进影像技术和人工智能，带给观众一场绝佳体验。",
+            en: "Leveraging advanced imaging technology and artificial intelligence, the Spring Festival Gala presents the audience with a superb experience.",
+            keys: [
+              { en: "Leveraging", cn: "借助 / 充分利用" },
+              { en: "presents the audience with", cn: "带给观众 / 呈现给观众" }
+            ],
+            notes: "核心采分点：① 句首用现在分词 Leveraging ... 引出方式状语，比普通 with / by using 更具六级高分感；② present sb. with sth. 精准对应“带给观众……”。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "网络平台还可以展示传统戏曲与手工技艺，让全国民众足不出户便能感受浓厚年味。",
+            en: "Online platforms can also showcase traditional operas and handicrafts, enabling people across the country to experience the rich festive atmosphere of the Spring Festival without leaving their homes.",
+            keys: [
+              { en: "also showcase", cn: "还可以展示" },
+              { en: "enabling people across the country", cn: "让全国民众能够" },
+              { en: "experience the rich festive atmosphere", cn: "感受浓厚年味" },
+              { en: "without leaving their homes", cn: "足不出户" }
+            ],
+            notes: "核心采分点：① 用 showcase 升级普通 show；② “让……”用现在分词 enabling sb. to do 作结果状语；③ “足不出户”地道译为 without leaving their homes。",
+            draft: "",
+            done: false
+          }
+        ]
+      },
+      {
+        id: "ts_high_speed_rail",
+        title: "高铁网络与城乡发展",
+        tag: "经济与基建",
+        sentences: [
+          {
+            cn: "过去十余年间，中国建成了世界上规模最大、技术最先进的高速铁路网。",
+            en: "Over the past decade and more, China has built the world's largest and most technologically advanced high-speed railway network.",
+            keys: [
+              { en: "Over the past decade and more", cn: "过去十余年间" },
+              { en: "most technologically advanced", cn: "技术最先进的" }
+            ],
+            notes: "核心采分点：“过去十余年间”搭配现在完成时 has built；形容词最高级并列修饰核心名词 high-speed railway network。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "高速铁路不仅大幅缩短了城市之间的通行时间，也显著改善了民众的出行体验。",
+            en: "High-speed rail has not only substantially shortened travel time between cities, but also significantly improved people's travel experience.",
+            keys: [
+              { en: "substantially shortened", cn: "大幅缩短" },
+              { en: "significantly improved", cn: "显著改善" }
+            ],
+            notes: "核心采分点：not only ... but also ... 引导对称动宾结构，搭配副词 substantially / significantly 提升精准度。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "依托便捷的交通条件，越来越多偏远地区得以大力推进旅游业与特色农业发展。",
+            en: "Relying on convenient transportation, an increasing number of remote areas are able to vigorously promote tourism and specialty agriculture.",
+            keys: [
+              { en: "Relying on", cn: "依托于" },
+              { en: "vigorously promote", cn: "大力推进" }
+            ],
+            notes: "核心采分点：句首分词短语 Relying on ... 简洁替代长从句；vigorously promote 精准表达“大力推进”。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "这为促进区域协调发展、缩小城乡差距奠定了坚实基础。",
+            en: "This has laid a solid foundation for fostering coordinated regional development and narrowing the urban-rural gap.",
+            keys: [
+              { en: "laid a solid foundation for", cn: "奠定坚实基础" },
+              { en: "narrowing the urban-rural gap", cn: "缩小城乡差距" }
+            ],
+            notes: "核心采分点：lay a solid foundation for doing sth. 是六级翻译万能收尾句式，介词 for 后并列两个动名词短语。",
+            draft: "",
+            done: false
+          }
+        ]
+      },
+      {
+        id: "ts_green_ev",
+        title: "绿色转型与新能源汽车",
+        tag: "绿色与生态",
+        sentences: [
+          {
+            cn: "面对日益严峻的气候挑战，中国正加速推进经济社会向绿色低碳转型。",
+            en: "Confronted with increasingly severe climate challenges, China is accelerating the green and low-carbon transition of its economy and society.",
+            keys: [
+              { en: "Confronted with", cn: "面对" },
+              { en: "accelerating the green and low-carbon transition", cn: "加速推进绿色低碳转型" }
+            ],
+            notes: "核心采分点：过去分词 Confronted with / Faced with 引出背景状语；“正加速推进”使用现在进行时 is accelerating。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "作为这一进程中的亮点，中国新能源汽车产业在技术创新和市场规模方面均走在世界前列。",
+            en: "As a highlight of this process, China's new energy vehicle industry leads the world in both technological innovation and market scale.",
+            keys: [
+              { en: "As a highlight of", cn: "作为……的亮点" },
+              { en: "leads the world in", cn: "在……方面走在世界前列" }
+            ],
+            notes: "核心采分点：用 lead the world in ... 精准凝练地表达“走在世界前列”。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "完善的充电基础设施不仅有效缓解了车主的续航焦虑，也激发了消费者的绿色出行意愿。",
+            en: "Well-developed charging infrastructure has not only effectively alleviated drivers' range anxiety, but also stimulated consumers' willingness to opt for green travel.",
+            keys: [
+              { en: "effectively alleviated", cn: "有效缓解" },
+              { en: "range anxiety", cn: "续航焦虑" },
+              { en: "stimulated consumers' willingness", cn: "激发消费者意愿" }
+            ],
+            notes: "核心采分点：infrastructure 为不可数名词；alleviate anxiety（缓解焦虑）与 stimulate willingness（激发意愿）均为 550+ 黄金动宾搭配。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "未来，中国将继续深化国际合作，为全球应对气候变化贡献智慧与力量。",
+            en: "In the future, China will continue to deepen international cooperation, contributing wisdom and strength to the global response to climate change.",
+            keys: [
+              { en: "deepen international cooperation", cn: "深化国际合作" },
+              { en: "contributing wisdom and strength to", cn: "为……贡献智慧与力量" }
+            ],
+            notes: "核心采分点：后半句用现在分词 contributing ... to ... 衔接，主次清晰且契合六级真题收尾风格。",
+            draft: "",
+            done: false
+          }
+        ]
+      },
+      {
+        id: "ts_tea_culture",
+        title: "中国茶文化与当代生活",
+        tag: "传统文化",
+        sentences: [
+          {
+            cn: "中国是茶的故乡，种茶和饮茶的历史可追溯至数千年前。",
+            en: "China is the birthplace of tea, with a history of tea cultivation and consumption dating back thousands of years.",
+            keys: [
+              { en: "birthplace of tea", cn: "茶的故乡" },
+              { en: "dating back thousands of years", cn: "可追溯至数千年前" }
+            ],
+            notes: "核心采分点：用 with 复合结构 + 现在分词 dating back ... 合并两个短句，句式比拆成两句更显紧凑高级。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "茶不仅是一种深受喜爱的日常饮品，更蕴含着和谐、宁静与待客之道等传统理念。",
+            en: "Tea is not only a beloved daily beverage, but also embodies traditional values such as harmony, tranquility, and hospitality.",
+            keys: [
+              { en: "beloved daily beverage", cn: "深受喜爱的日常饮品" },
+              { en: "embodies traditional values", cn: "蕴含传统理念" }
+            ],
+            notes: "核心采分点：embody（蕴含/体现）与 tranquility（宁静）、hospitality（待客之道）为传统文化高频加分词。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "如今，传统茶艺正与现代创意相结合，吸引了越来越多年轻群体的青睐。",
+            en: "Today, traditional tea art is being integrated with modern creativity, winning the favor of an increasing number of young people.",
+            keys: [
+              { en: "is being integrated with", cn: "正与……相结合" },
+              { en: "winning the favor of", cn: "吸引……的青睐" }
+            ],
+            notes: "核心采分点：“正与……相结合”用现在进行被动语态 is being integrated with，结果用 winning the favor of 顺滑引出。",
+            draft: "",
+            done: false
+          },
+          {
+            cn: "随着中外人文交流日益密切，中国茶文化正走向世界舞台，增进不同文明之间的相互理解。",
+            en: "With growing people-to-people exchanges between China and the world, Chinese tea culture is stepping onto the global stage, fostering mutual understanding among different civilizations.",
+            keys: [
+              { en: "people-to-people exchanges", cn: "人文交流" },
+              { en: "stepping onto the global stage", cn: "走向世界舞台" },
+              { en: "fostering mutual understanding", cn: "增进相互理解" }
+            ],
+            notes: "核心采分点：With + 名词短语表达“随着……”；foster mutual understanding 是文化类翻译常考收尾表达。",
+            draft: "",
+            done: false
+          }
+        ]
+      }
+    ];
+
+    function cloneDefaultTransPassages() {
+      return DEFAULT_TRANS_PASSAGES.map(p => ({
+        ...p,
+        sentences: p.sentences.map(s => ({
+          ...s,
+          keys: (s.keys || []).map(k => ({ ...k }))
+        }))
+      }));
+    }
+
+    function sanitizeTransPassages(rawList) {
+      if (!Array.isArray(rawList)) return null;
+      const seen = new Set();
+      return rawList
+        .filter(p => p && typeof p === "object")
+        .map((p, idx) => {
+          const id = String(p.id || `ts_${Date.now()}_${idx}`);
+          if (seen.has(id)) return null;
+          seen.add(id);
+          const sentences = (Array.isArray(p.sentences) ? p.sentences : [])
+            .filter(s => s && typeof s === "object" && String(s.cn || "").trim())
+            .map(s => ({
+              cn: String(s.cn || "").trim(),
+              en: String(s.en || "").trim(),
+              keys: (Array.isArray(s.keys) ? s.keys : [])
+                .filter(k => k && String(k.en || "").trim())
+                .map(k => ({ en: String(k.en).trim(), cn: String(k.cn || "").trim() })),
+              notes: String(s.notes || "").trim(),
+              draft: String(s.draft || ""),
+              done: !!s.done
+            }));
+          if (!sentences.length) return null;
+          return {
+            id,
+            title: String(p.title || sentences[0].cn.slice(0, 16)).trim(),
+            tag: String(p.tag || "自定义真题").trim() || "自定义真题",
+            sentences
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function mergeTransPassages(listA, listB) {
+      if (listA === null && listB === null) return null;
+      if (listA !== null && listB === null) return listA;
+      if (listA === null && listB !== null) return listB;
+      const byId = new Map();
+      const order = [];
+      [...listA, ...listB].forEach(p => {
+        if (!byId.has(p.id)) {
+          byId.set(p.id, {
+            id: p.id,
+            title: p.title,
+            tag: p.tag,
+            sentences: p.sentences.map(s => ({ ...s, keys: (s.keys || []).map(k => ({ ...k })) }))
+          });
+          order.push(p.id);
+        } else {
+          const ex = byId.get(p.id);
+          p.sentences.forEach((s, i) => {
+            if (ex.sentences[i]) {
+              if (!ex.sentences[i].draft && s.draft) ex.sentences[i].draft = s.draft;
+              if (s.done) ex.sentences[i].done = true;
+            }
+          });
+        }
+      });
+      return order.map(id => byId.get(id));
+    }
+
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, essayPassages: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, transPassages: null, essayPassages: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
@@ -5056,6 +5777,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         customWords: Array.isArray(raw.customWords) ? raw.customWords : [],
         confusableGroups: sanitizeConfusableGroups(raw.confusableGroups),
         transVerbGroups: sanitizeTransVerbGroups(raw.transVerbGroups),
+        transPassages: sanitizeTransPassages(raw.transPassages),
         essayPassages: sanitizeEssayPassages(raw.essayPassages),
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
@@ -5117,6 +5839,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const dictProgress = mergeProgressMaps(a.dictProgress, b.dictProgress);
       const confusableGroups = mergeConfusableGroups(a.confusableGroups, b.confusableGroups);
       const transVerbGroups = mergeTransVerbGroups(a.transVerbGroups, b.transVerbGroups);
+      const transPassages = mergeTransPassages(a.transPassages, b.transPassages);
       const essayPassages = mergeEssayPassages(a.essayPassages, b.essayPassages);
 
       // Merge daily check-in logs (union masteredIds per day)
@@ -5155,6 +5878,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         customWords,
         confusableGroups,
         transVerbGroups,
+        transPassages,
         essayPassages,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
@@ -5183,6 +5907,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
       if (!Array.isArray(state.transVerbGroups)) {
         state.transVerbGroups = cloneDefaultTransVerbGroups();
+      }
+      if (!Array.isArray(state.transPassages)) {
+        state.transPassages = cloneDefaultTransPassages();
       }
       if (!Array.isArray(state.essayPassages)) {
         state.essayPassages = cloneDefaultEssayPassages();
@@ -7063,7 +7790,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       // Reset view state to clean Flashcard landing
-      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "essay", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "transsent", "essay", "corpus"].forEach(t => {
         const panel = clone.querySelector(`#panel-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== "flashcard");
       });
@@ -7084,10 +7811,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneTriggerLabel) cloneTriggerLabel.textContent = "闪卡精研";
       const cloneDrawer = clone.querySelector("#nav-drawer");
       if (cloneDrawer) cloneDrawer.setAttribute("aria-hidden", "true");
-      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#essay-new-box", "#essay-view-workspace"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
+      const cloneAiKeyInp = clone.querySelector("#ts-ai-key");
+      if (cloneAiKeyInp) cloneAiKeyInp.value = "";
+      const cloneTsLib = clone.querySelector("#ts-view-library");
+      if (cloneTsLib) cloneTsLib.classList.remove("hidden");
       const cloneEssayLib = clone.querySelector("#essay-view-library");
       if (cloneEssayLib) cloneEssayLib.classList.remove("hidden");
       const revWrap = clone.querySelector("#fc-reveal-wrap");
@@ -7130,6 +7861,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       upgrade: "替换与同根网",
       confusable: "形近易混词",
       transverbs: "翻译高频动词",
+      transsent: "段落逐句翻译",
       essay: "作文回译默写",
       corpus: "全词库与导出"
     };
@@ -7204,7 +7936,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (navTriggerLabelEl && TAB_LABELS[tab]) {
         navTriggerLabelEl.textContent = TAB_LABELS[tab];
       }
-      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "essay", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "transsent", "essay", "corpus"].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
       });
       // Refresh scope pills, unit counters, and progress bar for the active round (Flashcard vs Dictation)
@@ -7226,6 +7958,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (tab === "upgrade") renderUpgradeMatrix();
       if (tab === "confusable") renderConfusableBoard();
       if (tab === "transverbs") renderTransVerbsBoard();
+      if (tab === "transsent") renderTransSentBoard();
       if (tab === "essay") renderEssayBoard();
       if (tab === "corpus") renderCorpusList();
     }
@@ -10968,6 +11701,1058 @@ Check your Browserslist config to be sure that your targets are set up correctly
         startEssayWriteStage([...essayLastWrongIndices]);
       }
     });
+
+    // =========================================================================
+    // SENTENCE-BY-SENTENCE PASSAGE TRANSLATION STUDIO (3-in-1 Controller)
+    // =========================================================================
+    const TS_AI_CFG_KEY = "cet6_550_ai_cfg_v1"; // Isolated from appState so API keys never export
+    const TS_AI_PRESETS = {
+      deepseek: { url: "https://api.deepseek.com/chat/completions", model: "deepseek-chat" },
+      siliconflow: { url: "https://api.siliconflow.cn/v1/chat/completions", model: "Qwen/Qwen2.5-72B-Instruct" },
+      zhipu: { url: "https://open.bigmodel.cn/api/paas/v4/chat/completions", model: "glm-4-flash" },
+      qwen: { url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", model: "qwen-plus" },
+      custom: { url: "", model: "" }
+    };
+
+    let tsActiveTag = "全部";
+    let tsActiveId = null;
+    let tsViewMode = "library"; // "library" | "workspace"
+    let tsPracticeMode = "translate"; // "translate" | "cloze"
+    let tsSentIdx = 0;
+    let tsHintCount = 0;
+
+    function ensureTransPassages() {
+      if (!Array.isArray(appState.transPassages)) {
+        appState.transPassages = cloneDefaultTransPassages();
+      }
+      return appState.transPassages;
+    }
+
+    function loadTsAiCfg() {
+      try {
+        const raw = localStorage.getItem(TS_AI_CFG_KEY);
+        if (!raw) return { preset: "deepseek", url: TS_AI_PRESETS.deepseek.url, model: TS_AI_PRESETS.deepseek.model, key: "" };
+        const obj = JSON.parse(raw);
+        return {
+          preset: obj.preset || "deepseek",
+          url: String(obj.url || TS_AI_PRESETS.deepseek.url).trim(),
+          model: String(obj.model || TS_AI_PRESETS.deepseek.model).trim(),
+          key: String(obj.key || "").trim()
+        };
+      } catch (e) {
+        return { preset: "deepseek", url: TS_AI_PRESETS.deepseek.url, model: TS_AI_PRESETS.deepseek.model, key: "" };
+      }
+    }
+
+    function saveTsAiCfg(cfg) {
+      try {
+        localStorage.setItem(TS_AI_CFG_KEY, JSON.stringify({
+          preset: cfg.preset || "custom",
+          url: String(cfg.url || "").trim(),
+          model: String(cfg.model || "").trim(),
+          key: String(cfg.key || "").trim()
+        }));
+      } catch (e) {}
+      syncTsAiStatusBadges();
+    }
+
+    function isTsAiReady() {
+      const cfg = loadTsAiCfg();
+      return !!(cfg.url && cfg.model && cfg.key);
+    }
+
+    function syncTsAiStatusBadges() {
+      const ready = isTsAiReady();
+      const cfg = loadTsAiCfg();
+      const b1 = document.getElementById("btn-ts-ai-config");
+      const l1 = document.getElementById("ts-ai-status-label");
+      const b2 = document.getElementById("btn-ts-ws-ai-config");
+      const l2 = document.getElementById("ts-ws-ai-label");
+      if (b1) b1.dataset.ready = String(ready);
+      if (l1) l1.textContent = ready ? `AI 已就绪 (${cfg.model})` : "AI 精批设置";
+      if (b2) b2.dataset.ready = String(ready);
+      if (l2) l2.textContent = ready ? "AI 已就绪" : "AI 设置";
+    }
+
+    async function callTsAiChat(messages, maxTokens = 900) {
+      const cfg = loadTsAiCfg();
+      if (!cfg.url || !cfg.model || !cfg.key) {
+        throw new Error("NO_KEY");
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 28000);
+      try {
+        const resp = await fetch(cfg.url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${cfg.key}`
+          },
+          body: JSON.stringify({
+            model: cfg.model,
+            messages,
+            temperature: 0.3,
+            max_tokens: maxTokens
+          }),
+          signal: controller.signal
+        });
+        if (!resp.ok) {
+          let detail = "";
+          try { detail = (await resp.text()).slice(0, 180); } catch (e) {}
+          throw new Error(`HTTP ${resp.status}${detail ? ": " + detail : ""}`);
+        }
+        const data = await resp.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content) throw new Error("接口未返回有效文本内容");
+        return String(content).trim();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function formatSimpleMarkdown(text) {
+      const lines = escapeHtml(text).split(/\r?\n/);
+      return lines.map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return `<div class="h-1.5"></div>`;
+        let html = trimmed.replace(/\*\*(.+?)\*\*/g, `<strong class="text-[#1E4D40] font-semibold">$1</strong>`);
+        html = html.replace(/`([^`]+)`/g, `<code class="px-1.5 py-0.5 rounded bg-[#1E4D40]/8 text-[#1E4D40] font-editorial text-[14px]">$1</code>`);
+        if (/^#{1,3}\s+/.test(trimmed)) {
+          return `<div class="font-semibold text-[#1E4D40] pt-1">${html.replace(/^#{1,3}\s+/, "")}</div>`;
+        }
+        return `<div>${html}</div>`;
+      }).join("");
+    }
+
+    // Smart parser for pasted "句1：... 翻译：..." notes OR pure Chinese paragraph
+    function extractInlineKeyPhrases(rawEn) {
+      const keys = [];
+      const seen = new Set();
+      // Matches English phrase immediately followed by Chinese gloss in parentheses e.g. "inscribed on（列入）"
+      const glossRe = /([A-Za-z][A-Za-z0-9'\- ]{1,42}?)\s*[（(]([^()（）]*[\u4e00-\u9fa5][^()（）]*)[)）]/g;
+      let m;
+      while ((m = glossRe.exec(rawEn)) !== null) {
+        const phraseWords = m[1].trim().split(/\s+/);
+        // Take up to last 5 words before the Chinese parenthesis so we capture the glossed phrase cleanly
+        const enPhrase = phraseWords.slice(-Math.min(phraseWords.length, 5)).join(" ").replace(/^[,;:\s]+|[,;:\s]+$/g, "");
+        const cnGloss = m[2].trim();
+        if (enPhrase && cnGloss && !seen.has(enPhrase.toLowerCase())) {
+          seen.add(enPhrase.toLowerCase());
+          keys.push({ en: enPhrase, cn: cnGloss });
+        }
+      }
+      // Clean inline Chinese glosses from reference English so reading/cloze is spotless
+      const cleanEn = rawEn
+        .replace(/\s*[（(][^()（）]*[\u4e00-\u9fa5][^()（）]*[)）]/g, "")
+        .replace(/\s+([,.;:!?])/g, "$1")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+      return { cleanEn, keys };
+    }
+
+    function parseTransRawInput(rawText) {
+      const normalized = String(rawText || "").replace(/\r\n/g, "\n").trim();
+      if (!normalized) return [];
+
+      // Case 1: Structured "句1：... 翻译：..." blocks
+      const hasSentLabels = /(?:^|\n)\s*句\s*\d+\s*[：:.、]/m.test(normalized);
+      if (hasSentLabels) {
+        const blocks = normalized.split(/(?=(?:^|\n)\s*句\s*\d+\s*[：:.、])/m).map(b => b.trim()).filter(Boolean);
+        const out = [];
+        blocks.forEach(block => {
+          const body = block.replace(/^句\s*\d+\s*[：:.、]\s*/, "").trim();
+          const splitMatch = body.match(/(?:^|\n|\s)(?:参考)?(?:翻译|译文)\s*[：:]\s*([\s\S]+)$/);
+          if (splitMatch) {
+            const cnPart = body.slice(0, splitMatch.index).replace(/\s*\n\s*/g, "").trim();
+            const enRaw = splitMatch[1].replace(/\s*\n\s*/g, " ").trim();
+            const { cleanEn, keys } = extractInlineKeyPhrases(enRaw);
+            if (cnPart) {
+              out.push({ cn: cnPart, en: cleanEn, keys, notes: "", draft: "", done: false });
+            }
+          } else if (body) {
+            out.push({ cn: body.replace(/\s*\n\s*/g, ""), en: "", keys: [], notes: "", draft: "", done: false });
+          }
+        });
+        if (out.length) return out;
+      }
+
+      // Case 2: Pure Chinese paragraph -> split cleanly into sentences
+      const cnSents = splitChineseSentences(normalized.replace(/\n+/g, ""));
+      return cnSents.map(cn => ({ cn, en: "", keys: [], notes: "", draft: "", done: false }));
+    }
+
+    function escapeRegexStr(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightRefWithKeys(enText, keys) {
+      if (!enText) return `<span class="text-[#1B2A24]/45 text-sm font-sans">（本句暂未填写参考译文，可点击右上角「✎ 编辑本句」补充，或直接点「✦ AI 逐句精批」）</span>`;
+      const sortedKeys = (keys || []).filter(k => k.en).sort((a, b) => b.en.length - a.en.length);
+      if (!sortedKeys.length) return escapeHtml(enText);
+      const pattern = new RegExp(`(${sortedKeys.map(k => escapeRegexStr(k.en)).join("|")})`, "gi");
+      return enText.split(pattern).map((part, i) => {
+        if (i % 2 === 1) {
+          return `<span class="ts-key-hl">${escapeHtml(part)}</span>`;
+        }
+        return escapeHtml(part);
+      }).join("");
+    }
+
+    function isKeyPhraseHit(userDraft, keyEn) {
+      const draftLow = String(userDraft || "").toLowerCase().replace(/[’‘]/g, "'");
+      const keyLow = String(keyEn || "").toLowerCase().replace(/[’‘]/g, "'").trim();
+      if (!draftLow || !keyLow) return false;
+      if (draftLow.includes(keyLow)) return true;
+      // Flexible stem-level check (ignore helper stop words) so slight tense changes still count
+      const stop = new Set(["a", "an", "the", "to", "of", "in", "on", "for", "with", "into", "has", "have", "is", "are", "be", "being", "been", "also", "their", "its"]);
+      const keyWords = (keyLow.match(/[a-z]+/g) || []).filter(w => w.length >= 3 && !stop.has(w));
+      if (!keyWords.length) return false;
+      const draftWords = draftLow.match(/[a-z]+/g) || [];
+      const matched = keyWords.filter(kw => {
+        const stem = kw.length > 5 ? kw.slice(0, kw.length - 2) : kw.slice(0, Math.max(3, kw.length - 1));
+        return draftWords.some(dw => dw === kw || dw.startsWith(stem));
+      });
+      return matched.length / keyWords.length >= 0.7;
+    }
+
+    function getActiveTransPassage() {
+      return ensureTransPassages().find(p => p.id === tsActiveId) || null;
+    }
+
+    function renderTransSentLibrary() {
+      syncTsAiStatusBadges();
+      const passages = ensureTransPassages();
+      const countEl = document.getElementById("ts-count");
+      if (countEl) countEl.textContent = `${String(passages.length).padStart(2, "0")} 篇`;
+
+      const tagBar = document.getElementById("ts-tag-filters");
+      if (tagBar) {
+        const baseTags = ["全部", "传统文化", "科技与数字", "社会与民生", "绿色与生态", "经济与基建", "自定义真题"];
+        const extraTags = Array.from(new Set(passages.map(p => p.tag).filter(t => t && !baseTags.includes(t))));
+        const allTags = [...baseTags, ...extraTags].filter(t => t === "全部" || passages.some(p => p.tag === t));
+        if (!allTags.includes(tsActiveTag)) tsActiveTag = "全部";
+        tagBar.innerHTML = allTags.map(tag => {
+          const cnt = tag === "全部" ? passages.length : passages.filter(p => p.tag === tag).length;
+          return `
+            <button type="button" class="essay-filter-chip" data-ts-filter="${escapeHtml(tag)}" data-active="${tsActiveTag === tag}">
+              ${escapeHtml(tag)} <span class="opacity-65 ml-0.5 font-mono text-[10.5px]">${cnt}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      const query = (document.getElementById("ts-search").value || "").trim().toLowerCase();
+      const filtered = passages.filter(p => {
+        if (tsActiveTag !== "全部" && p.tag !== tsActiveTag) return false;
+        if (!query) return true;
+        return (
+          p.title.toLowerCase().includes(query) ||
+          p.tag.toLowerCase().includes(query) ||
+          p.sentences.some(s =>
+            s.cn.toLowerCase().includes(query) ||
+            s.en.toLowerCase().includes(query) ||
+            (s.keys || []).some(k => k.en.toLowerCase().includes(query) || k.cn.toLowerCase().includes(query))
+          )
+        );
+      });
+
+      const grid = document.getElementById("ts-grid");
+      if (!grid) return;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full conf-card p-12 text-center">
+            <p class="font-editorial text-lg font-medium text-[#1B2A24]/70 mb-1.5">
+              ${query ? `没有找到包含「${escapeHtml(query)}」的翻译篇目` : "翻译篇目库为空"}
+            </p>
+            <p class="text-xs text-[#1B2A24]/45">点击右上角「+ 导入/新建篇目」粘贴一段真题中文或解析文本即可自动拆句练习</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const totalSents = p.sentences.length;
+        const doneSents = p.sentences.filter(s => s.done).length;
+        const totalKeys = p.sentences.reduce((acc, s) => acc + (s.keys ? s.keys.length : 0), 0);
+        const fullCnPreview = p.sentences.map(s => s.cn).join("");
+        const sampleKeys = p.sentences.flatMap(s => s.keys || []).slice(0, 3);
+        return `
+          <article class="conf-card" data-ts-card="${escapeHtml(p.id)}">
+            <div class="conf-card-head flex-wrap gap-y-1.5">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span class="essay-tag-pill shrink-0">${escapeHtml(p.tag)}</span>
+                <h3 class="text-[14.5px] font-semibold text-[#1B2A24] leading-snug" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h3>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="essay-card-action is-danger" data-ts-del="${escapeHtml(p.id)}" title="删除本篇">删除</button>
+                <span class="essay-recite-pill" data-active="${doneSents > 0}">${doneSents}/${totalSents} 句已掌握</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-[13.5px] leading-[1.75] text-[#1B2A24]/82 essay-clamp-3">
+                ${escapeHtml(fullCnPreview)}
+              </p>
+              ${sampleKeys.length ? `
+                <div class="flex items-center flex-wrap gap-1.5">
+                  ${sampleKeys.map(k => `<span class="tv-en-pill" style="font-size: 12px; padding: 1.5px 7px; cursor: default;">${escapeHtml(k.en)}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="conf-card-foot">
+              <div class="conf-foot-bar">
+                <span class="font-mono text-[11px] text-[#1B2A24]/48 tabular-nums">共 ${totalSents} 句 · ${totalKeys} 个亮点短语</span>
+                <button type="button" class="conf-foot-toggle" data-ts-open="${escapeHtml(p.id)}" style="color: #1E4D40; font-weight: 600;">
+                  <span>逐句精练 →</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTransSentWorkspace() {
+      const p = getActiveTransPassage();
+      if (!p) {
+        openTransSentLibraryView();
+        return;
+      }
+      syncTsAiStatusBadges();
+      tsViewMode = "workspace";
+      document.getElementById("ts-view-library").classList.add("hidden");
+      document.getElementById("ts-view-workspace").classList.remove("hidden");
+
+      document.getElementById("ts-ws-tag").textContent = p.tag;
+      document.getElementById("ts-ws-title").textContent = p.title;
+
+      document.getElementById("btn-ts-mode-translate").dataset.active = String(tsPracticeMode === "translate");
+      document.getElementById("btn-ts-mode-cloze").dataset.active = String(tsPracticeMode === "cloze");
+      document.getElementById("ts-mode-translate").classList.toggle("hidden", tsPracticeMode !== "translate");
+      document.getElementById("ts-mode-cloze").classList.toggle("hidden", tsPracticeMode !== "cloze");
+
+      // Full Chinese context box
+      document.getElementById("ts-full-cn-box").innerHTML = p.sentences.map((s, idx) =>
+        `<span class="${idx === tsSentIdx && tsPracticeMode === "translate" ? "text-[#1E4D40] font-semibold bg-[#1E4D40]/8 px-1 rounded" : ""}">【句${idx + 1}】${escapeHtml(s.cn)}</span>`
+      ).join(" ");
+
+      // Sentence stepper pills
+      const pillsEl = document.getElementById("ts-sent-pills");
+      pillsEl.innerHTML = p.sentences.map((s, idx) => `
+        <button type="button" class="ts-sent-pill" data-ts-jump="${idx}" data-active="${idx === tsSentIdx}" data-done="${!!s.done}">
+          <span class="ts-sent-dot"></span>
+          <span>句 ${idx + 1}</span>
+        </button>
+      `).join("");
+
+      if (tsPracticeMode === "translate") {
+        renderTransCurrentSentence();
+      } else {
+        renderTransClozeMode();
+      }
+    }
+
+    function renderTransCurrentSentence() {
+      const p = getActiveTransPassage();
+      if (!p) return;
+      if (tsSentIdx < 0) tsSentIdx = 0;
+      if (tsSentIdx >= p.sentences.length) tsSentIdx = p.sentences.length - 1;
+      const s = p.sentences[tsSentIdx];
+      tsHintCount = 0;
+
+      document.getElementById("ts-cur-sent-label").textContent = `句 ${tsSentIdx + 1} / ${p.sentences.length}${s.done ? " · 已掌握" : ""}`;
+      document.getElementById("ts-cur-cn").textContent = s.cn;
+
+      const totalHints = (s.keys || []).length;
+      const hintBtn = document.getElementById("btn-ts-hint");
+      hintBtn.classList.toggle("hidden", totalHints === 0);
+      hintBtn.textContent = `💡 关键词提示 (0/${totalHints})`;
+      const hintsBox = document.getElementById("ts-revealed-hints");
+      hintsBox.classList.add("hidden");
+      hintsBox.innerHTML = "";
+
+      const ta = document.getElementById("ts-write-input");
+      ta.value = s.draft || "";
+      document.getElementById("ts-input-wordcount").textContent = `已输入 ${countEnglishWords(ta.value)} 词`;
+
+      document.getElementById("btn-ts-prev").disabled = tsSentIdx === 0;
+      document.getElementById("btn-ts-prev").style.opacity = tsSentIdx === 0 ? "0.45" : "1";
+      document.getElementById("btn-ts-next").disabled = tsSentIdx === p.sentences.length - 1;
+      document.getElementById("btn-ts-next").style.opacity = tsSentIdx === p.sentences.length - 1 ? "0.45" : "1";
+
+      document.getElementById("ts-result-card").classList.add("hidden");
+      document.getElementById("ts-sent-inline-editor").classList.add("hidden");
+      document.getElementById("ts-ai-feedback").classList.add("hidden");
+      document.getElementById("ts-ai-feedback").innerHTML = "";
+    }
+
+    function renderTransOfflineCheck() {
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const s = p.sentences[tsSentIdx];
+      const userDraft = document.getElementById("ts-write-input").value.trim();
+      s.draft = userDraft;
+      saveState();
+
+      document.getElementById("ts-ref-en-html").innerHTML = highlightRefWithKeys(s.en, s.keys);
+
+      // Key phrase hit detection + 1-click save to Translation Verbs notebook
+      const phrasesSec = document.getElementById("ts-phrases-section");
+      const phrasesList = document.getElementById("ts-phrases-list");
+      const hitSummary = document.getElementById("ts-hit-summary");
+      const keys = s.keys || [];
+      if (keys.length) {
+        phrasesSec.classList.remove("hidden");
+        let hits = 0;
+        phrasesList.innerHTML = keys.map((k, kIdx) => {
+          const hit = isKeyPhraseHit(userDraft, k.en);
+          if (hit) hits++;
+          return `
+            <span class="ts-phrase-chip" data-hit="${hit}">
+              <span class="text-[11px] ${hit ? "text-[#1E4D40] font-semibold" : "text-[#1B2A24]/45"}">${hit ? "✓ 命中" : "○ 亮点"}</span>
+              <button type="button" class="font-editorial text-[14px] font-semibold text-[#1E4D40] bg-transparent border-0 p-0 cursor-pointer hover:underline" data-ts-speak-phrase="${escapeHtml(k.en)}" title="点击朗读">${escapeHtml(k.en)}</button>
+              ${k.cn ? `<span class="text-[11.5px] text-[#1B2A24]/60">${escapeHtml(k.cn)}</span>` : ""}
+              <button type="button" class="ts-save-verb-btn" data-ts-save-verb="${kIdx}" data-saved="false" title="一键收录到「06 翻译高频动词手记」">+ 收进动词手记</button>
+            </span>
+          `;
+        }).join("");
+        hitSummary.textContent = userDraft ? `（本次命中 ${hits}/${keys.length} 个参考亮点）` : `（共 ${keys.length} 个核心亮点）`;
+      } else {
+        phrasesSec.classList.add("hidden");
+      }
+
+      const gramBox = document.getElementById("ts-grammar-box");
+      if (s.notes) {
+        gramBox.classList.remove("hidden");
+        gramBox.innerHTML = `<strong class="text-[#A84A28]">采分点与句式拆解：</strong>${escapeHtml(s.notes)}`;
+      } else {
+        gramBox.classList.add("hidden");
+      }
+
+      document.getElementById("ts-result-card").classList.remove("hidden");
+    }
+
+    function renderTransClozeMode() {
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const listEl = document.getElementById("ts-cloze-list");
+      const scoreEl = document.getElementById("ts-cloze-score");
+      scoreEl.textContent = "";
+
+      const drillable = p.sentences.map((s, idx) => ({ s, idx })).filter(({ s }) => s.en && s.keys && s.keys.length > 0);
+      if (!drillable.length) {
+        listEl.innerHTML = `<div class="py-10 text-center text-xs text-[#1B2A24]/50">本篇暂未标注亮点短语，可先在「逐句试译」中编辑补充参考译文，或用 AI 自动生成精讲。</div>`;
+        return;
+      }
+
+      let blankCounter = 0;
+      listEl.innerHTML = drillable.map(({ s, idx }) => {
+        const sortedKeys = [...s.keys].sort((a, b) => b.en.length - a.en.length);
+        const keyMap = new Map(sortedKeys.map(k => [k.en.toLowerCase(), k]));
+        const pattern = new RegExp(`(${sortedKeys.map(k => escapeRegexStr(k.en)).join("|")})`, "gi");
+        const clozeHtml = s.en.split(pattern).map((part, i) => {
+          if (i % 2 === 1) {
+            const matchedKey = keyMap.get(part.toLowerCase());
+            const hintCn = matchedKey && matchedKey.cn ? matchedKey.cn : "填入亮点表达";
+            const hintWidth = Array.from(hintCn).reduce((acc, ch) => acc + (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 15 : 8.5), 26);
+            const wPx = Math.max(120, Math.min(340, Math.ceil(Math.max(part.length * 9.5 + 26, hintWidth))));
+            const bid = blankCounter++;
+            return `<span class="inline-flex items-baseline flex-wrap"><input type="text" class="ts-cloze-input" style="width:${wPx}px;max-width:100%;" data-ts-blank="${bid}" data-answer="${escapeHtml(part)}" placeholder="${escapeHtml(hintCn)}" autocomplete="off" spellcheck="false"><span class="hidden text-xs font-editorial font-semibold text-[#A84A28] ml-1" data-ts-blank-ans="${bid}"></span></span>`;
+          }
+          return escapeHtml(part);
+        }).join("");
+
+        return `
+          <div class="p-4 sm:p-5 rounded-xl bg-white/72 border border-[#1E4D40]/12 space-y-2.5">
+            <div class="text-xs text-[#1B2A24]/60 leading-relaxed"><strong class="text-[#1E4D40] font-mono mr-1.5">句${idx + 1}</strong>${escapeHtml(s.cn)}</div>
+            <div class="font-editorial text-[17px] leading-[2.15] text-[#1B2A24]">${clozeHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openTransSentPassage(id) {
+      const found = ensureTransPassages().find(p => p.id === id);
+      if (!found) return;
+      tsActiveId = found.id;
+      tsSentIdx = 0;
+      tsPracticeMode = "translate";
+      renderTransSentWorkspace();
+    }
+
+    function openTransSentLibraryView() {
+      stopSpeech();
+      tsViewMode = "library";
+      document.getElementById("ts-view-workspace").classList.add("hidden");
+      document.getElementById("ts-view-library").classList.remove("hidden");
+      renderTransSentLibrary();
+    }
+
+    function renderTransSentBoard() {
+      if (tsViewMode === "workspace" && getActiveTransPassage()) {
+        renderTransSentWorkspace();
+      } else {
+        openTransSentLibraryView();
+      }
+    }
+
+    function openTsAiModal(customHint = "") {
+      const cfg = loadTsAiCfg();
+      document.getElementById("ts-ai-preset").value = TS_AI_PRESETS[cfg.preset] ? cfg.preset : "custom";
+      document.getElementById("ts-ai-url").value = cfg.url;
+      document.getElementById("ts-ai-model").value = cfg.model;
+      document.getElementById("ts-ai-key").value = cfg.key;
+      document.getElementById("ts-ai-modal-msg").textContent = customHint || (cfg.key ? "已检测到本地保存的 API Key，可直接使用 AI 逐句精批。" : "支持 DeepSeek / 硅基流动 / 智谱 / 通义千问等 OpenAI 兼容接口。");
+      document.getElementById("ts-ai-modal").classList.remove("hidden");
+    }
+
+    function closeTsAiModal() {
+      document.getElementById("ts-ai-modal").classList.add("hidden");
+    }
+
+    function buildExternalAiPrompt(sentence, userDraft) {
+      return [
+        "请你作为大学英语六级（CET-6）资深阅卷老师，对我下面这句汉译英进行逐句精批：",
+        "",
+        `【中文原句】${sentence.cn}`,
+        `【我的译文】${userDraft || "（我还没写，请直接帮我拆解翻译思路并给出 550+ 高分译文）"}`,
+        sentence.en ? `【参考译文】${sentence.en}` : "",
+        "",
+        "请按以下 4 点简明点评：",
+        "1. 预估六级单句得分档位（满分 15 分制）与总体评价；",
+        "2. 语义与语法纠错（重点指出时态、主谓一致、中式双谓语、介词与单复数问题；若我的表达与参考译文不同但地道正确，请明确认可）；",
+        "3. 保留我原句骨架的 550+ 升级润色版；",
+        "4. 提炼本句最值得背诵的 2–3 个六级高频核心表达。"
+      ].filter(Boolean).join("\n");
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // Event Listeners — Library & Smart Importer
+    document.getElementById("ts-search").addEventListener("input", renderTransSentLibrary);
+    document.getElementById("ts-tag-filters").addEventListener("click", e => {
+      const chip = e.target.closest("button[data-ts-filter]");
+      if (!chip) return;
+      chip.blur();
+      tsActiveTag = chip.dataset.tsFilter;
+      renderTransSentLibrary();
+    });
+    document.getElementById("btn-ts-new-toggle").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const box = document.getElementById("ts-new-box");
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willOpen);
+      if (willOpen) document.getElementById("ts-new-raw").focus();
+    });
+    document.getElementById("btn-ts-new-cancel").addEventListener("click", () => {
+      document.getElementById("ts-new-box").classList.add("hidden");
+    });
+
+    function saveTransPassageFromForm(startNow) {
+      const titleInp = document.getElementById("ts-new-title");
+      const tagSel = document.getElementById("ts-new-tag");
+      const rawInp = document.getElementById("ts-new-raw");
+      const msgEl = document.getElementById("ts-new-msg");
+
+      const sentences = parseTransRawInput(rawInp.value);
+      if (!sentences.length) {
+        msgEl.textContent = "请先粘贴一段中文真题，或「句1：... 翻译：...」格式的解析文本。";
+        rawInp.focus();
+        return;
+      }
+      const title = titleInp.value.trim() || sentences[0].cn.slice(0, 14);
+      const id = "ts_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      ensureTransPassages().unshift({
+        id,
+        title,
+        tag: tagSel.value || "自定义真题",
+        sentences
+      });
+      saveState();
+      titleInp.value = "";
+      rawInp.value = "";
+      msgEl.textContent = `已成功拆分并保存 ${sentences.length} 句。`;
+      document.getElementById("ts-new-box").classList.add("hidden");
+      renderTransSentLibrary();
+      if (startNow) openTransSentPassage(id);
+    }
+
+    document.getElementById("btn-ts-save-only").addEventListener("click", e => {
+      e.currentTarget.blur();
+      saveTransPassageFromForm(false);
+    });
+    document.getElementById("btn-ts-save-start").addEventListener("click", e => {
+      e.currentTarget.blur();
+      saveTransPassageFromForm(true);
+    });
+
+    // AI Auto-Split & Annotate pure Chinese paragraph
+    document.getElementById("btn-ts-ai-generate").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      btn.blur();
+      if (!isTsAiReady()) {
+        openTsAiModal("使用「AI 自动拆句并生成参考精讲」需先填写 API Key（离线也可直接点右下角按句号拆分练习）。");
+        return;
+      }
+      const raw = document.getElementById("ts-new-raw").value.trim();
+      const msgEl = document.getElementById("ts-new-msg");
+      if (!raw) {
+        msgEl.textContent = "请先在下方文本框粘贴一整段中文真题。";
+        document.getElementById("ts-new-raw").focus();
+        return;
+      }
+      btn.disabled = true;
+      const oldTxt = btn.textContent;
+      btn.textContent = "✦ AI 正在拆句与生成 550+ 精讲...";
+      msgEl.textContent = "正在调用你配置的 AI 接口，请稍候...";
+      try {
+        const reply = await callTsAiChat([
+          { role: "system", content: "你是大学英语六级翻译名师。请将用户给出的中文段落拆分成逐句 JSON 数组，不要输出任何额外解释，只输出合法 JSON 数组：[{\"cn\":\"中文单句\",\"en\":\"地道550+英文参考译文\",\"keys\":[{\"en\":\"亮点英文短语\",\"cn\":\"对应中文\"}],\"notes\":\"1-2句六级采分点与语法提示\"}]" },
+          { role: "user", content: raw }
+        ], 1500);
+        const jsonText = reply.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+        const parsed = JSON.parse(jsonText);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error("返回 JSON 结构异常");
+        const sentences = parsed.map(item => ({
+          cn: String(item.cn || "").trim(),
+          en: String(item.en || "").trim(),
+          keys: (Array.isArray(item.keys) ? item.keys : []).filter(k => k && k.en).map(k => ({ en: String(k.en).trim(), cn: String(k.cn || "").trim() })),
+          notes: String(item.notes || "").trim(),
+          draft: "",
+          done: false
+        })).filter(s => s.cn);
+        if (!sentences.length) throw new Error("未提取到有效句子");
+        const title = document.getElementById("ts-new-title").value.trim() || sentences[0].cn.slice(0, 14);
+        const tag = document.getElementById("ts-new-tag").value || "自定义真题";
+        const id = "ts_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        ensureTransPassages().unshift({ id, title, tag, sentences });
+        saveState();
+        document.getElementById("ts-new-title").value = "";
+        document.getElementById("ts-new-raw").value = "";
+        document.getElementById("ts-new-box").classList.add("hidden");
+        renderTransSentLibrary();
+        openTransSentPassage(id);
+      } catch (err) {
+        msgEl.textContent = `AI 拆句失败（${err.message || err}），你仍可直接点击「解析并开始逐句翻译」离线拆分。`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldTxt;
+      }
+    });
+
+    document.getElementById("ts-grid").addEventListener("click", e => {
+      const openBtn = e.target.closest("button[data-ts-open]");
+      if (openBtn) {
+        openBtn.blur();
+        openTransSentPassage(openBtn.dataset.tsOpen);
+        return;
+      }
+      const delBtn = e.target.closest("button[data-ts-del]");
+      if (delBtn) {
+        delBtn.blur();
+        const id = delBtn.dataset.tsDel;
+        const list = ensureTransPassages();
+        const found = list.find(p => p.id === id);
+        if (!found) return;
+        if (!confirm(`确定删除翻译篇目「${found.title}」？`)) return;
+        appState.transPassages = list.filter(p => p.id !== id);
+        if (tsActiveId === id) tsActiveId = null;
+        saveState();
+        renderTransSentLibrary();
+      }
+    });
+
+    // Event Listeners — Workspace Navigation, Offline Check, Cloze, Verb Link, AI Grade, Copy Prompt
+    document.getElementById("btn-ts-back-lib").addEventListener("click", e => {
+      e.currentTarget.blur();
+      openTransSentLibraryView();
+    });
+    document.getElementById("btn-ts-mode-translate").addEventListener("click", e => {
+      e.currentTarget.blur();
+      tsPracticeMode = "translate";
+      renderTransSentWorkspace();
+    });
+    document.getElementById("btn-ts-mode-cloze").addEventListener("click", e => {
+      e.currentTarget.blur();
+      tsPracticeMode = "cloze";
+      renderTransSentWorkspace();
+    });
+    document.getElementById("btn-ts-go-cloze").addEventListener("click", e => {
+      e.currentTarget.blur();
+      tsPracticeMode = "cloze";
+      renderTransSentWorkspace();
+    });
+    document.getElementById("btn-ts-toggle-fullcn").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const box = document.getElementById("ts-full-cn-box");
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willOpen);
+      e.currentTarget.textContent = willOpen ? "收起整段中文语境 ▴" : "查看整段中文语境 ▾";
+    });
+
+    document.getElementById("ts-sent-pills").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-ts-jump]");
+      if (!btn) return;
+      btn.blur();
+      tsSentIdx = Number(btn.dataset.tsJump);
+      tsPracticeMode = "translate";
+      renderTransSentWorkspace();
+    });
+
+    document.getElementById("btn-ts-hint").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const keys = p.sentences[tsSentIdx].keys || [];
+      if (!keys.length) return;
+      if (tsHintCount < keys.length) tsHintCount++;
+      e.currentTarget.textContent = `💡 关键词提示 (${tsHintCount}/${keys.length})`;
+      const box = document.getElementById("ts-revealed-hints");
+      box.classList.remove("hidden");
+      box.innerHTML = keys.slice(0, tsHintCount).map(k => `
+        <span class="tv-en-pill" style="font-size: 12.5px; padding: 2px 8px;" data-ts-hint-speak="${escapeHtml(k.en)}">
+          ${k.cn ? `<span class="font-sans text-[11px] text-[#1B2A24]/60 mr-1">${escapeHtml(k.cn)} →</span>` : ""}${escapeHtml(k.en)}
+        </span>
+      `).join("");
+    });
+    document.getElementById("ts-revealed-hints").addEventListener("click", e => {
+      const el = e.target.closest("[data-ts-hint-speak]");
+      if (el) speak(el.dataset.tsHintSpeak);
+    });
+
+    document.getElementById("ts-write-input").addEventListener("input", e => {
+      const p = getActiveTransPassage();
+      if (p && p.sentences[tsSentIdx]) {
+        p.sentences[tsSentIdx].draft = e.target.value;
+        saveState();
+      }
+      document.getElementById("ts-input-wordcount").textContent = `已输入 ${countEnglishWords(e.target.value)} 词`;
+    });
+    document.getElementById("ts-write-input").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        renderTransOfflineCheck();
+      }
+    });
+
+    document.getElementById("btn-ts-prev").addEventListener("click", e => {
+      e.currentTarget.blur();
+      if (tsSentIdx > 0) { tsSentIdx--; renderTransSentWorkspace(); }
+    });
+    document.getElementById("btn-ts-next").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (p && tsSentIdx < p.sentences.length - 1) { tsSentIdx++; renderTransSentWorkspace(); }
+    });
+
+    document.getElementById("btn-ts-check").addEventListener("click", e => {
+      e.currentTarget.blur();
+      renderTransOfflineCheck();
+    });
+
+    document.getElementById("btn-ts-speak-ref").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (p && p.sentences[tsSentIdx] && p.sentences[tsSentIdx].en) {
+        speak(p.sentences[tsSentIdx].en, 0.92);
+      }
+    });
+
+    document.getElementById("btn-ts-edit-ref").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const s = p.sentences[tsSentIdx];
+      const ed = document.getElementById("ts-sent-inline-editor");
+      const willOpen = ed.classList.contains("hidden");
+      if (willOpen) {
+        document.getElementById("ts-edit-sent-cn").value = s.cn;
+        document.getElementById("ts-edit-sent-en").value = s.en;
+        document.getElementById("ts-edit-sent-notes").value = s.notes || "";
+      }
+      ed.classList.toggle("hidden", !willOpen);
+    });
+    document.getElementById("btn-ts-edit-sent-cancel").addEventListener("click", () => {
+      document.getElementById("ts-sent-inline-editor").classList.add("hidden");
+    });
+    document.getElementById("btn-ts-edit-sent-save").addEventListener("click", () => {
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const s = p.sentences[tsSentIdx];
+      const nextCn = document.getElementById("ts-edit-sent-cn").value.trim();
+      const nextEn = document.getElementById("ts-edit-sent-en").value.trim();
+      const nextNotes = document.getElementById("ts-edit-sent-notes").value.trim();
+      if (!nextCn) return;
+      s.cn = nextCn;
+      if (nextEn) {
+        const { cleanEn, keys } = extractInlineKeyPhrases(nextEn);
+        s.en = cleanEn;
+        if (keys.length) s.keys = keys;
+      } else {
+        s.en = "";
+      }
+      s.notes = nextNotes;
+      saveState();
+      document.getElementById("ts-sent-inline-editor").classList.add("hidden");
+      document.getElementById("ts-cur-cn").textContent = s.cn;
+      renderTransOfflineCheck();
+    });
+
+    // Speak phrase OR 1-click save phrase into Translation High-Frequency Verbs notebook
+    document.getElementById("ts-phrases-list").addEventListener("click", e => {
+      const sp = e.target.closest("button[data-ts-speak-phrase]");
+      if (sp) {
+        sp.blur();
+        speak(sp.dataset.tsSpeakPhrase);
+        return;
+      }
+      const saveBtn = e.target.closest("button[data-ts-save-verb]");
+      if (saveBtn && saveBtn.dataset.saved !== "true") {
+        saveBtn.blur();
+        const p = getActiveTransPassage();
+        if (!p) return;
+        const k = (p.sentences[tsSentIdx].keys || [])[Number(saveBtn.dataset.tsSaveVerb)];
+        if (!k) return;
+        const groups = ensureTransVerbGroups();
+        let target = groups.find(g => g.id === "tv_from_transsent");
+        if (!target) {
+          target = { id: "tv_from_transsent", title: "真题逐句翻译积累", items: [] };
+          groups.unshift(target);
+        }
+        addTransVerbItem(target.id, {
+          cn: k.cn || k.en,
+          en: [k.en],
+          colloc: `来自《${p.title}》`,
+          ex: p.sentences[tsSentIdx].en || "",
+          star: true
+        });
+        saveBtn.dataset.saved = "true";
+        saveBtn.textContent = "✓ 已收进动词手记";
+      }
+    });
+
+    document.getElementById("btn-ts-mark-done").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (!p) return;
+      p.sentences[tsSentIdx].done = true;
+      saveState();
+      if (typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) SoundEngine.playSuccess();
+      if (tsSentIdx < p.sentences.length - 1) {
+        tsSentIdx++;
+        renderTransSentWorkspace();
+      } else {
+        renderTransSentWorkspace();
+      }
+    });
+    document.getElementById("btn-ts-mark-retry").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const p = getActiveTransPassage();
+      if (!p) return;
+      p.sentences[tsSentIdx].done = false;
+      saveState();
+      renderTransSentWorkspace();
+    });
+
+    // 1-Click Copy Prompt for external AI (Zero API cost)
+    document.getElementById("btn-ts-copy-prompt").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      btn.blur();
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const s = p.sentences[tsSentIdx];
+      const draft = document.getElementById("ts-write-input").value.trim();
+      const promptText = buildExternalAiPrompt(s, draft);
+      const ok = await copyTextSafe(promptText);
+      const old = btn.textContent;
+      btn.textContent = ok ? "✓ 已复制批改指令，去贴给 AI 吧" : "复制失败，请手动复制";
+      setTimeout(() => { btn.textContent = old; }, 2200);
+    });
+
+    // BYOK AI Sentence-by-Sentence Grading
+    document.getElementById("btn-ts-ai-grade").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      btn.blur();
+      if (!isTsAiReady()) {
+        openTsAiModal("还未配置 API Key：填入 DeepSeek 等密钥即可原地精批，或直接关闭弹窗点击「📋 复制给外部 AI 批改」免费使用。");
+        return;
+      }
+      const p = getActiveTransPassage();
+      if (!p) return;
+      const s = p.sentences[tsSentIdx];
+      const draft = document.getElementById("ts-write-input").value.trim();
+      if (!draft) {
+        const fb = document.getElementById("ts-ai-feedback");
+        fb.classList.remove("hidden");
+        fb.innerHTML = `<div class="text-[#A84A28]">请先在上方输入你的英文译文，再点击「✦ AI 逐句精批」。</div>`;
+        document.getElementById("ts-write-input").focus();
+        return;
+      }
+
+      // Also show offline reference alongside AI critique
+      renderTransOfflineCheck();
+
+      const fb = document.getElementById("ts-ai-feedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `<div class="text-[#1E4D40] font-medium">✦ 正在请 AI 阅卷老师逐句精批（语法纠错 + 语义等价认可 + 550+ 润色）...</div>`;
+      btn.disabled = true;
+      try {
+        const prompt = buildExternalAiPrompt(s, draft);
+        const answer = await callTsAiChat([
+          { role: "system", content: "你是严谨温和的大学英语六级（CET-6）阅卷老师。请用清晰简洁的中文点评学生译文，重点认可等价地道表达（不死扣参考译文）、揪出语法硬伤，并给出保留学生句式骨架的 550+ 润色版。" },
+          { role: "user", content: prompt }
+        ], 850);
+        fb.innerHTML = `
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#1E4D40]/12">
+            <span class="text-xs font-semibold text-[#1E4D40]">✦ AI 阅卷老师逐句精批</span>
+            <span class="font-mono text-[10.5px] text-[#1B2A24]/45">${escapeHtml(loadTsAiCfg().model)}</span>
+          </div>
+          <div class="space-y-1 pt-1">${formatSimpleMarkdown(answer)}</div>
+        `;
+      } catch (err) {
+        fb.innerHTML = `
+          <div class="text-[#A84A28] font-medium">AI 接口调用失败：${escapeHtml(err.message || String(err))}</div>
+          <div class="text-xs text-[#1B2A24]/55">请检查网络、API Key 余额或 Endpoint 配置；你也可以直接点击「📋 复制给外部 AI 批改」。</div>
+        `;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Mode B: Key Phrase Cloze Drill Events
+    document.getElementById("btn-ts-cloze-check").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const inputs = Array.from(document.querySelectorAll("#ts-cloze-list input[data-ts-blank]"));
+      if (!inputs.length) return;
+      let okCount = 0;
+      inputs.forEach(inp => {
+        const bid = inp.dataset.tsBlank;
+        const expected = (inp.dataset.answer || "").trim();
+        const actual = inp.value.trim().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+        const normExp = expected.replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+        const ansSpan = document.querySelector(`#ts-cloze-list [data-ts-blank-ans="${bid}"]`);
+        if (actual.toLowerCase() === normExp.toLowerCase()) {
+          inp.dataset.state = "ok";
+          okCount++;
+          if (ansSpan) { ansSpan.textContent = ""; ansSpan.classList.add("hidden"); }
+        } else {
+          inp.dataset.state = "err";
+          if (ansSpan) { ansSpan.textContent = `→ ${expected}`; ansSpan.classList.remove("hidden"); }
+        }
+      });
+      document.getElementById("ts-cloze-score").textContent = `正确 ${okCount} / ${inputs.length}`;
+      if (okCount === inputs.length && typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) {
+        SoundEngine.playSuccess();
+      }
+    });
+    document.getElementById("btn-ts-cloze-reveal").addEventListener("click", e => {
+      e.currentTarget.blur();
+      document.querySelectorAll("#ts-cloze-list input[data-ts-blank]").forEach(inp => {
+        inp.value = inp.dataset.answer || "";
+        inp.dataset.state = "ok";
+        const ansSpan = document.querySelector(`#ts-cloze-list [data-ts-blank-ans="${inp.dataset.tsBlank}"]`);
+        if (ansSpan) ansSpan.classList.add("hidden");
+      });
+    });
+    document.getElementById("btn-ts-cloze-reset").addEventListener("click", e => {
+      e.currentTarget.blur();
+      renderTransClozeMode();
+    });
+
+    // BYOK AI Settings Modal Events
+    document.getElementById("btn-ts-ai-config").addEventListener("click", e => {
+      e.currentTarget.blur();
+      openTsAiModal();
+    });
+    document.getElementById("btn-ts-ws-ai-config").addEventListener("click", e => {
+      e.currentTarget.blur();
+      openTsAiModal();
+    });
+    document.getElementById("btn-close-ts-ai").addEventListener("click", closeTsAiModal);
+    document.getElementById("ts-ai-modal").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeTsAiModal();
+    });
+    document.getElementById("ts-ai-preset").addEventListener("change", e => {
+      const p = TS_AI_PRESETS[e.target.value];
+      if (p && e.target.value !== "custom") {
+        document.getElementById("ts-ai-url").value = p.url;
+        document.getElementById("ts-ai-model").value = p.model;
+      }
+    });
+    document.getElementById("btn-ts-ai-save").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const preset = document.getElementById("ts-ai-preset").value;
+      const url = document.getElementById("ts-ai-url").value.trim();
+      const model = document.getElementById("ts-ai-model").value.trim();
+      const key = document.getElementById("ts-ai-key").value.trim();
+      const msg = document.getElementById("ts-ai-modal-msg");
+      if (!url || !model) {
+        msg.textContent = "请填写完整的 API Endpoint 与模型名称。";
+        return;
+      }
+      saveTsAiCfg({ preset, url, model, key });
+      msg.textContent = key ? "✓ 已安全保存至本机浏览器（不写入仓库与备份文件）。" : "已保存接口地址（未填 Key，将保持纯离线模式）。";
+      setTimeout(closeTsAiModal, 650);
+    });
+    document.getElementById("btn-ts-ai-clear").addEventListener("click", e => {
+      e.currentTarget.blur();
+      try { localStorage.removeItem(TS_AI_CFG_KEY); } catch (err) {}
+      document.getElementById("ts-ai-key").value = "";
+      syncTsAiStatusBadges();
+      document.getElementById("ts-ai-modal-msg").textContent = "已清除本地保存的 API Key。";
+    });
+    document.getElementById("btn-ts-ai-test").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      btn.blur();
+      const preset = document.getElementById("ts-ai-preset").value;
+      const url = document.getElementById("ts-ai-url").value.trim();
+      const model = document.getElementById("ts-ai-model").value.trim();
+      const key = document.getElementById("ts-ai-key").value.trim();
+      const msg = document.getElementById("ts-ai-modal-msg");
+      if (!url || !model || !key) {
+        msg.textContent = "请先填全 Endpoint、模型名称与 API Key 再测试。";
+        return;
+      }
+      saveTsAiCfg({ preset, url, model, key });
+      btn.disabled = true;
+      msg.textContent = "正在测试接口连通性...";
+      try {
+        const res = await callTsAiChat([{ role: "user", content: "Reply with OK only." }], 16);
+        msg.textContent = `✓ 连接成功！模型响应：${res.slice(0, 40)}`;
+      } catch (err) {
+        msg.textContent = `✕ 连接失败：${err.message || String(err)}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const aiModal = document.getElementById("ts-ai-modal");
+        if (aiModal && !aiModal.classList.contains("hidden")) closeTsAiModal();
+      }
+    });
+
+    syncTsAiStatusBadges();
 
     // FULL-SCREEN 3D SAKURA COVER ENGINE (Custom Illustration + 3D Canvas Petals + Multi-Layer Mouse Parallax)
     const coverOverlayEl = document.getElementById("cover-overlay");
