@@ -1677,6 +1677,573 @@ Check your Browserslist config to be sure that your targets are set up correctly
       white-space: nowrap;
     }
 
+    /* Editorial Magazine / Book Table-of-Contents Redesign for Sentence Translation */
+    .ts-editorial-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      border-radius: 22px;
+      background-color: rgba(248, 246, 240, 0.93);
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(31, 74, 61, 0.045) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(184, 93, 59, 0.03) 0%, transparent 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(31, 74, 61, 0.12);
+      box-shadow: 0 22px 54px -30px rgba(27, 42, 36, 0.18), 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+      overflow: clip;
+    }
+    .ts-toc-aside {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      padding: 36px 22px 28px;
+      border-right: 1px solid rgba(31, 74, 61, 0.1);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .ts-vertical-masthead {
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 6px;
+      margin-bottom: 22px;
+    }
+    .ts-vertical-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Newsreader', Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: 0.14em;
+      color: #1F4A3D;
+      margin: 0;
+      user-select: none;
+    }
+    .ts-vertical-sub-col {
+      display: block;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+    .ts-aside-meta {
+      padding-left: 6px;
+      margin-bottom: 22px;
+    }
+    .ts-aside-en {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.55;
+      color: rgba(27, 42, 36, 0.62);
+      text-transform: uppercase;
+    }
+    .ts-aside-cn {
+      font-size: 10.5px;
+      color: rgba(27, 42, 36, 0.44);
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+    .ts-aside-divider {
+      height: 1px;
+      background: rgba(31, 74, 61, 0.1);
+      margin: 0 -22px 14px;
+    }
+    .ts-cat-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 0 -22px;
+    }
+    .ts-cat-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 22px 10px 26px;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.66);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .ts-cat-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 0;
+      border-radius: 0 2px 2px 0;
+      background: #1F4A3D;
+      transform: translateY(-50%);
+      transition: height 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ts-cat-item:hover {
+      color: #1F4A3D;
+      background: rgba(31, 74, 61, 0.04);
+    }
+    .ts-cat-item[data-active="true"] {
+      color: #1F4A3D;
+      font-weight: 600;
+      background: rgba(31, 74, 61, 0.075);
+    }
+    .ts-cat-item[data-active="true"]::before {
+      height: 22px;
+    }
+    .ts-cat-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(27, 42, 36, 0.42);
+    }
+    .ts-cat-item[data-active="true"] .ts-cat-num {
+      color: #1F4A3D;
+      font-weight: 600;
+    }
+    .ts-aside-colophon {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(31, 74, 61, 0.1);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: rgba(27, 42, 36, 0.42);
+      white-space: nowrap;
+    }
+    .ts-toc-main {
+      position: relative;
+      padding: 26px 34px 36px;
+      min-width: 0;
+    }
+    .ts-ink-mountain {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 470px;
+      max-width: 72%;
+      height: 175px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+    .ts-main-toolbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .ts-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ts-search-icon {
+      position: absolute;
+      left: 11px;
+      width: 13px;
+      height: 13px;
+      color: rgba(27, 42, 36, 0.44);
+      pointer-events: none;
+    }
+    .ts-search-input {
+      width: 176px;
+      padding: 5.5px 12px 5.5px 30px;
+      border-radius: 9999px;
+      font-size: 12px;
+      color: #1B2A24;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(31, 74, 61, 0.14);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .ts-search-input::placeholder {
+      color: rgba(27, 42, 36, 0.42);
+    }
+    .ts-search-input:focus {
+      width: 214px;
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(31, 74, 61, 0.4);
+    }
+    .ts-index-head {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(31, 74, 61, 0.14);
+    }
+    .ts-index-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #1B2A24;
+    }
+    .ts-index-en {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      color: rgba(27, 42, 36, 0.72);
+    }
+    .ts-index-stats {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(27, 42, 36, 0.54);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ts-toc-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+    .ts-toc-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 14px;
+      margin: 0 -14px;
+      border-bottom: 1px solid rgba(31, 74, 61, 0.11);
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease;
+      outline: none;
+    }
+    .ts-toc-row:hover,
+    .ts-toc-row:focus-visible {
+      background: rgba(31, 74, 61, 0.062);
+    }
+    .ts-toc-row[data-state="active"] {
+      background: rgba(31, 74, 61, 0.068);
+      border-bottom-color: rgba(31, 74, 61, 0.24);
+      box-shadow: inset 0 1px 0 rgba(31, 74, 61, 0.2);
+    }
+    .ts-toc-row[data-state="active"]:hover {
+      background: rgba(31, 74, 61, 0.095);
+    }
+    .ts-row-num {
+      font-family: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: rgba(27, 42, 36, 0.26);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      transition: color 0.2s ease;
+      user-select: none;
+    }
+    .ts-toc-row:hover .ts-row-num,
+    .ts-toc-row[data-state="active"] .ts-row-num {
+      color: rgba(31, 74, 61, 0.62);
+    }
+    .ts-row-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ts-row-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ts-row-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: #1B2A24;
+      margin: 0;
+    }
+    .ts-row-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(27, 42, 36, 0.06);
+      color: rgba(27, 42, 36, 0.62);
+      white-space: nowrap;
+    }
+    .ts-row-tag[data-tone="vermilion"] {
+      background: rgba(184, 93, 59, 0.11);
+      color: #9C482E;
+    }
+    .ts-row-preview {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(27, 42, 36, 0.66);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .ts-row-highlights {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(27, 42, 36, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .ts-row-highlights .ts-middot {
+      font-style: normal;
+      color: rgba(31, 74, 61, 0.42);
+      margin: 0 5px;
+    }
+    .ts-row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .ts-row-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(31, 74, 61, 0.11);
+      color: #1F4A3D;
+      white-space: nowrap;
+    }
+    .ts-row-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      background: #1F4A3D;
+      color: #F8F6F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ts-row-del {
+      opacity: 0;
+      border: none;
+      background: transparent;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: rgba(27, 42, 36, 0.42);
+      cursor: pointer;
+      transition: opacity 0.18s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .ts-toc-row:hover .ts-row-del,
+    .ts-toc-row:focus-within .ts-row-del {
+      opacity: 1;
+    }
+    .ts-row-del:hover {
+      color: #A84A28;
+      background: rgba(184, 93, 59, 0.1);
+    }
+    .ts-row-ring {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ts-row-ring svg {
+      width: 46px;
+      height: 46px;
+      transform: rotate(-90deg);
+    }
+    .ts-ring-track {
+      fill: none;
+      stroke: rgba(27, 42, 36, 0.12);
+      stroke-width: 2.8;
+    }
+    .ts-ring-fill {
+      fill: none;
+      stroke: #1F4A3D;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+    .ts-ring-label {
+      position: absolute;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: rgba(27, 42, 36, 0.62);
+      font-variant-numeric: tabular-nums;
+    }
+    .ts-row-ring[data-pct="100"] .ts-ring-label,
+    .ts-row-ring[data-active="true"] .ts-ring-label {
+      color: #1F4A3D;
+    }
+    .ts-row-arrow {
+      font-size: 16px;
+      color: rgba(27, 42, 36, 0.42);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+      user-select: none;
+    }
+    .ts-toc-row:hover .ts-row-arrow {
+      transform: translateX(3px);
+      color: #1F4A3D;
+    }
+
+    @media (max-width: 820px) {
+      .ts-editorial-shell {
+        grid-template-columns: 1fr;
+        border-radius: 18px;
+      }
+      .ts-toc-aside {
+        position: static;
+        padding: 20px 18px 14px;
+        border-right: none;
+        border-bottom: 1px solid rgba(31, 74, 61, 0.1);
+      }
+      .ts-vertical-masthead {
+        padding-left: 0;
+        margin-bottom: 8px;
+      }
+      .ts-vertical-title {
+        display: block;
+        font-size: 21px;
+        letter-spacing: 0.04em;
+        line-height: 1.3;
+      }
+      .ts-vertical-sub-col {
+        display: inline;
+        writing-mode: horizontal-tb;
+      }
+      .ts-vertical-sub-col + .ts-vertical-sub-col::before {
+        content: " · ";
+        opacity: 0.45;
+      }
+      .ts-aside-meta {
+        padding-left: 0;
+        margin-bottom: 14px;
+      }
+      .ts-aside-divider,
+      .ts-aside-colophon {
+        display: none;
+      }
+      .ts-cat-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+      }
+      .ts-cat-item {
+        width: auto;
+        padding: 5px 11px;
+        gap: 6px;
+        border-radius: 9999px;
+        border: 1px solid rgba(31, 74, 61, 0.12);
+        font-size: 12px;
+      }
+      .ts-cat-item::before {
+        display: none;
+      }
+      .ts-cat-item[data-active="true"] {
+        background: #1F4A3D;
+        border-color: #1F4A3D;
+        color: #F8F6F0;
+      }
+      .ts-cat-item[data-active="true"] .ts-cat-num {
+        color: rgba(248, 246, 240, 0.8);
+      }
+      .ts-toc-main {
+        padding: 18px 18px 24px;
+      }
+      .ts-ink-mountain {
+        width: 240px;
+        height: 105px;
+        opacity: 0.55;
+      }
+      .ts-main-toolbar {
+        justify-content: flex-start;
+      }
+      .ts-search-input,
+      .ts-search-input:focus {
+        width: 100%;
+      }
+      .ts-search-wrap {
+        flex: 1 1 160px;
+      }
+      .ts-toc-row {
+        grid-template-columns: 32px minmax(0, 1fr) 44px;
+        align-items: start;
+        gap: 10px;
+        padding: 16px 8px;
+        margin: 0 -8px;
+      }
+      .ts-row-num {
+        font-size: 24px;
+        padding-top: 1px;
+      }
+      .ts-row-title {
+        font-size: 15.5px;
+      }
+      .ts-row-preview {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .ts-row-highlights {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .ts-row-right {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 6px;
+      }
+      .ts-row-status-pill,
+      .ts-row-arrow {
+        display: none;
+      }
+      .ts-row-del {
+        opacity: 0.65;
+        font-size: 10.5px;
+        padding: 1px 4px;
+      }
+      .ts-row-ring {
+        width: 40px;
+        height: 40px;
+      }
+      .ts-row-ring svg {
+        width: 40px;
+        height: 40px;
+      }
+      .ts-ring-label {
+        font-size: 9.5px;
+      }
+    }
+
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
       position: relative;
@@ -4387,71 +4954,158 @@ Check your Browserslist config to be sure that your targets are set up correctly
     <!-- TAB 7: SENTENCE-BY-SENTENCE PASSAGE TRANSLATION STUDIO (3-in-1: Offline Drill + BYOK AI + Copy Prompt) -->
     <section id="panel-transsent" class="hidden space-y-5">
 
-      <!-- VIEW 1: TRANSLATION PASSAGES LIBRARY & SMART IMPORTER -->
-      <div id="ts-view-library" class="space-y-4">
-        <div>
-          <div class="conf-topbar">
-            <div class="min-w-0">
-              <div class="flex items-baseline gap-2.5 flex-wrap">
-                <h2 class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1B2A24] leading-tight">
-                  段落逐句翻译 · 真题精练
-                </h2>
-                <span id="ts-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1E4D40]/70 tabular-nums">04 篇</span>
-              </div>
-              <p class="text-xs text-[#1B2A24]/50 mt-1.5">整段中文自动拆句精练：离线支持关键词提示、亮点词块核对与挖空二刷，填入自己的 API Key 可解锁 AI 逐句精批。</p>
+      <!-- VIEW 1: EDITORIAL BOOK TABLE-OF-CONTENTS LIBRARY & SMART IMPORTER -->
+      <div id="ts-view-library">
+        <div class="ts-editorial-shell">
+
+          <!-- Left Sticky Editorial Masthead & Vertical Category Navigation -->
+          <aside class="ts-toc-aside">
+            <div class="ts-vertical-masthead">
+              <h2 class="ts-vertical-title">
+                <span class="ts-vertical-sub-col">段落逐句翻译</span>
+                <span class="ts-vertical-sub-col">真题精练</span>
+              </h2>
             </div>
-            <div class="conf-controls">
-              <input id="ts-search" type="text" placeholder="搜索篇目、中文或短语..." class="conf-search-input">
+
+            <div class="ts-aside-meta">
+              <div class="ts-aside-en">
+                PARAGRAPH-BY-PARAGRAPH<br>
+                TRANSLATION · CET-6 PRACTICE
+              </div>
+              <div class="ts-aside-cn">CET-6 / 全国大学英语六级考试专用</div>
+            </div>
+
+            <div class="ts-aside-divider"></div>
+
+            <!-- Dynamic Vertical Category List (全部 08, 传统文化 03, ...) -->
+            <nav id="ts-tag-filters" class="ts-cat-nav" aria-label="翻译真题题材分类"></nav>
+
+            <div class="ts-aside-colophon">
+              <span>EDITION 2026 · 历年真题精选</span>
+              <span id="ts-count" class="sr-only">08 篇</span>
+            </div>
+          </aside>
+
+          <!-- Right Editorial Index Canvas -->
+          <div class="ts-toc-main">
+            <!-- Faint Sumi-e Ink-Wash Mountain Illustration (100% Offline Inline SVG) -->
+            <svg class="ts-ink-mountain" viewBox="0 0 560 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="tsInkFar" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#354A42" stop-opacity="0.16"/>
+                  <stop offset="68%" stop-color="#4A5D55" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#F8F6F0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="tsInkMid" x1="0.2" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="#223B32" stop-opacity="0.26"/>
+                  <stop offset="55%" stop-color="#2D463D" stop-opacity="0.11"/>
+                  <stop offset="100%" stop-color="#F8F6F0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="tsInkPeak" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stop-color="#1B332A" stop-opacity="0.34"/>
+                  <stop offset="46%" stop-color="#2A4239" stop-opacity="0.16"/>
+                  <stop offset="86%" stop-color="#5A6C64" stop-opacity="0.04"/>
+                  <stop offset="100%" stop-color="#F8F6F0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="tsInkMist" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F8F6F0" stop-opacity="0"/>
+                  <stop offset="65%" stop-color="#F8F6F0" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#F8F6F0" stop-opacity="1"/>
+                </linearGradient>
+                <filter id="tsInkSoft" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="2.6"/>
+                </filter>
+                <filter id="tsInkCrisp" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="1.1"/>
+                </filter>
+              </defs>
+              <!-- Distant hazy ridge -->
+              <path d="M18 192 C72 174 114 148 164 156 C210 163 242 128 292 122 C336 116 376 146 420 132 C464 118 506 94 560 112 L560 210 L18 210 Z" fill="url(#tsInkFar)" filter="url(#tsInkSoft)"/>
+              <!-- Mid-ground rolling ink hills -->
+              <path d="M108 196 C158 176 202 134 252 138 C294 142 324 114 366 102 C398 92 426 118 468 96 C504 78 532 82 560 98 L560 210 L108 210 Z" fill="url(#tsInkMid)" filter="url(#tsInkSoft)"/>
+              <!-- Primary Shan-shui ink mountain peak -->
+              <path d="M270 198 C306 180 338 148 364 134 C382 124 396 106 410 82 C420 65 432 52 442 46 C450 42 456 50 464 62 C474 78 486 92 504 106 C522 120 542 132 560 144 L560 210 L270 210 Z" fill="url(#tsInkPeak)" filter="url(#tsInkCrisp)"/>
+              <!-- Fine dry-brush ridge texture strokes -->
+              <path d="M366 134 C384 122 400 100 415 76 C426 58 436 48 444 46 C452 45 460 58 470 76 C482 96 498 112 522 128" stroke="#1F4A3D" stroke-opacity="0.22" stroke-width="1.35" stroke-linecap="round" fill="none" filter="url(#tsInkCrisp)"/>
+              <path d="M402 122 C416 102 428 84 440 72 C448 64 456 72 466 88" stroke="#1F4A3D" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+              <path d="M214 166 C240 148 262 138 282 140 C298 142 314 152 332 162" stroke="#1F4A3D" stroke-opacity="0.11" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <!-- Soft valley mist dissolve -->
+              <rect x="0" y="138" width="560" height="72" fill="url(#tsInkMist)"/>
+            </svg>
+
+            <!-- Top-Right Minimalist Controls -->
+            <div class="ts-main-toolbar">
+              <div class="ts-search-wrap">
+                <svg class="ts-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"></circle>
+                  <path d="M13.8 13.8L17.5 17.5"></path>
+                </svg>
+                <input id="ts-search" type="text" placeholder="搜索篇目、真题年份或短语..." class="ts-search-input">
+              </div>
               <button id="btn-ts-ai-config" type="button" class="ts-ai-pill" data-ready="false" title="可选配置自己的 OpenAI 兼容 API Key（仅存于本机浏览器，不上传仓库）">
                 <span class="ts-ai-dot"></span>
                 <span id="ts-ai-status-label">AI 精批设置</span>
               </button>
-              <button id="btn-ts-new-toggle" type="button" class="conf-ctrl-primary">
-                + 导入/新建篇目
+              <button id="btn-ts-new-toggle" type="button" class="conf-ctrl-primary" style="padding: 5.5px 13px; font-size: 12px;">
+                + 导入篇目
               </button>
             </div>
-          </div>
 
-          <!-- Tag Filter Pills -->
-          <div id="ts-tag-filters" class="flex items-center flex-wrap gap-1.5 mt-3.5"></div>
-
-          <!-- Collapsible Smart Importer (supports "句1：... 翻译：..." paste OR pure Chinese paragraph) -->
-          <div id="ts-new-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FCFBF8]/92 backdrop-blur-md border border-white/80 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.1);">
-            <div class="flex items-center justify-between gap-2">
-              <span id="ts-form-heading" class="text-xs font-semibold text-[#1B2A24]">导入六级段落翻译（自动拆句）</span>
-              <button id="btn-ts-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
-            </div>
-            <input type="hidden" id="ts-edit-id" value="">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input id="ts-new-title" type="text" placeholder="篇目标题（如：春节非遗与数字技术）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
-              <select id="ts-new-tag" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
-                <option value="传统文化">主题：传统文化</option>
-                <option value="科技与数字">主题：科技与数字</option>
-                <option value="社会与民生">主题：社会与民生</option>
-                <option value="绿色与生态">主题：绿色与生态</option>
-                <option value="经济与基建">主题：经济与基建</option>
-                <option value="自定义真题">主题：自定义真题</option>
-              </select>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                <label for="ts-new-raw" class="text-[11px] font-medium text-[#1B2A24]/58">直接粘贴解析文本（支持「句1：... 翻译：...」格式）或整段纯中文真题</label>
-                <button id="btn-ts-ai-generate" type="button" class="text-[11.5px] font-medium text-[#1E4D40] hover:underline bg-transparent border-0 p-0 cursor-pointer" title="需先在右上角配置 AI Key，将整段纯中文自动拆句并生成 550+ 参考译文与亮点解析">✦ AI 自动拆句并生成参考精讲</button>
+            <!-- Editorial Index Masthead -->
+            <div class="ts-index-head">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="ts-index-title">真题演练目录</span>
+                <span class="text-[#1F4A3D]/40 text-xs">·</span>
+                <span class="ts-index-en">ESSAY TRANSLATION INDEX</span>
               </div>
-              <textarea id="ts-new-raw" rows="6" placeholder="示例一（粘贴带参考译文的解析，自动识别括号内亮点词）：&#10;句1：春节是中华民族最重要的传统节日……&#10;翻译：The Spring Festival ... inscribed on（列入）...&#10;&#10;示例二（直接粘贴一整段纯中文真题，自动按句号拆为句1、句2…）：&#10;近年来，中国新能源汽车产业快速发展。越来越多的消费者开始选择绿色出行。" class="soft-input w-full px-3.5 py-2.5 text-xs leading-relaxed resize-y"></textarea>
-            </div>
-            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
-              <span id="ts-new-msg" class="text-xs text-[#1B2A24]/55">支持离线直接按「句1/翻译」或中文句号自动拆分入库</span>
-              <div class="flex items-center gap-2">
-                <button id="btn-ts-save-only" type="button" class="conf-ctrl-btn">仅保存至篇目库</button>
-                <button id="btn-ts-save-start" type="button" class="conf-ctrl-primary">解析并开始逐句翻译 →</button>
+              <div id="ts-index-stats" class="ts-index-stats">
+                <span>已完成 0 / 08</span>
+                <span class="opacity-45">·</span>
+                <span>已掌握 0 句</span>
+                <span class="opacity-45">·</span>
+                <span>累计亮点 0 条</span>
               </div>
             </div>
+
+            <!-- Collapsible Smart Importer (supports "原文/参考译文", "句1/翻译", OR pure Chinese paragraph) -->
+            <div id="ts-new-box" class="hidden relative z-10 mt-4 mb-2 p-5 rounded-2xl bg-[#FCFBF8]/95 backdrop-blur-md border border-[#1F4A3D]/14 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.14);">
+              <div class="flex items-center justify-between gap-2">
+                <span id="ts-form-heading" class="text-xs font-semibold text-[#1B2A24]">导入六级段落翻译（自动拆句）</span>
+                <button id="btn-ts-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
+              </div>
+              <input type="hidden" id="ts-edit-id" value="">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="ts-new-title" type="text" placeholder="篇目标题（如：春节非遗与数字技术）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
+                <select id="ts-new-tag" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
+                  <option value="传统文化">主题：传统文化</option>
+                  <option value="科技与数字">主题：科技与数字</option>
+                  <option value="社会与民生">主题：社会与民生</option>
+                  <option value="绿色与生态">主题：绿色与生态</option>
+                  <option value="经济与基建">主题：经济与基建</option>
+                  <option value="自定义真题">主题：自定义真题</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                  <label for="ts-new-raw" class="text-[11px] font-medium text-[#1B2A24]/58">支持粘贴「原文 + 参考译文」「句1：... 翻译：...」或整段纯中文真题</label>
+                  <button id="btn-ts-ai-generate" type="button" class="text-[11.5px] font-medium text-[#1E4D40] hover:underline bg-transparent border-0 p-0 cursor-pointer" title="需先在右上角配置 AI Key，将整段纯中文自动拆句并生成 550+ 参考译文与亮点解析">✦ AI 自动拆句并生成参考精讲</button>
+                </div>
+                <textarea id="ts-new-raw" rows="6" placeholder="示例一（整段原文 + 参考译文自动逐句配对）：&#10;原文&#10;近年来，国潮已成为中国消费市场的一大亮点……&#10;550+ 参考译文&#10;In recent years, Guochao has become a major highlight...&#10;&#10;示例二（纯中文段落，自动按句号拆句）：&#10;近年来，中国新能源汽车产业快速发展。越来越多的消费者开始选择绿色出行。" class="soft-input w-full px-3.5 py-2.5 text-xs leading-relaxed resize-y"></textarea>
+              </div>
+              <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                <span id="ts-new-msg" class="text-xs text-[#1B2A24]/55">支持离线直接按「原文/译文」「句1/翻译」或中文句号自动拆分入库</span>
+                <div class="flex items-center gap-2">
+                  <button id="btn-ts-save-only" type="button" class="conf-ctrl-btn">仅保存至篇目库</button>
+                  <button id="btn-ts-save-start" type="button" class="conf-ctrl-primary">解析并开始逐句翻译 →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hairline-Divided Editorial Table-of-Contents List -->
+            <div id="ts-grid" class="ts-toc-list"></div>
           </div>
+
         </div>
-
-        <!-- Two-Column Natural-Height Frosted Passage Cards -->
-        <div id="ts-grid" class="conf-groups-grid"></div>
       </div>
 
       <!-- VIEW 2: SENTENCE-BY-SENTENCE INTERACTIVE WORKSPACE -->
@@ -12240,17 +12894,34 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const countEl = document.getElementById("ts-count");
       if (countEl) countEl.textContent = `${String(passages.length).padStart(2, "0")} 篇`;
 
+      // Update live index summary metrics
+      const statsEl = document.getElementById("ts-index-stats");
+      if (statsEl) {
+        const completedPassages = passages.filter(p => p.sentences.length > 0 && p.sentences.every(s => s.done)).length;
+        const totalSentsAll = passages.reduce((acc, p) => acc + p.sentences.length, 0);
+        const doneSentsAll = passages.reduce((acc, p) => acc + p.sentences.filter(s => s.done).length, 0);
+        const totalKeysAll = passages.reduce((acc, p) => acc + p.sentences.reduce((a, s) => a + (s.keys ? s.keys.length : 0), 0), 0);
+        statsEl.innerHTML = `
+          <span>已完成 <strong class="font-semibold text-[#1F4A3D]">${completedPassages} / ${String(passages.length).padStart(2, "0")}</strong></span>
+          <span class="opacity-45">·</span>
+          <span>已掌握 ${doneSentsAll} / ${totalSentsAll} 句</span>
+          <span class="opacity-45">·</span>
+          <span>累计亮点 ${totalKeysAll} 处</span>
+        `;
+      }
+
       const tagBar = document.getElementById("ts-tag-filters");
       if (tagBar) {
-        const baseTags = ["全部", "传统文化", "科技与数字", "社会与民生", "绿色与生态", "经济与基建", "自定义真题"];
+        const baseTags = ["全部", "传统文化", "社会与民生", "绿色与生态", "经济与基建", "科技与数字", "自定义真题"];
         const extraTags = Array.from(new Set(passages.map(p => p.tag).filter(t => t && !baseTags.includes(t))));
         const allTags = [...baseTags, ...extraTags].filter(t => t === "全部" || passages.some(p => p.tag === t));
         if (!allTags.includes(tsActiveTag)) tsActiveTag = "全部";
         tagBar.innerHTML = allTags.map(tag => {
           const cnt = tag === "全部" ? passages.length : passages.filter(p => p.tag === tag).length;
           return `
-            <button type="button" class="essay-filter-chip" data-ts-filter="${escapeHtml(tag)}" data-active="${tsActiveTag === tag}">
-              ${escapeHtml(tag)} <span class="opacity-65 ml-0.5 font-mono text-[10.5px]">${cnt}</span>
+            <button type="button" class="ts-cat-item" data-ts-filter="${escapeHtml(tag)}" data-active="${tsActiveTag === tag}">
+              <span>${escapeHtml(tag)}</span>
+              <span class="ts-cat-num">${String(cnt).padStart(2, "0")}</span>
             </button>
           `;
         }).join("");
@@ -12277,54 +12948,62 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       if (!filtered.length) {
         grid.innerHTML = `
-          <div class="col-span-full conf-card p-12 text-center">
+          <div class="py-14 text-center">
             <p class="font-editorial text-lg font-medium text-[#1B2A24]/70 mb-1.5">
               ${query ? `没有找到包含「${escapeHtml(query)}」的翻译篇目` : "翻译篇目库为空"}
             </p>
-            <p class="text-xs text-[#1B2A24]/45">点击右上角「+ 导入/新建篇目」粘贴一段真题中文或解析文本即可自动拆句练习</p>
+            <p class="text-xs text-[#1B2A24]/45">点击右上角「+ 导入篇目」粘贴一段真题中文或原文与参考译文即可自动拆句练习</p>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
+      const ringR = 19;
+      const ringC = 2 * Math.PI * ringR;
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const numStr = String(idx + 1).padStart(2, "0");
         const totalSents = p.sentences.length;
         const doneSents = p.sentences.filter(s => s.done).length;
-        const totalKeys = p.sentences.reduce((acc, s) => acc + (s.keys ? s.keys.length : 0), 0);
+        const hasDraft = p.sentences.some(s => s.draft && s.draft.trim().length > 0);
+        const pct = totalSents ? Math.round((doneSents / totalSents) * 100) : 0;
+        const dashOffset = ringC * (1 - pct / 100);
+        const isDone = totalSents > 0 && doneSents === totalSents;
+        const isInProgress = !isDone && (doneSents > 0 || hasDraft || p.id === tsActiveId);
         const fullCnPreview = p.sentences.map(s => s.cn).join("");
-        const sampleKeys = p.sentences.flatMap(s => s.keys || []).slice(0, 3);
+        const sampleKeys = p.sentences.flatMap(s => s.keys || []).slice(0, 4);
+        const highlightsHtml = sampleKeys.length
+          ? sampleKeys.map(k => escapeHtml(k.en)).join('<span class="ts-middot">·</span>')
+          : escapeHtml(`共 ${totalSents} 句 · 点击开始逐句试译与精讲`);
+        const tagTone = p.tag === "传统文化" ? "vermilion" : "neutral";
+
         return `
-          <article class="conf-card" data-ts-card="${escapeHtml(p.id)}">
-            <div class="conf-card-head flex-wrap gap-y-1.5">
-              <div class="flex items-center flex-wrap gap-1.5 min-w-0 flex-1">
-                <span class="essay-tag-pill shrink-0">${escapeHtml(p.tag)}</span>
-                ${p.source ? `<span class="ts-exam-badge shrink-0">${escapeHtml(p.source)}</span>` : ""}
-                <h3 class="text-[14.5px] font-semibold text-[#1B2A24] leading-snug" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h3>
+          <article class="ts-toc-row" role="button" tabindex="0" data-ts-card="${escapeHtml(p.id)}" data-ts-open="${escapeHtml(p.id)}" data-state="${isInProgress ? "active" : (isDone ? "done" : "idle")}">
+            <div class="ts-row-num">${numStr}</div>
+
+            <div class="ts-row-body">
+              <div class="ts-row-head">
+                <h3 class="ts-row-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h3>
+                <span class="ts-row-tag" data-tone="${tagTone}">${escapeHtml(p.tag)}</span>
+                ${p.source ? `<span class="ts-exam-badge">${escapeHtml(p.source)}</span>` : ""}
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" class="essay-card-action is-danger" data-ts-del="${escapeHtml(p.id)}" title="删除本篇">删除</button>
-                <span class="essay-recite-pill" data-active="${doneSents > 0}">${doneSents}/${totalSents} 句已掌握</span>
-              </div>
+              <p class="ts-row-preview">${escapeHtml(fullCnPreview)}</p>
+              <p class="ts-row-highlights">${highlightsHtml}</p>
             </div>
 
-            <div class="space-y-2.5">
-              <p class="text-[13.5px] leading-[1.75] text-[#1B2A24]/82 essay-clamp-3">
-                ${escapeHtml(fullCnPreview)}
-              </p>
-              ${sampleKeys.length ? `
-                <div class="flex items-center flex-wrap gap-1.5">
-                  ${sampleKeys.map(k => `<span class="tv-en-pill" style="font-size: 12px; padding: 1.5px 7px; cursor: default;">${escapeHtml(k.en)}</span>`).join("")}
-                </div>
-              ` : ""}
-            </div>
-
-            <div class="conf-card-foot">
-              <div class="conf-foot-bar">
-                <span class="font-mono text-[11px] text-[#1B2A24]/48 tabular-nums">共 ${totalSents} 句 · ${totalKeys} 个亮点短语</span>
-                <button type="button" class="conf-foot-toggle" data-ts-open="${escapeHtml(p.id)}" style="color: #1E4D40; font-weight: 600;">
-                  <span>逐句精练 →</span>
-                </button>
+            <div class="ts-row-right">
+              <button type="button" class="ts-row-del" data-ts-del="${escapeHtml(p.id)}" title="删除本篇">删除</button>
+              ${isDone
+                ? `<span class="ts-row-check" title="本篇已全部掌握">✓</span>`
+                : (isInProgress ? `<span class="ts-row-status-pill">当前练习中</span>` : "")}
+              <div class="ts-row-ring" data-pct="${pct}" data-active="${isInProgress}" title="掌握进度 ${doneSents}/${totalSents} 句">
+                <svg viewBox="0 0 46 46" aria-hidden="true">
+                  <circle class="ts-ring-track" cx="23" cy="23" r="${ringR}"></circle>
+                  <circle class="ts-ring-fill" cx="23" cy="23" r="${ringR}" stroke-dasharray="${ringC.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
+                </svg>
+                <span class="ts-ring-label">${pct}%</span>
               </div>
+              <span class="ts-row-arrow" aria-hidden="true">→</span>
             </div>
           </article>
         `;
@@ -12687,14 +13366,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
     });
 
     document.getElementById("ts-grid").addEventListener("click", e => {
-      const openBtn = e.target.closest("button[data-ts-open]");
-      if (openBtn) {
-        openBtn.blur();
-        openTransSentPassage(openBtn.dataset.tsOpen);
-        return;
-      }
       const delBtn = e.target.closest("button[data-ts-del]");
       if (delBtn) {
+        e.stopPropagation();
         delBtn.blur();
         const id = delBtn.dataset.tsDel;
         const list = ensureTransPassages();
@@ -12707,7 +13381,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (tsActiveId === id) tsActiveId = null;
         saveState();
         renderTransSentLibrary();
+        return;
       }
+      const openTarget = e.target.closest("[data-ts-open]");
+      if (openTarget) {
+        openTarget.blur();
+        openTransSentPassage(openTarget.dataset.tsOpen);
+      }
+    });
+    document.getElementById("ts-grid").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest(".ts-toc-row[data-ts-open]");
+      if (!row || e.target.closest("button[data-ts-del]")) return;
+      e.preventDefault();
+      openTransSentPassage(row.dataset.tsOpen);
     });
 
     // Event Listeners — Workspace Navigation, Offline Check, Cloze, Verb Link, AI Grade, Copy Prompt
