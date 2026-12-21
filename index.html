@@ -6658,7 +6658,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 .map(k => ({ en: String(k.en).trim(), cn: String(k.cn || "").trim() })),
               notes: String(s.notes || "").trim(),
               draft: String(s.draft || ""),
-              done: !!s.done
+              done: !!s.done,
+              needsRetry: !!s.needsRetry
             }));
           if (!sentences.length) return null;
           return {
@@ -12888,6 +12889,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return ensureTransPassages().find(p => p.id === tsActiveId) || null;
     }
 
+    function isTransSentCounted(s) {
+      if (!s) return false;
+      if (s.done) return true;
+      return !s.needsRetry && Boolean(s.draft && s.draft.trim().length > 0);
+    }
+
     function renderTransSentLibrary() {
       syncTsAiStatusBadges();
       const passages = ensureTransPassages();
@@ -12897,14 +12904,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       // Update live index summary metrics
       const statsEl = document.getElementById("ts-index-stats");
       if (statsEl) {
-        const completedPassages = passages.filter(p => p.sentences.length > 0 && p.sentences.every(s => s.done)).length;
+        const completedPassages = passages.filter(p => p.sentences.length > 0 && p.sentences.every(isTransSentCounted)).length;
         const totalSentsAll = passages.reduce((acc, p) => acc + p.sentences.length, 0);
-        const doneSentsAll = passages.reduce((acc, p) => acc + p.sentences.filter(s => s.done).length, 0);
+        const doneSentsAll = passages.reduce((acc, p) => acc + p.sentences.filter(isTransSentCounted).length, 0);
         const totalKeysAll = passages.reduce((acc, p) => acc + p.sentences.reduce((a, s) => a + (s.keys ? s.keys.length : 0), 0), 0);
         statsEl.innerHTML = `
           <span>已完成 <strong class="font-semibold text-[#1F4A3D]">${completedPassages} / ${String(passages.length).padStart(2, "0")}</strong></span>
           <span class="opacity-45">·</span>
-          <span>已掌握 ${doneSentsAll} / ${totalSentsAll} 句</span>
+          <span>已作答 ${doneSentsAll} / ${totalSentsAll} 句</span>
           <span class="opacity-45">·</span>
           <span>累计亮点 ${totalKeysAll} 处</span>
         `;
@@ -12964,7 +12971,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       grid.innerHTML = filtered.map((p, idx) => {
         const numStr = String(idx + 1).padStart(2, "0");
         const totalSents = p.sentences.length;
-        const doneSents = p.sentences.filter(s => s.done).length;
+        const doneSents = p.sentences.filter(isTransSentCounted).length;
         const hasDraft = p.sentences.some(s => s.draft && s.draft.trim().length > 0);
         const pct = totalSents ? Math.round((doneSents / totalSents) * 100) : 0;
         const dashOffset = ringC * (1 - pct / 100);
@@ -12994,9 +13001,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="ts-row-right">
               <button type="button" class="ts-row-del" data-ts-del="${escapeHtml(p.id)}" title="删除本篇">删除</button>
               ${isDone
-                ? `<span class="ts-row-check" title="本篇已全部掌握">✓</span>`
+                ? `<span class="ts-row-check" title="本篇已全部完成">✓</span>`
                 : (isInProgress ? `<span class="ts-row-status-pill">当前练习中</span>` : "")}
-              <div class="ts-row-ring" data-pct="${pct}" data-active="${isInProgress}" title="掌握进度 ${doneSents}/${totalSents} 句">
+              <div class="ts-row-ring" data-pct="${pct}" data-active="${isInProgress}" title="完成进度 ${doneSents}/${totalSents} 句">
                 <svg viewBox="0 0 46 46" aria-hidden="true">
                   <circle class="ts-ring-track" cx="23" cy="23" r="${ringR}"></circle>
                   <circle class="ts-ring-fill" cx="23" cy="23" r="${ringR}" stroke-dasharray="${ringC.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
@@ -13047,7 +13054,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       // Sentence stepper pills
       const pillsEl = document.getElementById("ts-sent-pills");
       pillsEl.innerHTML = p.sentences.map((s, idx) => `
-        <button type="button" class="ts-sent-pill" data-ts-jump="${idx}" data-active="${idx === tsSentIdx}" data-done="${!!s.done}">
+        <button type="button" class="ts-sent-pill" data-ts-jump="${idx}" data-active="${idx === tsSentIdx}" data-done="${isTransSentCounted(s)}">
           <span class="ts-sent-dot"></span>
           <span>句 ${idx + 1}</span>
         </button>
@@ -13068,7 +13075,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const s = p.sentences[tsSentIdx];
       tsHintCount = 0;
 
-      document.getElementById("ts-cur-sent-label").textContent = `句 ${tsSentIdx + 1} / ${p.sentences.length}${s.done ? " · 已掌握" : ""}`;
+      document.getElementById("ts-cur-sent-label").textContent = `句 ${tsSentIdx + 1} / ${p.sentences.length}${isTransSentCounted(s) ? " · 已完成" : ""}`;
       document.getElementById("ts-cur-cn").textContent = s.cn;
 
       const totalHints = (s.keys || []).length;
@@ -13100,6 +13107,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const s = p.sentences[tsSentIdx];
       const userDraft = document.getElementById("ts-write-input").value.trim();
       s.draft = userDraft;
+      if (userDraft) {
+        s.done = true;
+        s.needsRetry = false;
+        const activePill = document.querySelector(`#ts-sent-pills button[data-ts-jump="${tsSentIdx}"]`);
+        if (activePill) activePill.dataset.done = "true";
+        document.getElementById("ts-cur-sent-label").textContent = `句 ${tsSentIdx + 1} / ${p.sentences.length} · 已完成`;
+      }
       saveState();
 
       document.getElementById("ts-ref-en-html").innerHTML = highlightRefWithKeys(s.en, s.keys);
@@ -13165,7 +13179,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             const hintWidth = Array.from(hintCn).reduce((acc, ch) => acc + (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 15 : 8.5), 26);
             const wPx = Math.max(120, Math.min(340, Math.ceil(Math.max(part.length * 9.5 + 26, hintWidth))));
             const bid = blankCounter++;
-            return `<span class="inline-flex items-baseline flex-wrap"><input type="text" class="ts-cloze-input" style="width:${wPx}px;max-width:100%;" data-ts-blank="${bid}" data-answer="${escapeHtml(part)}" placeholder="${escapeHtml(hintCn)}" autocomplete="off" spellcheck="false"><span class="hidden text-xs font-editorial font-semibold text-[#A84A28] ml-1" data-ts-blank-ans="${bid}"></span></span>`;
+            return `<span class="inline-flex items-baseline flex-wrap"><input type="text" class="ts-cloze-input" style="width:${wPx}px;max-width:100%;" data-ts-blank="${bid}" data-ts-sent-idx="${idx}" data-answer="${escapeHtml(part)}" placeholder="${escapeHtml(hintCn)}" autocomplete="off" spellcheck="false"><span class="hidden text-xs font-editorial font-semibold text-[#A84A28] ml-1" data-ts-blank-ans="${bid}"></span></span>`;
           }
           return escapeHtml(part);
         }).join("");
@@ -13459,7 +13473,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const p = getActiveTransPassage();
       if (p && p.sentences[tsSentIdx]) {
         p.sentences[tsSentIdx].draft = e.target.value;
+        if (e.target.value.trim()) p.sentences[tsSentIdx].needsRetry = false;
         saveState();
+        const activePill = document.querySelector(`#ts-sent-pills button[data-ts-jump="${tsSentIdx}"]`);
+        if (activePill) activePill.dataset.done = String(isTransSentCounted(p.sentences[tsSentIdx]));
       }
       document.getElementById("ts-input-wordcount").textContent = `已输入 ${countEnglishWords(e.target.value)} 词`;
     });
@@ -13571,6 +13588,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const p = getActiveTransPassage();
       if (!p) return;
       p.sentences[tsSentIdx].done = true;
+      p.sentences[tsSentIdx].needsRetry = false;
       saveState();
       if (typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) SoundEngine.playSuccess();
       if (tsSentIdx < p.sentences.length - 1) {
@@ -13585,6 +13603,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const p = getActiveTransPassage();
       if (!p) return;
       p.sentences[tsSentIdx].done = false;
+      p.sentences[tsSentIdx].needsRetry = true;
       saveState();
       renderTransSentWorkspace();
     });
@@ -13660,13 +13679,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const inputs = Array.from(document.querySelectorAll("#ts-cloze-list input[data-ts-blank]"));
       if (!inputs.length) return;
       let okCount = 0;
+      const sentStats = new Map();
       inputs.forEach(inp => {
         const bid = inp.dataset.tsBlank;
+        const sIdx = Number(inp.dataset.tsSentIdx);
         const expected = (inp.dataset.answer || "").trim();
         const actual = inp.value.trim().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
         const normExp = expected.replace(/[’‘]/g, "'").replace(/\s+/g, " ");
         const ansSpan = document.querySelector(`#ts-cloze-list [data-ts-blank-ans="${bid}"]`);
-        if (actual.toLowerCase() === normExp.toLowerCase()) {
+        const isRight = actual.toLowerCase() === normExp.toLowerCase();
+        if (!Number.isNaN(sIdx)) {
+          const st = sentStats.get(sIdx) || { total: 0, ok: 0 };
+          st.total++;
+          if (isRight) st.ok++;
+          sentStats.set(sIdx, st);
+        }
+        if (isRight) {
           inp.dataset.state = "ok";
           okCount++;
           if (ansSpan) { ansSpan.textContent = ""; ansSpan.classList.add("hidden"); }
@@ -13675,6 +13703,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
           if (ansSpan) { ansSpan.textContent = `→ ${expected}`; ansSpan.classList.remove("hidden"); }
         }
       });
+      const p = getActiveTransPassage();
+      if (p) {
+        let changed = false;
+        sentStats.forEach((st, sIdx) => {
+          if (st.total > 0 && st.ok === st.total && p.sentences[sIdx]) {
+            p.sentences[sIdx].done = true;
+            p.sentences[sIdx].needsRetry = false;
+            changed = true;
+            const pill = document.querySelector(`#ts-sent-pills button[data-ts-jump="${sIdx}"]`);
+            if (pill) pill.dataset.done = "true";
+          }
+        });
+        if (changed) saveState();
+      }
       document.getElementById("ts-cloze-score").textContent = `正确 ${okCount} / ${inputs.length}`;
       if (okCount === inputs.length && typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) {
         SoundEngine.playSuccess();
