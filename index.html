@@ -1509,6 +1509,482 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
+    /* Essay Quote-Journal / Literary Notebook Redesign */
+    .ej-journal-shell {
+      position: relative;
+      border-radius: 22px;
+      background-color: rgba(249, 247, 241, 0.94);
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 27px,
+          rgba(164, 146, 114, 0.13) 27px,
+          rgba(164, 146, 114, 0.13) 28px
+        );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(164, 146, 114, 0.24);
+      box-shadow: 0 22px 54px -30px rgba(27, 42, 36, 0.16), 0 1px 0 rgba(255, 255, 255, 0.75) inset;
+      overflow: hidden;
+    }
+    .ej-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 26px 32px 22px;
+      border-bottom: 1px solid rgba(164, 146, 114, 0.24);
+      background: linear-gradient(180deg, rgba(251, 249, 244, 0.76) 0%, rgba(249, 247, 241, 0.4) 100%);
+    }
+    .ej-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1F4A3D;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .ej-subtitle {
+      font-size: 12px;
+      color: #8E764C;
+      letter-spacing: 0.03em;
+      margin-top: 5px;
+    }
+    .ej-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ej-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ej-search-icon {
+      position: absolute;
+      left: 12px;
+      width: 13.5px;
+      height: 13.5px;
+      color: rgba(142, 118, 76, 0.7);
+      pointer-events: none;
+    }
+    .ej-search-input {
+      width: 210px;
+      padding: 7px 14px 7px 33px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      color: #1B2A24;
+      background: rgba(255, 254, 251, 0.85);
+      border: 1px solid rgba(164, 146, 114, 0.34);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .ej-search-input::placeholder {
+      color: rgba(27, 42, 36, 0.42);
+    }
+    .ej-search-input:focus {
+      width: 245px;
+      background: #FFFFFF;
+      border-color: rgba(31, 74, 61, 0.45);
+    }
+    .ej-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7.5px 16px;
+      border-radius: 10px;
+      border: 1px solid #1F4A3D;
+      background: #1F4A3D;
+      color: #FCFBF8;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .ej-add-btn:hover {
+      background: #173A2F;
+      box-shadow: 0 6px 16px -8px rgba(31, 74, 61, 0.45);
+      transform: translateY(-0.5px);
+    }
+    .ej-timeline-bar {
+      padding: 20px 32px 18px;
+      border-bottom: 1px solid rgba(164, 146, 114, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ej-timeline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 660px;
+    }
+    .ej-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(164, 146, 114, 0.38);
+      background: rgba(255, 254, 251, 0.9);
+      color: #1B2A24;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ej-node:hover {
+      border-color: rgba(31, 74, 61, 0.45);
+      color: #1F4A3D;
+    }
+    .ej-node[data-active="true"] {
+      background: #1F4A3D;
+      border-color: #1F4A3D;
+      color: #FCFBF8;
+      box-shadow: 0 6px 18px -10px rgba(31, 74, 61, 0.55);
+    }
+    .ej-node-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background: rgba(164, 146, 114, 0.18);
+      color: rgba(27, 42, 36, 0.72);
+    }
+    .ej-node[data-active="true"] .ej-node-count {
+      background: #B39356;
+      color: #FCFBF8;
+    }
+    .ej-connector {
+      position: relative;
+      flex: 1;
+      height: 1.5px;
+      margin: 0 4px;
+      min-width: 32px;
+    }
+    .ej-connector[data-style="solid"] {
+      background: #1F4A3D;
+      opacity: 0.75;
+    }
+    .ej-connector[data-style="dashed"] {
+      background: repeating-linear-gradient(
+        to right,
+        rgba(164, 146, 114, 0.55) 0px,
+        rgba(164, 146, 114, 0.55) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+    .ej-connector[data-style="solid"]::before,
+    .ej-connector[data-style="solid"]::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #F9F7F1;
+      border: 1.5px solid #1F4A3D;
+      transform: translateY(-50%);
+    }
+    .ej-connector[data-style="solid"]::before { left: -2px; }
+    .ej-connector[data-style="solid"]::after { right: -2px; }
+
+    .ej-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .ej-col {
+      padding: 22px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      transition: background 0.22s ease, opacity 0.22s ease;
+    }
+    .ej-col + .ej-col {
+      border-left: 1px solid rgba(164, 146, 114, 0.22);
+    }
+    .ej-col[data-dimmed="true"] {
+      opacity: 0.58;
+    }
+    .ej-col[data-focused="true"] {
+      background: rgba(31, 74, 61, 0.024);
+    }
+    .ej-col-head {
+      padding-bottom: 4px;
+    }
+    .ej-col-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1B2A24;
+      letter-spacing: 0.03em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ej-col[data-focused="true"] .ej-col-title {
+      color: #1F4A3D;
+    }
+    .ej-col-sub {
+      font-size: 11.5px;
+      color: rgba(27, 42, 36, 0.5);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ej-quote-card {
+      position: relative;
+      border-radius: 14px;
+      background: rgba(255, 254, 251, 0.96);
+      border: 1px solid rgba(164, 146, 114, 0.22);
+      box-shadow: 0 10px 26px -18px rgba(27, 42, 36, 0.16), 0 1px 2px rgba(27, 42, 36, 0.04);
+      padding: 20px 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .ej-quote-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(31, 74, 61, 0.3);
+      box-shadow: 0 16px 32px -20px rgba(27, 42, 36, 0.22);
+    }
+    .ej-quote-mark {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 58px;
+      line-height: 0.85;
+      color: rgba(165, 132, 74, 0.18);
+      pointer-events: none;
+      user-select: none;
+    }
+    .ej-card-topmeta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .ej-subtag {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: rgba(165, 132, 74, 0.12);
+      color: #8A6E3B;
+      white-space: nowrap;
+    }
+    .ej-card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-right: 34px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .ej-quote-card:hover .ej-card-actions,
+    .ej-quote-card:focus-within .ej-card-actions {
+      opacity: 1;
+    }
+    .ej-card-actions .essay-card-action {
+      opacity: 1;
+    }
+    .ej-quote-en {
+      position: relative;
+      z-index: 1;
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: #1B2A24;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ej-quote-cn {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(27, 42, 36, 0.66);
+      border-left: 2px solid rgba(165, 132, 74, 0.56);
+      padding-left: 11px;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ej-quote-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(164, 146, 114, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ej-mastery {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: rgba(27, 42, 36, 0.56);
+    }
+    .ej-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+    }
+    .ej-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(27, 42, 36, 0.28);
+      background: transparent;
+    }
+    .ej-dot[data-filled="true"] {
+      background: #1F4A3D;
+      border-color: #1F4A3D;
+    }
+    .ej-recite-mini {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #8A6E3B;
+      font-variant-numeric: tabular-nums;
+    }
+    .ej-start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1F4A3D;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s ease, color 0.16s ease;
+    }
+    .ej-quote-card:hover .ej-start-btn {
+      transform: translateX(2px);
+    }
+    .ej-empty-slot {
+      width: 100%;
+      min-height: 248px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(165, 132, 74, 0.44);
+      background: rgba(246, 242, 232, 0.45);
+      color: #8A6E3B;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ej-empty-slot:hover {
+      border-color: #1F4A3D;
+      color: #1F4A3D;
+      background: rgba(31, 74, 61, 0.045);
+    }
+    .ej-ghost-add {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(165, 132, 74, 0.36);
+      background: transparent;
+      color: rgba(138, 110, 59, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ej-ghost-add:hover {
+      border-color: #1F4A3D;
+      color: #1F4A3D;
+      background: rgba(31, 74, 61, 0.04);
+    }
+
+    @media (max-width: 860px) {
+      .ej-header {
+        padding: 20px 18px 16px;
+      }
+      .ej-title {
+        font-size: 21px;
+      }
+      .ej-header-controls {
+        width: 100%;
+      }
+      .ej-search-wrap {
+        flex: 1 1 160px;
+      }
+      .ej-search-input,
+      .ej-search-input:focus {
+        width: 100%;
+      }
+      .ej-timeline-bar {
+        padding: 14px 16px;
+      }
+      .ej-node {
+        padding: 5px 10px;
+        font-size: 12px;
+        gap: 5px;
+      }
+      .ej-connector {
+        min-width: 14px;
+      }
+      .ej-columns {
+        grid-template-columns: 1fr;
+      }
+      .ej-col {
+        padding: 18px 16px 20px;
+      }
+      .ej-col + .ej-col {
+        border-left: none;
+        border-top: 1px solid rgba(164, 146, 114, 0.22);
+      }
+      .ej-col[data-mobile-hidden="true"] {
+        display: none;
+      }
+      .ej-col[data-dimmed="true"] {
+        opacity: 1;
+      }
+      .ej-card-actions {
+        opacity: 0.78;
+      }
+      .ej-empty-slot {
+        min-height: 136px;
+      }
+    }
+
     /* Sentence-by-Sentence Passage Translation Studio (Unified Quiet Luxury Style) */
     .ts-sent-pill {
       display: inline-flex;
@@ -4702,46 +5178,55 @@ Check your Browserslist config to be sure that your targets are set up correctly
     <section id="panel-essay" class="hidden space-y-5">
 
       <!-- VIEW 1: PASSAGE LIBRARY & QUICK CREATOR -->
-      <div id="essay-view-library" class="space-y-4">
-        <div>
-          <div class="conf-topbar">
+      <!-- VIEW 1: QUOTE-JOURNAL PASSAGE LIBRARY & QUICK CREATOR -->
+      <div id="essay-view-library">
+        <div class="ej-journal-shell">
+
+          <!-- Notebook Masthead -->
+          <header class="ej-header">
             <div class="min-w-0">
               <div class="flex items-baseline gap-2.5 flex-wrap">
-                <h2 class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1B2A24] leading-tight">
-                  作文回译默写 · 范文手记
-                </h2>
-                <span id="essay-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1E4D40]/70 tabular-nums">07 段</span>
+                <h2 class="ej-title">作文回译默写 · 范文手记</h2>
+                <span id="essay-count" class="sr-only">07 段</span>
               </div>
-              <p class="text-xs text-[#1B2A24]/50 mt-1.5">输入好词好句自动生成中文并背诵，准备好后藏起英文纯看中文默写，提交后逐词比对纠错。</p>
+              <p class="ej-subtitle">CET-6 经典写作结构化回译与背诵笔记本</p>
             </div>
-            <div class="conf-controls">
-              <input id="essay-search" type="text" placeholder="搜索标题、英文或中文..." class="conf-search-input">
-              <button id="btn-essay-new-toggle" type="button" class="conf-ctrl-primary">
-                + 新增好词好句
+            <div class="ej-header-controls">
+              <div class="ej-search-wrap">
+                <svg class="ej-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"></circle>
+                  <path d="M13.8 13.8L17.5 17.5"></path>
+                </svg>
+                <input id="essay-search" type="text" placeholder="搜索好词好句 / 范文主题..." class="ej-search-input">
+              </div>
+              <button id="btn-essay-new-toggle" type="button" class="ej-add-btn">
+                <span>+ 新增好词好句</span>
               </button>
             </div>
+          </header>
+
+          <!-- Horizontal 3-Node Essay-Structure Timeline -->
+          <div class="ej-timeline-bar">
+            <div id="essay-tag-filters" class="ej-timeline" role="tablist" aria-label="作文三段式结构导航"></div>
           </div>
 
-          <!-- Tag Filter Pills -->
-          <div id="essay-tag-filters" class="flex items-center flex-wrap gap-1.5 mt-3.5"></div>
-
           <!-- Collapsible Quick Input & Auto-Translate Creator / Editor -->
-          <div id="essay-new-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FCFBF8]/92 backdrop-blur-md border border-white/80 space-y-3 card-reveal" style="box-shadow: 0 12px 32px -20px rgba(27, 42, 36, 0.1);">
+          <div id="essay-new-box" class="hidden mx-4 sm:mx-8 mt-5 p-5 rounded-2xl bg-[#FFFEFB]/96 backdrop-blur-md border border-[#A49272]/28 space-y-3 card-reveal" style="box-shadow: 0 14px 36px -22px rgba(27, 42, 36, 0.18);">
             <div class="flex items-center justify-between gap-2">
-              <span id="essay-form-heading" class="text-xs font-semibold text-[#1B2A24]">录入好词好句 / 高分段落</span>
+              <span id="essay-form-heading" class="text-xs font-semibold text-[#1F4A3D]">录入好词好句 / 高分段落</span>
               <button id="btn-essay-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
             </div>
             <input type="hidden" id="essay-edit-id" value="">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input id="essay-new-title" type="text" placeholder="标题（可选，如：科技双刃剑开头段）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
               <select id="essay-new-tag" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
-                <option value="开头引入">分类：开头引入</option>
-                <option value="原因论证">分类：原因论证</option>
-                <option value="正反辩证">分类：正反辩证</option>
-                <option value="建议措施">分类：建议措施</option>
-                <option value="文化社会">分类：文化社会</option>
-                <option value="结尾升华">分类：结尾升华</option>
-                <option value="自定义">分类：自定义</option>
+                <option value="开头引入">结构：开头引入</option>
+                <option value="原因论证">结构：原因论证</option>
+                <option value="正反辩证">结构：正反辩证（论证段）</option>
+                <option value="建议措施">结构：建议措施（论证段）</option>
+                <option value="文化社会">结构：文化社会（论证段）</option>
+                <option value="结尾升华">结构：结尾升华</option>
+                <option value="自定义">结构：自定义（论证段）</option>
               </select>
             </div>
             <div>
@@ -4768,10 +5253,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Two-Column Natural-Height Frosted Passage Cards -->
-        <div id="essay-grid" class="conf-groups-grid"></div>
+          <!-- Three-Column Structured Quote Cards (开头引入 / 原因论证 / 结尾升华) -->
+          <div id="essay-grid" class="ej-columns"></div>
+
+        </div>
       </div>
 
       <!-- VIEW 2: 3-STAGE BACK-TRANSLATION WORKSPACE -->
@@ -11958,6 +12444,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return ensureEssayPassages().find(p => p.id === essayActiveId) || null;
     }
 
+    const ESSAY_JOURNAL_SECTIONS = [
+      { key: "开头引入", title: "开头引入", desc: "引入段 / 背景铺垫", addLabel: "+ 添加开头句" },
+      { key: "原因论证", title: "原因论证", desc: "核心论点 / 事实论据", addLabel: "+ 添加论证句" },
+      { key: "结尾升华", title: "结尾升华", desc: "总结展望 / 呼吁行动", addLabel: "+ 添加结尾句" }
+    ];
+
+    function getEssaySectionKey(tag) {
+      if (tag === "开头引入") return "开头引入";
+      if (tag === "结尾升华") return "结尾升华";
+      return "原因论证";
+    }
+
+    function computeEssayMasteryDots(p) {
+      const recites = Math.max(0, Number(p && p.recites) || 0);
+      const best = p && p.bestScore !== null && p.bestScore !== undefined ? Number(p.bestScore) : null;
+      const scoreDots = best === null ? 0 : (best >= 95 ? 5 : best >= 85 ? 4 : best >= 70 ? 3 : best >= 50 ? 2 : 1);
+      return Math.min(5, Math.max(Math.min(5, recites), scoreDots));
+    }
+
     function renderEssayLibrary() {
       const passages = ensureEssayPassages();
       const countEl = document.getElementById("essay-count");
@@ -11965,26 +12470,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         countEl.textContent = `${String(passages.length).padStart(2, "0")} 段`;
       }
 
-      // Render dynamic tag filters
-      const tagBar = document.getElementById("essay-tag-filters");
-      if (tagBar) {
-        const baseTags = ["全部", "开头引入", "原因论证", "正反辩证", "建议措施", "文化社会", "结尾升华", "自定义"];
-        const extraTags = Array.from(new Set(passages.map(p => p.tag).filter(t => t && !baseTags.includes(t))));
-        const allTags = [...baseTags, ...extraTags].filter(t => t === "全部" || passages.some(p => p.tag === t));
-        if (!allTags.includes(essayActiveTag)) essayActiveTag = "全部";
-        tagBar.innerHTML = allTags.map(tag => {
-          const cnt = tag === "全部" ? passages.length : passages.filter(p => p.tag === tag).length;
-          return `
-            <button type="button" class="essay-filter-chip" data-essay-filter="${escapeHtml(tag)}" data-active="${essayActiveTag === tag}">
-              ${escapeHtml(tag)} <span class="opacity-65 ml-0.5 font-mono text-[10.5px]">${cnt}</span>
-            </button>
-          `;
-        }).join("");
-      }
-
       const query = (document.getElementById("essay-search").value || "").trim().toLowerCase();
-      const filtered = passages.filter(p => {
-        if (essayActiveTag !== "全部" && p.tag !== essayActiveTag) return false;
+      const searchMatched = passages.filter(p => {
         if (!query) return true;
         return (
           p.title.toLowerCase().includes(query) ||
@@ -11994,62 +12481,99 @@ Check your Browserslist config to be sure that your targets are set up correctly
         );
       });
 
+      const buckets = { "开头引入": [], "原因论证": [], "结尾升华": [] };
+      searchMatched.forEach(p => {
+        buckets[getEssaySectionKey(p.tag)].push(p);
+      });
+
+      const validKeys = ESSAY_JOURNAL_SECTIONS.map(s => s.key);
+      if (essayActiveTag !== "全部" && !validKeys.includes(essayActiveTag)) {
+        essayActiveTag = "全部";
+      }
+      const visualNodeKey = essayActiveTag === "全部" ? "原因论证" : essayActiveTag;
+      const activeIdx = validKeys.indexOf(visualNodeKey);
+
+      // Render horizontal 3-node essay-structure timeline
+      const tagBar = document.getElementById("essay-tag-filters");
+      if (tagBar) {
+        const parts = [];
+        ESSAY_JOURNAL_SECTIONS.forEach((sec, idx) => {
+          const cnt = buckets[sec.key].length;
+          const isActiveNode = sec.key === visualNodeKey;
+          parts.push(`
+            <button type="button" class="ej-node" role="tab" aria-selected="${isActiveNode}" data-essay-filter="${escapeHtml(sec.key)}" data-active="${isActiveNode}">
+              <span>${escapeHtml(sec.title)}</span>
+              <span class="ej-node-count">${cnt}</span>
+            </button>
+          `);
+          if (idx < ESSAY_JOURNAL_SECTIONS.length - 1) {
+            const style = idx < activeIdx ? "solid" : "dashed";
+            parts.push(`<span class="ej-connector" data-style="${style}" aria-hidden="true"></span>`);
+          }
+        });
+        tagBar.innerHTML = parts.join("");
+      }
+
       const grid = document.getElementById("essay-grid");
       if (!grid) return;
 
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="col-span-full conf-card p-12 text-center">
-            <p class="font-editorial text-lg font-medium text-[#1B2A24]/70 mb-1.5">
-              ${query ? `没有找到包含「${escapeHtml(query)}」的作文段落` : "素材库暂时为空"}
-            </p>
-            <p class="text-xs text-[#1B2A24]/45">
-              点击右上角「+ 新增好词好句」粘贴一段英文高分表达即可开始背诵与回译默写
-            </p>
-          </div>
-        `;
-        return;
-      }
+      grid.innerHTML = ESSAY_JOURNAL_SECTIONS.map(sec => {
+        const list = buckets[sec.key];
+        const isFocused = essayActiveTag === sec.key;
+        const isDimmed = essayActiveTag !== "全部" && essayActiveTag !== sec.key;
+        const cardsHtml = list.length
+          ? list.map(p => {
+              const reciteCount = Math.max(0, Number(p.recites) || 0);
+              const dots = computeEssayMasteryDots(p);
+              const dotsHtml = Array.from({ length: 5 }, (_, i) => `<span class="ej-dot" data-filled="${i < dots}"></span>`).join("");
+              const showSubTag = p.tag && p.tag !== sec.key;
+              const masteryTitle = `共背 ${reciteCount} 次` + (p.attempts > 0 ? ` · 默写 ${p.attempts} 次 · 最高 ${p.bestScore !== null ? p.bestScore + "%" : "-"}` : "");
+              return `
+                <article class="ej-quote-card" role="button" tabindex="0" data-essay-card="${escapeHtml(p.id)}" data-essay-open="${escapeHtml(p.id)}">
+                  <span class="ej-quote-mark" aria-hidden="true">“</span>
+                  <div class="ej-card-topmeta">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      ${showSubTag ? `<span class="ej-subtag">${escapeHtml(p.tag)}</span>` : ""}
+                      ${reciteCount > 0 ? `<span class="ej-recite-mini" title="累计背诵次数">共背 ${reciteCount} 次</span>` : ""}
+                    </div>
+                    <div class="ej-card-actions">
+                      <button type="button" class="essay-card-action" data-essay-edit="${escapeHtml(p.id)}" title="编辑这段素材">编辑</button>
+                      <button type="button" class="essay-card-action is-danger" data-essay-del="${escapeHtml(p.id)}" title="删除这段素材">删除</button>
+                    </div>
+                  </div>
 
-      grid.innerHTML = filtered.map(p => {
-        const wordCount = countEnglishWords(p.en);
-        const sentCount = splitEnglishSentences(p.en).length;
-        const reciteCount = Math.max(0, Number(p.recites) || 0);
-        const statText = p.attempts > 0
-          ? `默写 ${p.attempts} 次 · 最高 ${p.bestScore !== null ? p.bestScore + "%" : "-"}`
-          : `${wordCount} 词 · ${sentCount} 句`;
+                  <p class="ej-quote-en" title="${escapeHtml(p.title)}">${escapeHtml(p.en)}</p>
+                  <p class="ej-quote-cn">${escapeHtml(p.cn || "（尚未填写中文参考，进入背诵后可一键自动生成）")}</p>
+
+                  <div class="ej-quote-foot">
+                    <div class="ej-mastery" title="${escapeHtml(masteryTitle)}">
+                      <span>熟练度</span>
+                      <span class="ej-dots" aria-label="熟练度 ${dots}/5">${dotsHtml}</span>
+                    </div>
+                    <button type="button" class="ej-start-btn" data-essay-open="${escapeHtml(p.id)}">
+                      <span>开始背诵</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("") + `
+              <button type="button" class="ej-ghost-add" data-essay-quick-add="${escapeHtml(sec.key)}">${escapeHtml(sec.addLabel)}</button>
+            `
+          : `
+              <button type="button" class="ej-empty-slot" data-essay-quick-add="${escapeHtml(sec.key)}">
+                <span>${escapeHtml(sec.addLabel)}</span>
+              </button>
+            `;
+
         return `
-          <article class="conf-card" data-essay-card="${escapeHtml(p.id)}">
-            <div class="conf-card-head">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="essay-tag-pill shrink-0">${escapeHtml(p.tag)}</span>
-                <h3 class="text-[14.5px] font-semibold text-[#1B2A24] truncate" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h3>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" class="essay-card-action" data-essay-edit="${escapeHtml(p.id)}" title="编辑这段素材">编辑</button>
-                <button type="button" class="essay-card-action is-danger" data-essay-del="${escapeHtml(p.id)}" title="删除这段素材">删除</button>
-                <span class="essay-recite-pill" data-active="${reciteCount > 0}" title="累计背诵次数">共背 ${reciteCount} 次</span>
-              </div>
+          <div class="ej-col" data-ej-col="${escapeHtml(sec.key)}" data-focused="${isFocused}" data-dimmed="${isDimmed}" data-mobile-hidden="${isDimmed}">
+            <div class="ej-col-head">
+              <h3 class="ej-col-title">${escapeHtml(sec.title)}</h3>
+              <div class="ej-col-sub">${list.length} 句 · ${escapeHtml(sec.desc)}</div>
             </div>
-
-            <div class="space-y-2.5">
-              <p class="font-editorial text-[15.5px] leading-[1.7] text-[#1B2A24]/90 essay-clamp-3">
-                ${escapeHtml(p.en)}
-              </p>
-              <p class="text-xs leading-[1.7] text-[#1B2A24]/56 essay-clamp-2">
-                ${escapeHtml(p.cn || "（尚未填写中文参考，进入背诵后可一键自动生成）")}
-              </p>
-            </div>
-
-            <div class="conf-card-foot">
-              <div class="conf-foot-bar">
-                <span class="font-mono text-[11px] text-[#1B2A24]/48 tabular-nums">${escapeHtml(statText)}</span>
-                <button type="button" class="conf-foot-toggle" data-essay-open="${escapeHtml(p.id)}" style="color: #1E4D40; font-weight: 600;">
-                  <span>开始背诵 →</span>
-                </button>
-              </div>
-            </div>
-          </article>
+            ${cardsHtml}
+          </div>
         `;
       }).join("");
     }
@@ -12275,7 +12799,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("essay-auto-status").textContent = "有网可一键生成中文初稿，离线也可直接手动填写";
     }
 
-    function openEssayCreatorForm(editPassage = null) {
+    function openEssayCreatorForm(editPassage = null, presetTag = "") {
       const box = document.getElementById("essay-new-box");
       if (editPassage) {
         document.getElementById("essay-edit-id").value = editPassage.id;
@@ -12292,8 +12816,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
         document.getElementById("essay-new-msg").textContent = "";
       } else {
         resetEssayCreatorForm();
+        if (presetTag) {
+          const tagSel = document.getElementById("essay-new-tag");
+          if ([...tagSel.options].some(o => o.value === presetTag)) {
+            tagSel.value = presetTag;
+          }
+          document.getElementById("essay-form-heading").textContent = `新增「${presetTag}」好词好句`;
+        }
       }
       box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       document.getElementById("essay-new-en").focus();
     }
 
@@ -12418,19 +12950,21 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const chip = e.target.closest("button[data-essay-filter]");
       if (!chip) return;
       chip.blur();
-      essayActiveTag = chip.dataset.essayFilter;
+      const chosen = chip.dataset.essayFilter;
+      essayActiveTag = essayActiveTag === chosen ? "全部" : chosen;
       renderEssayLibrary();
     });
 
     document.getElementById("essay-grid").addEventListener("click", e => {
-      const openBtn = e.target.closest("button[data-essay-open]");
-      if (openBtn) {
-        openBtn.blur();
-        openEssayStudyStage(openBtn.dataset.essayOpen);
+      const quickAddBtn = e.target.closest("button[data-essay-quick-add]");
+      if (quickAddBtn) {
+        quickAddBtn.blur();
+        openEssayCreatorForm(null, quickAddBtn.dataset.essayQuickAdd);
         return;
       }
       const editBtn = e.target.closest("button[data-essay-edit]");
       if (editBtn) {
+        e.stopPropagation();
         editBtn.blur();
         const found = ensureEssayPassages().find(p => p.id === editBtn.dataset.essayEdit);
         if (found) openEssayCreatorForm(found);
@@ -12438,6 +12972,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
       const delBtn = e.target.closest("button[data-essay-del]");
       if (delBtn) {
+        e.stopPropagation();
         delBtn.blur();
         const id = delBtn.dataset.essayDel;
         const passages = ensureEssayPassages();
@@ -12448,7 +12983,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (essayActiveId === id) essayActiveId = null;
         saveState();
         renderEssayLibrary();
+        return;
       }
+      const openTarget = e.target.closest("[data-essay-open]");
+      if (openTarget) {
+        openTarget.blur();
+        openEssayStudyStage(openTarget.dataset.essayOpen);
+      }
+    });
+    document.getElementById("essay-grid").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".ej-quote-card[data-essay-open]");
+      if (!card || e.target.closest("button[data-essay-edit], button[data-essay-del]")) return;
+      e.preventDefault();
+      openEssayStudyStage(card.dataset.essayOpen);
     });
 
     // Workspace Event Listeners
