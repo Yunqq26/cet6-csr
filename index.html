@@ -1663,6 +1663,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
       line-height: 1.78;
       color: #1B2A24;
     }
+    .ts-exam-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 7px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(184, 93, 59, 0.11);
+      color: #A84A28;
+      border: 1px solid rgba(184, 93, 59, 0.24);
+      white-space: nowrap;
+    }
 
     /* Quiet Luxury Editorial Floating Sidebar */
     .app-canvas {
@@ -4450,6 +4463,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
               ← 篇目库
             </button>
             <span id="ts-ws-tag" class="essay-tag-pill shrink-0"></span>
+            <span id="ts-ws-source" class="hidden ts-exam-badge shrink-0"></span>
             <h3 id="ts-ws-title" class="font-editorial text-lg sm:text-xl font-semibold text-[#1B2A24] truncate"></h3>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -5556,6 +5570,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         id: "ts_guochao_trend",
         title: "国潮兴起与文化出海",
         tag: "传统文化",
+        source: "2026年12月真题",
         sentences: [
           {
             cn: "近年来，国潮已成为中国消费市场的一大亮点，深受年轻一代的喜爱。",
@@ -5620,6 +5635,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         id: "ts_poverty_alleviation",
         title: "脱贫攻坚与精准帮扶",
         tag: "社会与民生",
+        source: "2026年12月真题",
         sentences: [
           {
             cn: "2012年，中国打响了一场规模空前的脱贫攻坚战。",
@@ -5995,6 +6011,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             id,
             title: String(p.title || sentences[0].cn.slice(0, 16)).trim(),
             tag: String(p.tag || "自定义真题").trim() || "自定义真题",
+            source: String(p.source || "").trim(),
             sentences
           };
         })
@@ -6013,11 +6030,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             id: p.id,
             title: p.title,
             tag: p.tag,
+            source: String(p.source || "").trim(),
             sentences: p.sentences.map(s => ({ ...s, keys: (s.keys || []).map(k => ({ ...k })) }))
           });
           order.push(p.id);
         } else {
           const ex = byId.get(p.id);
+          if (!ex.source && p.source) ex.source = String(p.source).trim();
           p.sentences.forEach((s, i) => {
             if (ex.sentences[i]) {
               if (!ex.sentences[i].draft && s.draft) ex.sentences[i].draft = s.draft;
@@ -6176,7 +6195,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (!Array.isArray(state.transPassages)) {
         state.transPassages = cloneDefaultTransPassages();
       } else {
-        // Automatically deliver newly added built-in passages without resurrecting explicitly deleted ones
+        // Automatically deliver newly added built-in passages & sync built-in exam source tags without resurrecting explicitly deleted ones
+        const defaultById = new Map(DEFAULT_TRANS_PASSAGES.map(dp => [dp.id, dp]));
+        state.transPassages.forEach(p => {
+          const def = defaultById.get(p.id);
+          if (def && def.source && !p.source) p.source = def.source;
+        });
         const existingIds = new Set(state.transPassages.map(p => p.id));
         const dismissed = new Set(state.dismissedTransIds || []);
         const missingDefaults = cloneDefaultTransPassages().filter(dp => !existingIds.has(dp.id) && !dismissed.has(dp.id));
@@ -12239,6 +12263,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         return (
           p.title.toLowerCase().includes(query) ||
           p.tag.toLowerCase().includes(query) ||
+          (p.source && p.source.toLowerCase().includes(query)) ||
           p.sentences.some(s =>
             s.cn.toLowerCase().includes(query) ||
             s.en.toLowerCase().includes(query) ||
@@ -12271,8 +12296,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
         return `
           <article class="conf-card" data-ts-card="${escapeHtml(p.id)}">
             <div class="conf-card-head flex-wrap gap-y-1.5">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="flex items-center flex-wrap gap-1.5 min-w-0 flex-1">
                 <span class="essay-tag-pill shrink-0">${escapeHtml(p.tag)}</span>
+                ${p.source ? `<span class="ts-exam-badge shrink-0">${escapeHtml(p.source)}</span>` : ""}
                 <h3 class="text-[14.5px] font-semibold text-[#1B2A24] leading-snug" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h3>
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -12317,6 +12343,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("ts-view-workspace").classList.remove("hidden");
 
       document.getElementById("ts-ws-tag").textContent = p.tag;
+      const srcEl = document.getElementById("ts-ws-source");
+      if (srcEl) {
+        if (p.source) {
+          srcEl.textContent = p.source;
+          srcEl.classList.remove("hidden");
+        } else {
+          srcEl.textContent = "";
+          srcEl.classList.add("hidden");
+        }
+      }
       document.getElementById("ts-ws-title").textContent = p.title;
 
       document.getElementById("btn-ts-mode-translate").dataset.active = String(tsPracticeMode === "translate");
