@@ -3956,6 +3956,41 @@ Check your Browserslist config to be sure that your targets are set up correctly
     .rd-hl:hover {
       filter: brightness(0.95);
     }
+    .rd-article-body[data-eraser="true"] .rd-hl {
+      cursor: pointer;
+    }
+    .rd-article-body[data-eraser="true"] .rd-hl:hover {
+      filter: none;
+      background: rgba(184, 93, 59, 0.16) !important;
+      border-bottom-color: rgba(184, 93, 59, 0.75) !important;
+      outline: 1.5px dashed rgba(184, 93, 59, 0.65);
+    }
+    .rd-pop-hl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(245, 241, 232, 0.85);
+      border: 1px solid rgba(31, 74, 61, 0.1);
+    }
+    .rd-pop-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(27, 42, 36, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .rd-pop-dot:hover {
+      transform: scale(1.18);
+    }
+    .rd-pop-dot[data-current="true"] {
+      box-shadow: 0 0 0 2px #1F4A3D;
+    }
     .rd-hl-green {
       background: rgba(34, 124, 90, 0.18);
       border-bottom: 1.5px solid rgba(31, 74, 61, 0.48);
@@ -6576,6 +6611,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <button type="button" class="rd-pen-btn" data-rd-pen="violet" data-active="false" title="雾蓝紫笔：标记地道表达 / 写作金句">
                 <span class="rd-pen-swatch" style="background:#6A58A8;"></span><span>表达</span>
               </button>
+              <button type="button" class="rd-pen-btn" data-rd-pen="eraser" data-active="false" title="橡皮模式：单击已划线的句子即可一键擦除">
+                <span>⌫ 橡皮</span>
+              </button>
             </div>
           </div>
 
@@ -6677,6 +6715,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#1F4A3D]/8">
         <span id="rd-pop-source-hint" class="text-[10.5px] text-[#1B2A24]/45">本地离线词库</span>
         <button id="btn-rd-pop-save" type="button" class="text-[11.5px] font-semibold text-[#1F4A3D] hover:underline bg-transparent border-0 p-0 cursor-pointer">+ 加入闪卡复习</button>
+      </div>
+      <div id="rd-pop-hl-bar" class="hidden rd-pop-hl-bar">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10.5px] font-medium text-[#1B2A24]/58 mr-0.5">划线</span>
+          <button type="button" class="rd-pop-dot" data-rd-pop-color="green" style="background:#1F6E52;" title="改为观点（绿）"></button>
+          <button type="button" class="rd-pop-dot" data-rd-pop-color="amber" style="background:#C88D28;" title="改为论据（琥珀）"></button>
+          <button type="button" class="rd-pop-dot" data-rd-pop-color="terracotta" style="background:#B85D3B;" title="改为转折（赤陶）"></button>
+          <button type="button" class="rd-pop-dot" data-rd-pop-color="violet" style="background:#6A58A8;" title="改为表达（蓝紫）"></button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-rd-pop-note-hl" type="button" class="text-[11px] font-medium text-[#1F4A3D] hover:underline bg-transparent border-0 p-0 cursor-pointer">✎ 批注</button>
+          <button id="btn-rd-pop-erase-hl" type="button" class="text-[11px] font-semibold text-[#B85D3B] hover:underline bg-transparent border-0 p-0 cursor-pointer">✕ 擦除高亮</button>
+        </div>
       </div>
     </div>
   </div>
@@ -16549,6 +16600,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       const bodyEl = document.getElementById("rd-art-body");
       bodyEl.dataset.xray = String(rdXrayEnabled);
+      bodyEl.dataset.eraser = String(rdActivePen === "eraser");
       bodyEl.style.setProperty("--rd-font-size", `${rdFontSize}px`);
 
       const cet6Tracker = new Set();
@@ -16779,6 +16831,24 @@ Check your Browserslist config to be sure that your targets are set up correctly
         ? "★ 站内 1,379 六级核心词库"
         : (info.cn ? "本地离线词表" : (cached ? "本地已缓存词义" : "联网查询中..."));
       renderPop(merged, sourceLabel);
+
+      // If this clicked word sits inside an existing highlight, show instant recolor / note / erase strip
+      const popHlBar = document.getElementById("rd-pop-hl-bar");
+      if (popHlBar) {
+        const curArt = getActiveReaderArticle();
+        const activeHl = rdActivePopHlId && curArt
+          ? (curArt.highlights || []).find(h => h.id === rdActivePopHlId)
+          : null;
+        if (activeHl) {
+          popHlBar.classList.remove("hidden");
+          popHlBar.querySelectorAll("[data-rd-pop-color]").forEach(dot => {
+            dot.dataset.current = String(dot.dataset.rdPopColor === activeHl.color);
+          });
+        } else {
+          popHlBar.classList.add("hidden");
+        }
+      }
+
       positionFloatingEl(pop, wordEl.getBoundingClientRect(), false);
       speak(clean);
 
@@ -16958,6 +17028,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         document.querySelectorAll(".rd-pen-btn[data-rd-pen]").forEach(b => {
           b.dataset.active = String(b.dataset.rdPen === rdActivePen);
         });
+        const bodyEl = document.getElementById("rd-art-body");
+        if (bodyEl) bodyEl.dataset.eraser = String(rdActivePen === "eraser");
       });
     });
     document.getElementById("btn-rd-font-dec").addEventListener("click", e => {
@@ -17074,13 +17146,24 @@ Check your Browserslist config to be sure that your targets are set up correctly
     rdArtBodyEl.addEventListener("click", e => {
       const selText = (window.getSelection() && window.getSelection().toString() || "").trim();
       if (selText.length > 0) return; // user just finished dragging a highlight selection
+      const hlEl = e.target.closest("mark.rd-hl[data-hl-id]");
+      if (rdActivePen === "eraser" && hlEl) {
+        e.stopPropagation();
+        const article = getActiveReaderArticle();
+        if (article) {
+          article.highlights = (article.highlights || []).filter(h => h.id !== hlEl.dataset.hlId);
+          saveState();
+          closeReaderPopovers();
+          renderReaderArticle();
+        }
+        return;
+      }
       const wordEl = e.target.closest(".rd-word");
       if (wordEl) {
         e.stopPropagation();
         openReaderWordPopover(wordEl.dataset.w, wordEl);
         return;
       }
-      const hlEl = e.target.closest("mark.rd-hl[data-hl-id]");
       if (hlEl) {
         e.stopPropagation();
         rdEditingHlId = hlEl.dataset.hlId;
@@ -17100,7 +17183,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         return;
       }
       if (e.target.closest("#btn-rd-sel-note")) {
-        applyHighlightRanges(rdActivePen, true);
+        applyHighlightRanges(RD_PENS[rdActivePen] ? rdActivePen : "green", true);
         return;
       }
       if (e.target.closest("#btn-rd-sel-del") && rdEditingHlId) {
@@ -17111,6 +17194,43 @@ Check your Browserslist config to be sure that your targets are set up correctly
           closeReaderPopovers();
           renderReaderArticle();
         }
+      }
+    });
+
+    // Inline Word Popover Highlight Action Bar (recolor / note / erase right from the word card)
+    document.getElementById("rd-pop-hl-bar").addEventListener("click", e => {
+      const article = getActiveReaderArticle();
+      if (!article || !rdActivePopHlId) return;
+      const colorBtn = e.target.closest("button[data-rd-pop-color]");
+      if (colorBtn) {
+        const hl = (article.highlights || []).find(h => h.id === rdActivePopHlId);
+        if (hl) {
+          hl.color = colorBtn.dataset.rdPopColor;
+          saveState();
+          document.getElementById("rd-pop-hl-bar").querySelectorAll("[data-rd-pop-color]").forEach(dot => {
+            dot.dataset.current = String(dot.dataset.rdPopColor === hl.color);
+          });
+          renderReaderArticle();
+        }
+        return;
+      }
+      if (e.target.closest("#btn-rd-pop-note-hl")) {
+        const hl = (article.highlights || []).find(h => h.id === rdActivePopHlId);
+        if (hl) {
+          const nextNote = prompt("编辑这条标注的笔记：", hl.note || "");
+          if (nextNote !== null) {
+            hl.note = nextNote.trim();
+            saveState();
+            renderReaderArticle();
+          }
+        }
+        return;
+      }
+      if (e.target.closest("#btn-rd-pop-erase-hl")) {
+        article.highlights = (article.highlights || []).filter(h => h.id !== rdActivePopHlId);
+        saveState();
+        closeReaderPopovers();
+        renderReaderArticle();
       }
     });
 
