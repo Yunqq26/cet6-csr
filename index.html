@@ -3541,6 +3541,556 @@ Check your Browserslist config to be sure that your targets are set up correctly
       border-color: rgba(30, 77, 64, 0.32);
     }
 
+    /* Editorial Foreign Press Reader (Quiet Luxury Bookshelf + Immersive Reader + 4-Color Semantic Pens) */
+    .rd-shelf-shell {
+      border-radius: 22px;
+      background-color: rgba(249, 247, 241, 0.94);
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(31, 74, 61, 0.045) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(165, 132, 74, 0.04) 0%, transparent 44%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(31, 74, 61, 0.12);
+      box-shadow: 0 22px 54px -30px rgba(27, 42, 36, 0.16), 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+      padding: 26px 30px 32px;
+    }
+    .rd-shelf-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(31, 74, 61, 0.12);
+    }
+    .rd-shelf-head > div:first-child {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .rd-shelf-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1F4A3D;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .rd-shelf-sub {
+      font-size: 12px;
+      color: rgba(27, 42, 36, 0.56);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .rd-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+    .rd-book-card {
+      position: relative;
+      border-radius: 16px;
+      background: rgba(255, 254, 251, 0.96);
+      border: 1px solid rgba(31, 74, 61, 0.11);
+      box-shadow: 0 12px 30px -22px rgba(27, 42, 36, 0.16);
+      padding: 22px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .rd-book-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(31, 74, 61, 0.3);
+      box-shadow: 0 18px 36px -22px rgba(27, 42, 36, 0.22);
+    }
+    .rd-book-ribbon {
+      position: absolute;
+      top: 0;
+      right: 22px;
+      width: 18px;
+      height: 26px;
+      background: #B85D3B;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .rd-book-card[data-bookmarked="true"] .rd-book-ribbon {
+      opacity: 0.9;
+      transform: translateY(0);
+    }
+    .rd-book-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .rd-book-source {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A6E3B;
+    }
+    .rd-book-title {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #18231E;
+      margin: 0;
+      padding-right: 22px;
+    }
+    .rd-book-excerpt {
+      font-family: 'Newsreader', 'Georgia', serif;
+      font-size: 14px;
+      line-height: 1.62;
+      color: rgba(27, 42, 36, 0.64);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rd-book-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(31, 74, 61, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(27, 42, 36, 0.54);
+      font-variant-numeric: tabular-nums;
+    }
+    .rd-book-del {
+      opacity: 0;
+      border: none;
+      background: transparent;
+      color: rgba(27, 42, 36, 0.42);
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .rd-book-card:hover .rd-book-del {
+      opacity: 1;
+    }
+    .rd-book-del:hover {
+      color: #B85D3B;
+      background: rgba(184, 93, 59, 0.1);
+    }
+
+    /* Immersive Article Reading Workspace */
+    .rd-progress-track {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      height: 3px;
+      background: rgba(31, 74, 61, 0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .rd-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1F4A3D 0%, #3E7B67 100%);
+      transition: width 0.12s linear;
+    }
+    .rd-toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 24;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(252, 251, 248, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(31, 74, 61, 0.12);
+      box-shadow: 0 10px 28px -18px rgba(27, 42, 36, 0.18);
+    }
+    .rd-pen-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9999px;
+      background: rgba(31, 74, 61, 0.055);
+      border: 1px solid rgba(31, 74, 61, 0.08);
+    }
+    .rd-pen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.72);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .rd-pen-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .rd-pen-btn[data-active="true"] {
+      background: #FFFFFF;
+      border-color: rgba(31, 74, 61, 0.22);
+      color: #18231E;
+      font-weight: 600;
+      box-shadow: 0 2px 6px -2px rgba(27, 42, 36, 0.12);
+    }
+    .rd-pen-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .rd-tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(31, 74, 61, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(27, 42, 36, 0.76);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .rd-tool-pill:hover {
+      border-color: rgba(31, 74, 61, 0.34);
+      color: #1F4A3D;
+    }
+    .rd-tool-pill[data-active="true"] {
+      background: #1F4A3D;
+      border-color: #1F4A3D;
+      color: #FCFBF8;
+    }
+    .rd-tool-pill[data-bookmark="true"] {
+      background: rgba(184, 93, 59, 0.12);
+      border-color: rgba(184, 93, 59, 0.35);
+      color: #A84A28;
+    }
+
+    .rd-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 0px;
+      gap: 0;
+      align-items: start;
+      transition: grid-template-columns 0.28s cubic-bezier(0.16, 1, 0.3, 1), gap 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rd-workspace[data-notes-open="true"] {
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 20px;
+    }
+    .rd-paper-sheet {
+      border-radius: 22px;
+      background: rgba(252, 251, 247, 0.96);
+      border: 1px solid rgba(164, 146, 114, 0.22);
+      box-shadow: 0 20px 52px -30px rgba(27, 42, 36, 0.16);
+      padding: 40px 48px 54px;
+      min-width: 0;
+    }
+    .rd-paper-inner {
+      max-width: 66ch;
+      margin: 0 auto;
+    }
+    .rd-article-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #8A6E3B;
+      margin-bottom: 12px;
+    }
+    .rd-article-title {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: #16221D;
+      margin: 0 0 14px;
+    }
+    .rd-article-subtitle {
+      font-family: 'Newsreader', 'Georgia', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: rgba(27, 42, 36, 0.62);
+      margin: 0 0 18px;
+    }
+    .rd-article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0 16px;
+      margin-bottom: 28px;
+      border-top: 1px solid rgba(31, 74, 61, 0.11);
+      border-bottom: 1px solid rgba(31, 74, 61, 0.11);
+      font-size: 12px;
+      color: rgba(27, 42, 36, 0.54);
+    }
+    .rd-article-body {
+      --rd-font-size: 18.5px;
+      --rd-line-height: 1.88;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .rd-subheading {
+      font-family: 'Newsreader', 'Georgia', 'Songti SC', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1F4A3D;
+      margin: 12px 0 -4px 36px;
+      line-height: 1.38;
+    }
+    .rd-para-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      border-radius: 10px;
+      padding: 2px 4px;
+      transition: background 0.35s ease;
+    }
+    .rd-para-row.is-flash {
+      background: rgba(31, 74, 61, 0.09);
+    }
+    .rd-para-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: rgba(27, 42, 36, 0.28);
+      user-select: none;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.16s ease;
+    }
+    .rd-para-row:hover .rd-para-num {
+      color: rgba(31, 74, 61, 0.65);
+    }
+    .rd-para-text {
+      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
+      font-size: var(--rd-font-size);
+      line-height: var(--rd-line-height);
+      color: #1C2722;
+      margin: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .rd-para-row[data-dropcap="true"] .rd-para-text::first-letter {
+      float: left;
+      font-family: 'Newsreader', 'Georgia', serif;
+      font-size: 3.1em;
+      line-height: 0.84;
+      font-weight: 600;
+      color: #1F4A3D;
+      background: transparent;
+      padding: 3px 6px 0 0;
+    }
+
+    /* Clickable words & CET-6 X-Ray */
+    .rd-word {
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .rd-word:hover {
+      background: rgba(31, 74, 61, 0.11);
+    }
+    .rd-article-body[data-xray="true"] .rd-word[data-cet6="weak"] {
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-decoration-color: rgba(184, 93, 59, 0.68);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    .rd-article-body[data-xray="true"] .rd-word[data-cet6="mastered"] {
+      text-decoration: underline;
+      text-decoration-style: solid;
+      text-decoration-color: rgba(31, 74, 61, 0.34);
+      text-decoration-thickness: 1.25px;
+      text-underline-offset: 4px;
+    }
+
+    /* 4 Semantic Highlighter Marks */
+    .rd-hl {
+      border-radius: 4px;
+      padding: 1px 0;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .rd-hl:hover {
+      filter: brightness(0.95);
+    }
+    .rd-hl-green {
+      background: rgba(34, 124, 90, 0.18);
+      border-bottom: 1.5px solid rgba(31, 74, 61, 0.48);
+    }
+    .rd-hl-amber {
+      background: rgba(224, 168, 56, 0.24);
+      border-bottom: 1.5px solid rgba(176, 120, 26, 0.5);
+    }
+    .rd-hl-terracotta {
+      background: rgba(196, 98, 66, 0.19);
+      border-bottom: 1.5px solid rgba(174, 72, 42, 0.52);
+    }
+    .rd-hl-violet {
+      background: rgba(114, 96, 174, 0.18);
+      border-bottom: 1.5px solid rgba(92, 74, 152, 0.48);
+    }
+
+    /* Collapsible Right Structure Notes Drawer */
+    .rd-notes-drawer {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      border-radius: 18px;
+      background: rgba(252, 251, 248, 0.95);
+      border: 1px solid rgba(31, 74, 61, 0.12);
+      box-shadow: 0 14px 36px -22px rgba(27, 42, 36, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(12px);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rd-workspace[data-notes-open="true"] .rd-notes-drawer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    .rd-note-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(249, 247, 241, 0.72);
+      border: 1px solid rgba(31, 74, 61, 0.09);
+      border-left-width: 3px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .rd-note-card:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Floating Selection Pen Bar & Inline Word Lookup Popover */
+    .rd-float-bar {
+      position: fixed;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 9999px;
+      background: rgba(24, 35, 30, 0.95);
+      color: #FCFBF8;
+      box-shadow: 0 14px 36px -12px rgba(15, 25, 20, 0.45);
+      backdrop-filter: blur(12px);
+      animation: ejPageFade 0.14s ease;
+    }
+    .rd-float-pen {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: rgba(252, 251, 248, 0.92);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .rd-float-pen:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .rd-word-popover {
+      position: fixed;
+      z-index: 62;
+      width: 310px;
+      max-width: calc(100vw - 24px);
+      border-radius: 16px;
+      background: rgba(252, 251, 248, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(31, 74, 61, 0.16);
+      box-shadow: 0 20px 48px -18px rgba(20, 34, 28, 0.28);
+      padding: 15px 16px;
+      animation: ejPageFade 0.14s ease;
+    }
+
+    @media (max-width: 900px) {
+      .rd-shelf-shell {
+        padding: 20px 16px 24px;
+        border-radius: 18px;
+      }
+      .rd-shelf-grid {
+        grid-template-columns: 1fr;
+      }
+      .rd-workspace,
+      .rd-workspace[data-notes-open="true"] {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .rd-notes-drawer {
+        position: static;
+        max-height: none;
+        display: none;
+      }
+      .rd-workspace[data-notes-open="true"] .rd-notes-drawer {
+        display: block;
+      }
+      .rd-paper-sheet {
+        padding: 24px 18px 34px;
+        border-radius: 18px;
+      }
+      .rd-article-title {
+        font-size: 24px;
+      }
+      .rd-para-row {
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 6px;
+      }
+      .rd-subheading {
+        margin-left: 26px;
+      }
+      .rd-book-del {
+        opacity: 0.72;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .app-canvas,
       .nav-trigger,
@@ -3728,9 +4278,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </span>
       </button>
 
-      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 8;">
+      <button type="button" data-tab="reader" data-label="外刊精读" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 8;">
         <span class="nav-item-inner">
           <span class="nav-item-idx">09</span>
+          <span class="nav-item-copy">
+            <span class="nav-item-cn">外刊精读</span>
+            <span class="nav-item-en">EDITORIAL READER</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 9;">
+        <span class="nav-item-inner">
+          <span class="nav-item-idx">10</span>
           <span class="nav-item-copy">
             <span class="nav-item-cn">全词库与导出</span>
             <span class="nav-item-en">CORPUS &amp; ARCHIVE</span>
@@ -5917,6 +6477,204 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     </section>
 
+    <!-- TAB 9: EDITORIAL FOREIGN PRESS READER (Bookshelf + Smart Cleaner + 4-Color Semantic Pens + CET-6 X-Ray + Click-to-Lookup) -->
+    <section id="panel-reader" class="hidden space-y-4">
+
+      <!-- VIEW 1: EDITORIAL BOOKSHELF & SMART PASTE CLEANER -->
+      <div id="reader-view-shelf">
+        <div class="rd-shelf-shell">
+          <header class="rd-shelf-head">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2.5 flex-wrap">
+                <h2 class="rd-shelf-title">外刊精读 · 书架手记</h2>
+                <span id="rd-shelf-count" class="font-mono text-[11px] font-medium tracking-wider text-[#1F4A3D]/70 tabular-nums">02 篇</span>
+              </div>
+              <p class="rd-shelf-sub">一键洗净网页杂乱格式与图片，沉浸式精读：四色结构荧光笔标出观点与论据、单击单词查义朗读、六级词透视眼复现核心词。</p>
+            </div>
+            <div class="ej-header-controls">
+              <div class="ej-search-wrap">
+                <svg class="ej-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"></circle>
+                  <path d="M13.8 13.8L17.5 17.5"></path>
+                </svg>
+                <input id="rd-search" type="text" placeholder="搜索外刊标题、刊源或正文..." class="ej-search-input">
+              </div>
+              <button id="btn-rd-import-toggle" type="button" class="ej-add-btn">
+                <span>+ 导入外刊</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Shelf Filters (全部 / 书签 / 已读 / 主题) -->
+          <div id="rd-shelf-filters" class="flex items-center flex-wrap gap-1.5 mt-4"></div>
+
+          <!-- Collapsible Smart Paste Cleaner Importer -->
+          <div id="rd-import-box" class="hidden mt-4 p-5 rounded-2xl bg-[#FFFEFB]/96 backdrop-blur-md border border-[#1F4A3D]/14 space-y-3 card-reveal" style="box-shadow: 0 14px 36px -22px rgba(27, 42, 36, 0.16);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#1F4A3D]">导入外刊文章（自动清除图片、网页广告杂行与错乱格式）</span>
+              <button id="btn-rd-import-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input id="rd-imp-title" type="text" placeholder="文章标题（留空将自动从首行识别）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
+              <input id="rd-imp-source" type="text" placeholder="刊源（如：The Economist）" class="soft-input px-3.5 py-2 text-xs">
+              <select id="rd-imp-topic" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
+                <option value="科技与教育">主题：科技与教育</option>
+                <option value="社会与城市">主题：社会与城市</option>
+                <option value="经济与商业">主题：经济与商业</option>
+                <option value="环境与健康">主题：环境与健康</option>
+                <option value="文化与观点">主题：文化与观点</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                <label for="rd-imp-raw" class="text-[11px] font-medium text-[#1B2A24]/58">直接从外刊网页全选粘贴（支持带 HTML/图片的剪贴板，粘贴时自动剥离图片与广告）</label>
+                <button id="btn-rd-clean-preview" type="button" class="text-[11.5px] font-medium text-[#1F4A3D] hover:underline bg-transparent border-0 p-0 cursor-pointer">✦ 立即清洗预览排版</button>
+              </div>
+              <textarea id="rd-imp-raw" rows="7" placeholder="在这里粘贴外刊全文……&#10;&#10;支持直接粘贴 The Economist / The Guardian / Scientific American 等网页复制内容，系统会自动过滤图片占位、Subscribe/Share/Advertisement 等干扰行，整理成舒适的杂志精读段落。" class="soft-input w-full px-3.5 py-2.5 text-xs font-editorial leading-relaxed resize-y"></textarea>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <span id="rd-imp-msg" class="text-xs text-[#1B2A24]/55">粘贴后点击右侧按钮即可按杂志级版式精美重排</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-rd-save-only" type="button" class="conf-ctrl-btn">仅存书架</button>
+                <button id="btn-rd-save-open" type="button" class="conf-ctrl-primary">精美排版并开始精读 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Bookshelf Grid -->
+          <div id="rd-shelf-grid" class="rd-shelf-grid"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: FULL-WIDTH IMMERSIVE MAGAZINE READER + COLLAPSIBLE STRUCTURE NOTES DRAWER -->
+      <div id="reader-view-article" class="hidden space-y-3">
+        <!-- Reading Progress Bar -->
+        <div class="rd-progress-track" aria-hidden="true">
+          <div id="rd-progress-fill" class="rd-progress-fill"></div>
+        </div>
+
+        <!-- Sticky Reader Toolbar (Back + 4 Semantic Pens + X-Ray + Font + Bookmark + Notes Drawer) -->
+        <div class="rd-toolbar">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btn-rd-back-shelf" type="button" class="rd-tool-pill">
+              <span>← 书架</span>
+            </button>
+            <div class="rd-pen-group" role="group" aria-label="结构荧光笔颜色选择">
+              <button type="button" class="rd-pen-btn" data-rd-pen="green" data-active="true" title="深森绿笔：标记核心观点 / 主旨">
+                <span class="rd-pen-swatch" style="background:#1F6E52;"></span><span>观点</span>
+              </button>
+              <button type="button" class="rd-pen-btn" data-rd-pen="amber" data-active="false" title="暖琥珀笔：标记论据 / 数据 / 案例">
+                <span class="rd-pen-swatch" style="background:#C88D28;"></span><span>论据</span>
+              </button>
+              <button type="button" class="rd-pen-btn" data-rd-pen="terracotta" data-active="false" title="赤陶红笔：标记转折 / 反驳 / 态度词">
+                <span class="rd-pen-swatch" style="background:#B85D3B;"></span><span>转折</span>
+              </button>
+              <button type="button" class="rd-pen-btn" data-rd-pen="violet" data-active="false" title="雾蓝紫笔：标记地道表达 / 写作金句">
+                <span class="rd-pen-swatch" style="background:#6A58A8;"></span><span>表达</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btn-rd-font-dec" type="button" class="rd-tool-pill" title="缩小字号">A-</button>
+            <button id="btn-rd-font-inc" type="button" class="rd-tool-pill" title="增大字号">A+</button>
+            <button id="btn-rd-xray" type="button" class="rd-tool-pill" data-active="true" title="开启后自动标出文章中的六级核心词（虚线=未掌握，实线=已掌握）">
+              <span>✦ 六级词透视</span>
+            </button>
+            <button id="btn-rd-bookmark" type="button" class="rd-tool-pill" data-bookmark="false" title="夹入/取消书签">
+              <span>🔖 书签</span>
+            </button>
+            <button id="btn-rd-toggle-read" type="button" class="rd-tool-pill" data-active="false" title="标记本篇已读/在读">
+              <span>✓ 标记已读</span>
+            </button>
+            <button id="btn-rd-notes-toggle" type="button" class="rd-tool-pill" data-active="false" title="展开/收起右侧结构笔记栏">
+              <span>☰ 结构笔记 (<span id="rd-notes-badge">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reader + Collapsible Right Structure Notes Drawer -->
+        <div id="rd-workspace" class="rd-workspace" data-notes-open="false">
+          <article class="rd-paper-sheet">
+            <div class="rd-paper-inner">
+              <div class="rd-article-kicker">
+                <span id="rd-art-source">THE EDITORIAL DIGEST</span>
+                <span>·</span>
+                <span id="rd-art-topic">科技与教育</span>
+                <span id="rd-art-cet6-stat" class="ml-auto font-mono text-[10.5px] normal-case tracking-normal text-[#1F4A3D]/75"></span>
+              </div>
+              <h1 id="rd-art-title" class="rd-article-title"></h1>
+              <p id="rd-art-subtitle" class="rd-article-subtitle hidden"></p>
+              <div class="rd-article-meta">
+                <div id="rd-art-metrics" class="flex items-center gap-2.5 flex-wrap font-mono text-[11.5px]"></div>
+                <div class="text-[11.5px] text-[#1B2A24]/48">单击任意单词查义 · 拖选句子用荧光笔标注</div>
+              </div>
+
+              <!-- Rendered Paragraphs (with clickable words, X-Ray, and 4-color highlights) -->
+              <div id="rd-art-body" class="rd-article-body" data-xray="true"></div>
+            </div>
+          </article>
+
+          <!-- Collapsible Right Structure Notes Drawer -->
+          <aside id="rd-notes-drawer" class="rd-notes-drawer p-4 space-y-3" aria-label="外刊结构高亮笔记栏">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#1F4A3D]/10">
+              <div>
+                <h3 class="text-xs font-bold text-[#1F4A3D] tracking-wide">文章结构笔记</h3>
+                <p class="text-[11px] text-[#1B2A24]/48 mt-0.5">按荧光笔颜色自动整理行文脉络</p>
+              </div>
+              <button id="btn-rd-notes-close" type="button" class="text-xs text-[#1B2A24]/45 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer px-1.5 py-0.5">✕</button>
+            </div>
+            <div id="rd-notes-filter-bar" class="flex items-center flex-wrap gap-1"></div>
+            <div id="rd-notes-list" class="space-y-2.5"></div>
+          </aside>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- FLOATING SELECTION HIGHLIGHTER BAR (Outside #app-canvas so fixed positioning stays exact) -->
+  <div id="rd-sel-bar" class="hidden rd-float-bar" role="toolbar" aria-label="荧光笔标注工具条">
+    <button type="button" class="rd-float-pen" data-rd-apply-pen="green"><span class="rd-pen-swatch" style="background:#3AC28F;"></span>观点</button>
+    <button type="button" class="rd-float-pen" data-rd-apply-pen="amber"><span class="rd-pen-swatch" style="background:#F0BC4E;"></span>论据</button>
+    <button type="button" class="rd-float-pen" data-rd-apply-pen="terracotta"><span class="rd-pen-swatch" style="background:#E68462;"></span>转折</button>
+    <button type="button" class="rd-float-pen" data-rd-apply-pen="violet"><span class="rd-pen-swatch" style="background:#A695E6;"></span>表达</button>
+    <span class="w-px h-3.5 bg-white/15 mx-0.5"></span>
+    <button id="btn-rd-sel-note" type="button" class="rd-float-pen" title="用当前画笔标亮并写批注">✎ 批注</button>
+    <button id="btn-rd-sel-del" type="button" class="hidden rd-float-pen text-[#F29C7E]" title="清除这条高亮">✕ 擦除</button>
+  </div>
+
+  <!-- FLOATING INLINE WORD LOOKUP POPOVER (Click any word in Foreign Press Reader) -->
+  <div id="rd-word-popover" class="hidden rd-word-popover" role="dialog" aria-label="单词释义卡片">
+    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#1F4A3D]/10">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="rd-pop-word" class="font-editorial text-xl font-semibold text-[#16221D]"></span>
+          <span id="rd-pop-pos" class="font-editorial italic text-xs text-[#1B2A24]/55"></span>
+          <span id="rd-pop-cet6" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#1F4A3D]/10 text-[#1F4A3D]">★ 六级核心词</span>
+        </div>
+        <div id="rd-pop-ipa" class="font-mono text-[11px] text-[#1B2A24]/50 mt-0.5"></div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-rd-pop-speak" type="button" class="ej-icon-btn" title="朗读发音">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </button>
+        <button id="btn-rd-pop-close" type="button" class="ej-icon-btn" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="pt-2.5 space-y-2">
+      <p id="rd-pop-cn" class="text-[13.5px] font-medium text-[#18231E] leading-relaxed m-0"></p>
+      <p id="rd-pop-en" class="hidden text-[11.5px] text-[#1B2A24]/58 leading-relaxed m-0"></p>
+      <div id="rd-pop-ex-wrap" class="hidden p-2.5 rounded-lg bg-[#F7F5EE] border border-[#1F4A3D]/8 text-[12px] leading-relaxed">
+        <div id="rd-pop-ex" class="font-editorial text-[#1C2722]"></div>
+        <div id="rd-pop-ex-cn" class="text-[11px] text-[#1B2A24]/55 mt-0.5"></div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#1F4A3D]/8">
+        <span id="rd-pop-source-hint" class="text-[10.5px] text-[#1B2A24]/45">本地离线词库</span>
+        <button id="btn-rd-pop-save" type="button" class="text-[11.5px] font-semibold text-[#1F4A3D] hover:underline bg-transparent border-0 p-0 cursor-pointer">+ 加入闪卡复习</button>
+      </div>
+    </div>
   </div>
 
   <!-- BYOK AI SETTINGS MODAL (Stored in Dedicated Browser-Only LocalStorage Key, Never Exported) -->
@@ -7356,9 +8114,153 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return order.map(id => byId.get(id));
     }
 
+    const DEFAULT_READER_ARTICLES = [
+      {
+        id: "rd_ai_classrooms",
+        title: "The Quiet Revolution of AI in Modern Classrooms",
+        subtitle: "Artificial intelligence is reshaping how universities teach, but human judgment remains irreplaceable.",
+        source: "THE EDITORIAL DIGEST",
+        topic: "科技与教育",
+        date: "2026-12",
+        bookmarked: true,
+        read: false,
+        progress: 0,
+        blocks: [
+          { type: "p", text: "In lecture halls across the world, a subtle yet unprecedented transformation is underway. Rather than merely automating routine grading, generative artificial intelligence is beginning to serve as an attentive tutor capable of adapting explanations to each student's pace. Advocates argue that this shift could finally narrow persistent educational gaps that traditional classrooms have struggled for decades to overcome." },
+          { type: "p", text: "Early empirical evidence offers cautious encouragement. A recent survey of twelve universities found that students who used AI writing assistants to critique their argument structure revised their drafts twice as often and demonstrated measurable gains in analytical clarity. In introductory programming and language courses, instant feedback substantially lowered beginners' frustration and fostered sustained curiosity." },
+          { type: "h2", text: "The Hidden Cost of Effortless Answers" },
+          { type: "p", text: "Nevertheless, seasoned educators warn that frictionless convenience carries a subtle peril. When an algorithm supplies polished paragraphs in seconds, learners may bypass the productive struggle through which critical thinking actually matures. Over-reliance on automated tools can gradually erode independent reasoning, leaving graduates adept at prompting machines yet hesitant when confronted with ambiguous real-world dilemmas." },
+          { type: "p", text: "Consequently, the most forward-looking institutions are neither banning new tools nor embracing them uncritically. Instead, they are redesigning curricula to treat AI as a powerful complement rather than a substitute for human intellect. Oral defenses, collaborative fieldwork, and process-based portfolios are returning to the center of academic life—reminding students that enduring mastery still demands patience, reflection, and original thought." }
+        ],
+        highlights: [
+          {
+            id: "hl_seed_1",
+            paraIdx: 0,
+            start: 0,
+            end: 89,
+            color: "green",
+            text: "In lecture halls across the world, a subtle yet unprecedented transformation is underway.",
+            note: "开篇直接抛出现象与核心主旨"
+          },
+          {
+            id: "hl_seed_2",
+            paraIdx: 2,
+            start: 0,
+            end: 91,
+            color: "terracotta",
+            text: "Nevertheless, seasoned educators warn that frictionless convenience carries a subtle peril.",
+            note: "Nevertheless 强转折，引出反面隐忧（六级阅读高频出题处）"
+          }
+        ]
+      },
+      {
+        id: "rd_slow_cities",
+        title: "Why Smaller Cities Are Winning Back Young Professionals",
+        subtitle: "Rising living costs and digital connectivity are redrawing the map of urban ambition.",
+        source: "URBAN QUARTERLY",
+        topic: "社会与城市",
+        date: "2026-11",
+        bookmarked: false,
+        read: false,
+        progress: 0,
+        blocks: [
+          { type: "p", text: "For much of the past thirty years, upward mobility appeared synonymous with migrating to sprawling metropolises. Ambitious graduates willingly endured lengthy commutes and soaring rents in exchange for dense professional networks and cultural vitality. Yet a quiet reversal is now gathering momentum as a growing cohort of young workers looks beyond megacities toward mid-sized and county-level towns." },
+          { type: "p", text: "Two converging forces explain this demographic recalibration. First, high-speed rail networks and reliable remote collaboration platforms have dramatically reduced the penalty of geographical distance. Second, local governments have invested vigorously in public facilities, ecological parks, and cultural heritage preservation, transforming once-overlooked towns into livable communities that retain both heritage and modern convenience." },
+          { type: "h2", text: "Redefining Prosperity Beyond Scale" },
+          { type: "p", text: "However, attracting talent is far easier than retaining it over the long run. Economists caution that superficial real-estate expansion alone rarely generates sustainable appeal. Without diversified local industries, transparent governance, and genuine career pathways, newcomers may eventually retreat to larger economic hubs in search of advancement." },
+          { type: "p", text: "Even so, the emerging equilibrium between urban scale and human well-being represents a promising chapter in contemporary development. By prioritizing affordable housing, community belonging, and meaningful employment, smaller cities are demonstrating that a prosperous life need not be measured solely by the height of its skyline." }
+        ],
+        highlights: []
+      }
+    ];
+
+    function cloneDefaultReaderArticles() {
+      return DEFAULT_READER_ARTICLES.map(a => ({
+        ...a,
+        blocks: (a.blocks || []).map(b => ({ ...b })),
+        highlights: (a.highlights || []).map(h => ({ ...h }))
+      }));
+    }
+
+    function sanitizeReaderArticles(rawList) {
+      if (!Array.isArray(rawList)) return null;
+      const seen = new Set();
+      return rawList
+        .filter(a => a && typeof a === "object")
+        .map((a, idx) => {
+          const id = String(a.id || `rd_${Date.now()}_${idx}`);
+          if (seen.has(id)) return null;
+          seen.add(id);
+          const blocks = (Array.isArray(a.blocks) ? a.blocks : [])
+            .filter(b => b && typeof b === "object" && String(b.text || "").trim())
+            .map(b => ({
+              type: b.type === "h2" ? "h2" : "p",
+              text: String(b.text).trim()
+            }));
+          if (!blocks.length) return null;
+          const highlights = (Array.isArray(a.highlights) ? a.highlights : [])
+            .filter(h => h && typeof h === "object" && Number.isFinite(Number(h.paraIdx)) && Number(h.end) > Number(h.start))
+            .map((h, hIdx) => ({
+              id: String(h.id || `hl_${Date.now()}_${hIdx}`),
+              paraIdx: Math.max(0, Number(h.paraIdx)),
+              start: Math.max(0, Number(h.start)),
+              end: Math.max(0, Number(h.end)),
+              color: ["green", "amber", "terracotta", "violet"].includes(h.color) ? h.color : "green",
+              text: String(h.text || ""),
+              note: String(h.note || "")
+            }));
+          return {
+            id,
+            title: String(a.title || blocks[0].text.slice(0, 48)).trim(),
+            subtitle: String(a.subtitle || "").trim(),
+            source: String(a.source || "EDITORIAL IMPORT").trim() || "EDITORIAL IMPORT",
+            topic: String(a.topic || "文化与观点").trim() || "文化与观点",
+            date: String(a.date || getTodayKey().slice(0, 7)),
+            bookmarked: !!a.bookmarked,
+            read: !!a.read,
+            progress: Math.max(0, Math.min(100, Number(a.progress) || 0)),
+            blocks,
+            highlights
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function mergeReaderArticles(listA, listB) {
+      if (listA === null && listB === null) return null;
+      if (listA !== null && listB === null) return listA;
+      if (listA === null && listB !== null) return listB;
+      const byId = new Map();
+      const order = [];
+      [...listA, ...listB].forEach(a => {
+        if (!byId.has(a.id)) {
+          byId.set(a.id, {
+            ...a,
+            blocks: a.blocks.map(b => ({ ...b })),
+            highlights: a.highlights.map(h => ({ ...h }))
+          });
+          order.push(a.id);
+        } else {
+          const ex = byId.get(a.id);
+          ex.bookmarked = ex.bookmarked || a.bookmarked;
+          ex.read = ex.read || a.read;
+          ex.progress = Math.max(ex.progress || 0, a.progress || 0);
+          const seenHl = new Set(ex.highlights.map(h => `${h.paraIdx}:${h.start}:${h.end}`));
+          a.highlights.forEach(h => {
+            const key = `${h.paraIdx}:${h.start}:${h.end}`;
+            if (!seenHl.has(key)) {
+              seenHl.add(key);
+              ex.highlights.push({ ...h });
+            }
+          });
+        }
+      });
+      return order.map(id => byId.get(id));
+    }
+
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, transPassages: null, dismissedTransIds: [], essayPassages: null, streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, transPassages: null, dismissedTransIds: [], essayPassages: null, readerArticles: null, dismissedReaderIds: [], streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
@@ -7369,6 +8271,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         transPassages: sanitizeTransPassages(raw.transPassages),
         dismissedTransIds: Array.isArray(raw.dismissedTransIds) ? Array.from(new Set(raw.dismissedTransIds.map(String))) : [],
         essayPassages: sanitizeEssayPassages(raw.essayPassages),
+        readerArticles: sanitizeReaderArticles(raw.readerArticles),
+        dismissedReaderIds: Array.isArray(raw.dismissedReaderIds) ? Array.from(new Set(raw.dismissedReaderIds.map(String))) : [],
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
         dailyLog: (raw.dailyLog && typeof raw.dailyLog === "object") ? raw.dailyLog : {},
@@ -7432,6 +8336,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const transPassages = mergeTransPassages(a.transPassages, b.transPassages);
       const dismissedTransIds = Array.from(new Set([...(a.dismissedTransIds || []), ...(b.dismissedTransIds || [])]));
       const essayPassages = mergeEssayPassages(a.essayPassages, b.essayPassages);
+      const readerArticles = mergeReaderArticles(a.readerArticles, b.readerArticles);
+      const dismissedReaderIds = Array.from(new Set([...(a.dismissedReaderIds || []), ...(b.dismissedReaderIds || [])]));
 
       // Merge daily check-in logs (union masteredIds per day)
       const dailyLog = {};
@@ -7472,6 +8378,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         transPassages,
         dismissedTransIds,
         essayPassages,
+        readerArticles,
+        dismissedReaderIds,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
         dailyLog,
@@ -7518,6 +8426,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
       if (!Array.isArray(state.essayPassages)) {
         state.essayPassages = cloneDefaultEssayPassages();
+      }
+      if (!Array.isArray(state.readerArticles)) {
+        state.readerArticles = cloneDefaultReaderArticles();
+      } else {
+        const existingRd = new Set(state.readerArticles.map(a => a.id));
+        const dismissedRd = new Set(state.dismissedReaderIds || []);
+        const missingRd = cloneDefaultReaderArticles().filter(da => !existingRd.has(da.id) && !dismissedRd.has(da.id));
+        if (missingRd.length) {
+          state.readerArticles = [...missingRd, ...state.readerArticles];
+        }
       }
       return state;
     }
@@ -9416,7 +10334,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneTriggerLabel) cloneTriggerLabel.textContent = "闪卡精研";
       const cloneDrawer = clone.querySelector("#nav-drawer");
       if (cloneDrawer) cloneDrawer.setAttribute("aria-hidden", "true");
-      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace"].forEach(sel => {
+      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#rd-sel-bar", "#rd-word-popover", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace", "#rd-import-box", "#reader-view-article"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -9426,6 +10344,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneTsLib) cloneTsLib.classList.remove("hidden");
       const cloneEssayLib = clone.querySelector("#essay-view-library");
       if (cloneEssayLib) cloneEssayLib.classList.remove("hidden");
+      const cloneRdShelf = clone.querySelector("#reader-view-shelf");
+      if (cloneRdShelf) cloneRdShelf.classList.remove("hidden");
       const revWrap = clone.querySelector("#fc-reveal-wrap");
       if (revWrap) revWrap.classList.remove("hidden");
 
@@ -9468,6 +10388,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       transverbs: "翻译高频动词",
       transsent: "段落逐句翻译",
       essay: "作文回译默写",
+      reader: "外刊精读",
       corpus: "全词库与导出"
     };
     const navTriggerBtn = document.getElementById("nav-trigger");
@@ -9534,6 +10455,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const retBtn = document.getElementById("btn-return-from-study");
         if (retBtn) retBtn.classList.add("hidden");
       }
+      if (typeof closeReaderPopovers === "function") closeReaderPopovers();
       activeTab = tab;
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.dataset.active = String(btn.dataset.tab === tab);
@@ -9541,7 +10463,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (navTriggerLabelEl && TAB_LABELS[tab]) {
         navTriggerLabelEl.textContent = TAB_LABELS[tab];
       }
-      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "transsent", "essay", "corpus"].forEach(t => {
+      ["flashcard", "cloze", "dictation", "upgrade", "confusable", "transverbs", "transsent", "essay", "reader", "corpus"].forEach(t => {
         document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
       });
       // Refresh scope pills, unit counters, and progress bar for the active round (Flashcard vs Dictation)
@@ -9565,6 +10487,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (tab === "transverbs") renderTransVerbsBoard();
       if (tab === "transsent") renderTransSentBoard();
       if (tab === "essay") renderEssayBoard();
+      if (tab === "reader") renderReaderBoard();
       if (tab === "corpus") renderCorpusList();
     }
 
@@ -15180,6 +16103,1068 @@ Check your Browserslist config to be sure that your targets are set up correctly
       } else if (cardRevealed && ["1", "2", "3", "4"].includes(e.key)) {
         rateFlashcard(Number(e.key));
       }
+    });
+
+    // =========================================================================
+    // EDITORIAL FOREIGN PRESS READER CONTROLLER (Bookshelf + Smart Cleaner + 4-Color Pens + X-Ray + Click Lookup)
+    // =========================================================================
+    const RD_DICT_CACHE_KEY = "cet6_550_reader_dict_v1";
+    const RD_PENS = {
+      green:      { key: "green",      label: "抛出观点", short: "观点", hex: "#1F6E52", border: "#1F4A3D" },
+      amber:      { key: "amber",      label: "论据支撑", short: "论据", hex: "#C88D28", border: "#B87A1E" },
+      terracotta: { key: "terracotta", label: "转折态度", short: "转折", hex: "#B85D3B", border: "#A84A28" },
+      violet:     { key: "violet",     label: "惊艳表达", short: "表达", hex: "#6A58A8", border: "#5C4A98" }
+    };
+
+    let rdViewMode = "shelf"; // "shelf" | "article"
+    let rdActiveId = null;
+    let rdShelfFilter = "全部";
+    let rdActivePen = "green";
+    let rdXrayEnabled = true;
+    let rdFontSize = 18.5;
+    let rdNotesOpen = false;
+    let rdNotesFilter = "all";
+    let rdPendingRanges = []; // [{ paraIdx, start, end, text }]
+    let rdEditingHlId = null;
+    let rdActivePopWord = "";
+    let rdActivePopInfo = null;
+    let rdActivePopHlId = null;
+    let rdScrollSaveTimer = null;
+
+    function ensureReaderArticles() {
+      if (!Array.isArray(appState.readerArticles)) {
+        appState.readerArticles = cloneDefaultReaderArticles();
+      }
+      return appState.readerArticles;
+    }
+
+    function getActiveReaderArticle() {
+      return ensureReaderArticles().find(a => a.id === rdActiveId) || null;
+    }
+
+    function loadRdDictCache() {
+      try {
+        const raw = localStorage.getItem(RD_DICT_CACHE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRdDictCache(cache) {
+      try {
+        const keys = Object.keys(cache);
+        if (keys.length > 600) {
+          keys.slice(0, keys.length - 600).forEach(k => delete cache[k]);
+        }
+        localStorage.setItem(RD_DICT_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    function closeReaderPopovers() {
+      const selBar = document.getElementById("rd-sel-bar");
+      const pop = document.getElementById("rd-word-popover");
+      if (selBar) selBar.classList.add("hidden");
+      if (pop) pop.classList.add("hidden");
+      rdPendingRanges = [];
+      rdEditingHlId = null;
+    }
+
+    // Smart Paste Cleaner: strips HTML images/ads/clutter and builds crisp magazine blocks
+    function extractCleanTextFromHtml(html) {
+      try {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        doc.querySelectorAll("script, style, noscript, img, picture, figure, figcaption, svg, iframe, nav, aside, button, footer, form, header, .ad, [role='banner'], [role='navigation']").forEach(el => el.remove());
+        const out = [];
+        const nodes = doc.body.querySelectorAll("h1, h2, h3, h4, p, blockquote, li");
+        if (nodes.length >= 2) {
+          nodes.forEach(n => {
+            const t = (n.textContent || "").replace(/\s+/g, " ").trim();
+            if (!t) return;
+            if (/^H[1-4]$/.test(n.tagName)) out.push("## " + t);
+            else out.push(t);
+          });
+          return out.join("\n\n");
+        }
+        return (doc.body.innerText || doc.body.textContent || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function cleanImportedArticle(rawText, manualTitle = "") {
+      const noiseRe = /^(subscribe|sign up|log in|register|advertisement|sponsored|read more|more from|related|share|follow us|copy link|gift this article|listen to this story|reuse this content|photo(?:graph)?\s*(?:by|:)|image(?:s)?\s*(?:credit|:)|illustration\s*:|getty images|reuters|ap photo|copyright|©|all rights reserved|newsletter|download the app|back to top|comments?\s*\(?\d*\)?)\b/i;
+      const lines = String(rawText || "")
+        .replace(/\r\n/g, "\n")
+        .replace(/\u00A0/g, " ")
+        .replace(/[ \t]+/g, " ")
+        .split("\n");
+
+      // Group lines into logical paragraphs while dropping junk lines
+      const chunks = [];
+      let buf = [];
+      const flushBuf = () => {
+        if (!buf.length) return;
+        const joined = buf.join(" ").replace(/\s+/g, " ").trim();
+        if (joined) chunks.push(joined);
+        buf = [];
+      };
+
+      lines.forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) {
+          flushBuf();
+          return;
+        }
+        if (/^https?:\/\/\S+$/i.test(line)) return;
+        if (/\.(jpg|jpeg|png|gif|webp|svg)$/i.test(line) && line.length < 120) return;
+        if (noiseRe.test(line) && line.length < 110) return;
+        if (/^\[?(image|photo|figure|video|audio|chart|table)\s*\d*\]?$/i.test(line)) return;
+        if (/^[\-_=*•·]{3,}$/.test(line)) return;
+
+        if (line.startsWith("## ")) {
+          flushBuf();
+          chunks.push(line);
+          return;
+        }
+        // If line looks like an independent paragraph (or previous line ended with sentence punctuation)
+        if (buf.length && /[.!?"”’。！？]$/.test(buf[buf.length - 1]) && buf.join(" ").length > 120) {
+          flushBuf();
+        }
+        buf.push(line);
+      });
+      flushBuf();
+
+      let title = String(manualTitle || "").trim();
+      let subtitle = "";
+      const blocks = [];
+
+      chunks.forEach((c, idx) => {
+        const isExplicitHeading = c.startsWith("## ");
+        const clean = isExplicitHeading ? c.slice(3).trim() : c;
+        if (!clean) return;
+
+        if (!title && idx === 0 && clean.length <= 120 && !/[.!?]\s+[A-Z]/.test(clean)) {
+          title = clean;
+          return;
+        }
+        if (title && !subtitle && blocks.length === 0 && idx <= 1 && clean.length <= 155 && !isExplicitHeading && chunks.length >= 3) {
+          subtitle = clean;
+          return;
+        }
+        const looksLikeSubhead = isExplicitHeading || (blocks.length > 0 && clean.length <= 72 && !/[.!?,;]$/.test(clean) && /^[A-Z0-9“"‘']/.test(clean));
+        blocks.push({ type: looksLikeSubhead ? "h2" : "p", text: clean });
+      });
+
+      if (!blocks.length && title) {
+        blocks.push({ type: "p", text: title });
+      }
+      return {
+        title: title || (blocks[0] ? blocks[0].text.slice(0, 56) : "Untitled Editorial"),
+        subtitle,
+        blocks
+      };
+    }
+
+    function getArticleWordStats(article) {
+      const text = (article.blocks || []).map(b => b.text).join(" ");
+      const words = countEnglishWords(text);
+      const mins = Math.max(1, Math.round(words / 180));
+      return { words, mins };
+    }
+
+    function lookupCet6CorpusMatch(rawWord) {
+      const low = String(rawWord || "").toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, "");
+      if (!low || low.length < 3) return null;
+      if (OFFLINE_WORD_INDEX.byWord.has(low)) return OFFLINE_WORD_INDEX.byWord.get(low);
+      const cands = [];
+      if (low.endsWith("ies") && low.length > 4) cands.push(low.slice(0, -3) + "y");
+      if (low.endsWith("es") && low.length > 3) cands.push(low.slice(0, -2), low.slice(0, -1));
+      if (low.endsWith("s") && low.length > 3) cands.push(low.slice(0, -1));
+      if (low.endsWith("ied") && low.length > 4) cands.push(low.slice(0, -3) + "y");
+      if (low.endsWith("ed") && low.length > 3) cands.push(low.slice(0, -2), low.slice(0, -1));
+      if (low.endsWith("ing") && low.length > 5) cands.push(low.slice(0, -3), low.slice(0, -3) + "e");
+      if (low.endsWith("ly") && low.length > 4) cands.push(low.slice(0, -2));
+      for (const c of cands) {
+        if (OFFLINE_WORD_INDEX.byWord.has(c)) return OFFLINE_WORD_INDEX.byWord.get(c);
+      }
+      return null;
+    }
+
+    function renderReaderShelf() {
+      const articles = ensureReaderArticles();
+      const countEl = document.getElementById("rd-shelf-count");
+      if (countEl) countEl.textContent = `${String(articles.length).padStart(2, "0")} 篇`;
+
+      const filterBar = document.getElementById("rd-shelf-filters");
+      if (filterBar) {
+        const topics = Array.from(new Set(articles.map(a => a.topic).filter(Boolean)));
+        const filters = ["全部", "🔖 书签", "✓ 已读", ...topics];
+        if (!filters.includes(rdShelfFilter)) rdShelfFilter = "全部";
+        filterBar.innerHTML = filters.map(f => {
+          let cnt = articles.length;
+          if (f === "🔖 书签") cnt = articles.filter(a => a.bookmarked).length;
+          else if (f === "✓ 已读") cnt = articles.filter(a => a.read).length;
+          else if (f !== "全部") cnt = articles.filter(a => a.topic === f).length;
+          return `
+            <button type="button" class="essay-filter-chip" data-rd-filter="${escapeHtml(f)}" data-active="${rdShelfFilter === f}">
+              ${escapeHtml(f)} <span class="opacity-65 ml-0.5 font-mono text-[10.5px]">${cnt}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      const query = (document.getElementById("rd-search").value || "").trim().toLowerCase();
+      const filtered = articles.filter(a => {
+        if (rdShelfFilter === "🔖 书签" && !a.bookmarked) return false;
+        else if (rdShelfFilter === "✓ 已读" && !a.read) return false;
+        else if (rdShelfFilter !== "全部" && rdShelfFilter !== "🔖 书签" && rdShelfFilter !== "✓ 已读" && a.topic !== rdShelfFilter) return false;
+        if (!query) return true;
+        return (
+          a.title.toLowerCase().includes(query) ||
+          a.source.toLowerCase().includes(query) ||
+          a.topic.toLowerCase().includes(query) ||
+          a.blocks.some(b => b.text.toLowerCase().includes(query))
+        );
+      });
+
+      const grid = document.getElementById("rd-shelf-grid");
+      if (!grid) return;
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full py-14 text-center rounded-2xl border border-dashed border-[#1F4A3D]/20 bg-white/50">
+            <p class="font-editorial text-lg text-[#1B2A24]/65 mb-1.5">${query ? `书架中没有匹配「${escapeHtml(query)}」的外刊` : "当前分类下暂无外刊"}</p>
+            <p class="text-xs text-[#1B2A24]/45">点击右上角「+ 导入外刊」，直接粘贴任意英文外刊文章即可一键精美排版</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const { words, mins } = getArticleWordStats(a);
+        const firstPara = (a.blocks.find(b => b.type === "p") || a.blocks[0] || { text: "" }).text;
+        const hlCount = (a.highlights || []).length;
+        return `
+          <article class="rd-book-card" role="button" tabindex="0" data-rd-open="${escapeHtml(a.id)}" data-bookmarked="${!!a.bookmarked}">
+            <span class="rd-book-ribbon" title="已夹书签" aria-hidden="true"></span>
+            <div class="rd-book-meta">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="rd-book-source truncate">${escapeHtml(a.source)}</span>
+                <span class="essay-tag-pill shrink-0">${escapeHtml(a.topic)}</span>
+                ${a.read ? `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#1F4A3D]/10 text-[#1F4A3D]">✓ 已读</span>` : ""}
+              </div>
+              <button type="button" class="rd-book-del" data-rd-del="${escapeHtml(a.id)}" title="从书架删除">删除</button>
+            </div>
+            <h3 class="rd-book-title">${escapeHtml(a.title)}</h3>
+            <p class="rd-book-excerpt">${escapeHtml(a.subtitle || firstPara)}</p>
+            <div class="rd-book-foot">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span>${words} 词 · 约 ${mins} 分钟</span>
+                <span class="opacity-35">·</span>
+                <span>${hlCount} 处标注</span>
+                ${a.progress > 5 && !a.read ? `<span class="text-[#1F4A3D] font-medium">已读 ${a.progress}%</span>` : ""}
+              </div>
+              <span class="text-[#1F4A3D] font-semibold">进入精读 →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Character-offset renderer: guarantees 1-to-1 text alignment between DOM and paraText while rendering both highlights and clickable X-Ray words
+    function renderReaderParagraphHtml(paraText, paraIdx, paraHighlights, cet6Tracker) {
+      const L = paraText.length;
+      const hlAt = new Array(L).fill(null);
+      paraHighlights.forEach(hl => {
+        const s = Math.max(0, Math.min(L, hl.start));
+        const e = Math.max(s, Math.min(L, hl.end));
+        for (let i = s; i < e; i++) hlAt[i] = hl;
+      });
+
+      const wordSpans = [];
+      const wordRe = /[A-Za-z]+(?:[-'][A-Za-z]+)*/g;
+      let m;
+      while ((m = wordRe.exec(paraText)) !== null) {
+        const rawW = m[0];
+        const corpusMatch = lookupCet6CorpusMatch(rawW);
+        let cet6Status = "";
+        if (corpusMatch) {
+          cet6Tracker.add(corpusMatch.id);
+          const prog = appState.progress[corpusMatch.id];
+          cet6Status = (prog && prog.level >= 2) ? "mastered" : "weak";
+        }
+        wordSpans.push({ start: m.index, end: m.index + rawW.length, raw: rawW, cet6: cet6Status });
+      }
+
+      // Build contiguous highlight segments first, then render clickable words inside each segment
+      let out = "";
+      let pos = 0;
+      let wPtr = 0;
+
+      const renderTextSliceWithWords = (segStart, segEnd) => {
+        let html = "";
+        let cur = segStart;
+        while (wPtr < wordSpans.length && wordSpans[wPtr].end <= segStart) wPtr++;
+        let k = wPtr;
+        while (k < wordSpans.length && wordSpans[k].start < segEnd) {
+          const ws = wordSpans[k];
+          const s = Math.max(segStart, ws.start);
+          const e = Math.min(segEnd, ws.end);
+          if (s > cur) html += escapeHtml(paraText.slice(cur, s));
+          const cetAttr = ws.cet6 ? ` data-cet6="${ws.cet6}"` : "";
+          html += `<span class="rd-word" data-w="${escapeHtml(ws.raw)}"${cetAttr}>${escapeHtml(paraText.slice(s, e))}</span>`;
+          cur = e;
+          k++;
+        }
+        if (cur < segEnd) html += escapeHtml(paraText.slice(cur, segEnd));
+        return html;
+      };
+
+      while (pos < L) {
+        const curHl = hlAt[pos];
+        let end = pos + 1;
+        while (end < L && hlAt[end] === curHl) end++;
+        const inner = renderTextSliceWithWords(pos, end);
+        if (curHl) {
+          const noteAttr = curHl.note ? ` title="${escapeHtml(RD_PENS[curHl.color].label + "：" + curHl.note)}"` : ` title="${escapeHtml(RD_PENS[curHl.color].label)}"`;
+          out += `<mark class="rd-hl rd-hl-${curHl.color}" data-hl-id="${escapeHtml(curHl.id)}"${noteAttr}>${inner}</mark>`;
+        } else {
+          out += inner;
+        }
+        pos = end;
+      }
+      return out;
+    }
+
+    function renderReaderNotesDrawer(article) {
+      const hls = (article.highlights || []).slice().sort((a, b) => a.paraIdx - b.paraIdx || a.start - b.start);
+      const badgeEl = document.getElementById("rd-notes-badge");
+      if (badgeEl) badgeEl.textContent = String(hls.length);
+
+      const filterBar = document.getElementById("rd-notes-filter-bar");
+      if (filterBar) {
+        const opts = [
+          { key: "all", label: `全部 ${hls.length}` },
+          ...Object.values(RD_PENS).map(pen => ({
+            key: pen.key,
+            label: `${pen.short} ${hls.filter(h => h.color === pen.key).length}`,
+            hex: pen.hex
+          }))
+        ];
+        filterBar.innerHTML = opts.map(o => `
+          <button type="button" class="essay-filter-chip" style="padding: 3px 8px; font-size: 11px;" data-rd-note-filter="${o.key}" data-active="${rdNotesFilter === o.key}">
+            ${o.hex ? `<span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${o.hex};"></span>` : ""}${escapeHtml(o.label)}
+          </button>
+        `).join("");
+      }
+
+      const listEl = document.getElementById("rd-notes-list");
+      if (!listEl) return;
+      const shown = rdNotesFilter === "all" ? hls : hls.filter(h => h.color === rdNotesFilter);
+      if (!shown.length) {
+        listEl.innerHTML = `
+          <div class="py-10 text-center text-xs text-[#1B2A24]/45 leading-relaxed">
+            ${hls.length ? "当前笔色下暂无高亮标注" : "在正文中拖选任意句子，<br>即可用四色荧光笔整理文章逻辑脉络。"}
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = shown.map(h => {
+        const pen = RD_PENS[h.color] || RD_PENS.green;
+        return `
+          <div class="rd-note-card" style="border-left-color: ${pen.hex};" data-rd-jump-para="${h.paraIdx}" data-rd-note-id="${escapeHtml(h.id)}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10.5px] font-semibold" style="color:${pen.border};">${pen.label} · ¶${String(h.paraIdx + 1).padStart(2, "0")}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="text-[10.5px] text-[#1B2A24]/45 hover:text-[#1F4A3D] bg-transparent border-0 p-0 cursor-pointer" data-rd-edit-note="${escapeHtml(h.id)}">批注</button>
+                <button type="button" class="text-[10.5px] text-[#1B2A24]/45 hover:text-[#B85D3B] bg-transparent border-0 p-0 cursor-pointer" data-rd-del-hl="${escapeHtml(h.id)}">删</button>
+              </div>
+            </div>
+            <p class="font-editorial text-[13px] leading-snug text-[#18231E] m-0">${escapeHtml(h.text)}</p>
+            ${h.note ? `<p class="text-[11.5px] text-[#1B2A24]/65 mt-1.5 pt-1.5 border-t border-[#1F4A3D]/8 m-0">✎ ${escapeHtml(h.note)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReaderArticle() {
+      const article = getActiveReaderArticle();
+      if (!article) {
+        openReaderShelfView();
+        return;
+      }
+      rdViewMode = "article";
+      document.getElementById("reader-view-shelf").classList.add("hidden");
+      document.getElementById("reader-view-article").classList.remove("hidden");
+
+      document.getElementById("rd-art-source").textContent = article.source || "EDITORIAL";
+      document.getElementById("rd-art-topic").textContent = article.topic || "外刊精读";
+      document.getElementById("rd-art-title").textContent = article.title;
+      const subEl = document.getElementById("rd-art-subtitle");
+      if (article.subtitle) {
+        subEl.textContent = article.subtitle;
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.classList.add("hidden");
+      }
+
+      const { words, mins } = getArticleWordStats(article);
+      document.getElementById("rd-art-metrics").innerHTML = `
+        <span>${words} 词</span>
+        <span class="opacity-35">·</span>
+        <span>约 ${mins} 分钟精读</span>
+        <span class="opacity-35">·</span>
+        <span>${article.date || ""}</span>
+      `;
+
+      // Sync toolbar states
+      document.querySelectorAll(".rd-pen-btn[data-rd-pen]").forEach(b => {
+        b.dataset.active = String(b.dataset.rdPen === rdActivePen);
+      });
+      document.getElementById("btn-rd-xray").dataset.active = String(rdXrayEnabled);
+      const bmBtn = document.getElementById("btn-rd-bookmark");
+      bmBtn.dataset.bookmark = String(!!article.bookmarked);
+      bmBtn.innerHTML = `<span>${article.bookmarked ? "🔖 已夹书签" : "🔖 书签"}</span>`;
+      const rdBtn = document.getElementById("btn-rd-toggle-read");
+      rdBtn.dataset.active = String(!!article.read);
+      rdBtn.innerHTML = `<span>${article.read ? "✓ 已精读" : "✓ 标记已读"}</span>`;
+      document.getElementById("btn-rd-notes-toggle").dataset.active = String(rdNotesOpen);
+      document.getElementById("rd-workspace").dataset.notesOpen = String(rdNotesOpen);
+
+      const bodyEl = document.getElementById("rd-art-body");
+      bodyEl.dataset.xray = String(rdXrayEnabled);
+      bodyEl.style.setProperty("--rd-font-size", `${rdFontSize}px`);
+
+      const cet6Tracker = new Set();
+      let paraCounter = 0;
+      bodyEl.innerHTML = article.blocks.map(block => {
+        if (block.type === "h2") {
+          return `<h2 class="rd-subheading">${escapeHtml(block.text)}</h2>`;
+        }
+        const pIdx = paraCounter++;
+        const pHls = (article.highlights || []).filter(h => h.paraIdx === pIdx);
+        const innerHtml = renderReaderParagraphHtml(block.text, pIdx, pHls, cet6Tracker);
+        const isDropCap = pIdx === 0 && /^[A-Za-z]/.test(block.text) && block.text.length > 60;
+        return `
+          <div class="rd-para-row" data-para-row="${pIdx}" data-dropcap="${isDropCap}">
+            <span class="rd-para-num">¶${String(pIdx + 1).padStart(2, "0")}</span>
+            <p class="rd-para-text" data-para-idx="${pIdx}">${innerHtml}</p>
+          </div>
+        `;
+      }).join("");
+
+      const statEl = document.getElementById("rd-art-cet6-stat");
+      if (statEl) {
+        statEl.textContent = cet6Tracker.size ? `含 ${cet6Tracker.size} 个六级核心词` : "";
+      }
+
+      renderReaderNotesDrawer(article);
+      updateReaderScrollProgress();
+    }
+
+    function openReaderArticle(id) {
+      const found = ensureReaderArticles().find(a => a.id === id);
+      if (!found) return;
+      closeReaderPopovers();
+      rdActiveId = found.id;
+      rdNotesFilter = "all";
+      renderReaderArticle();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openReaderShelfView() {
+      stopSpeech();
+      closeReaderPopovers();
+      rdViewMode = "shelf";
+      document.getElementById("reader-view-article").classList.add("hidden");
+      document.getElementById("reader-view-shelf").classList.remove("hidden");
+      renderReaderShelf();
+    }
+
+    function renderReaderBoard() {
+      if (rdViewMode === "article" && getActiveReaderArticle()) {
+        renderReaderArticle();
+      } else {
+        openReaderShelfView();
+      }
+    }
+
+    function updateReaderScrollProgress() {
+      if (activeTab !== "reader" || rdViewMode !== "article") return;
+      const article = getActiveReaderArticle();
+      const fillEl = document.getElementById("rd-progress-fill");
+      if (!article || !fillEl) return;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, Math.round((window.scrollY / docH) * 100)));
+      fillEl.style.width = `${pct}%`;
+      if (pct > (article.progress || 0)) {
+        article.progress = pct;
+        if (rdScrollSaveTimer) clearTimeout(rdScrollSaveTimer);
+        rdScrollSaveTimer = setTimeout(() => { saveState(); }, 600);
+      }
+    }
+
+    function getOffsetInContainer(container, node, offset) {
+      const pre = document.createRange();
+      pre.selectNodeContents(container);
+      pre.setEnd(node, offset);
+      return pre.toString().length;
+    }
+
+    function extractSelectionRanges() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return [];
+      const range = sel.getRangeAt(0);
+      const bodyEl = document.getElementById("rd-art-body");
+      if (!bodyEl || !bodyEl.contains(range.commonAncestorContainer)) return [];
+
+      const paras = Array.from(bodyEl.querySelectorAll(".rd-para-text[data-para-idx]"));
+      const results = [];
+      paras.forEach(pEl => {
+        if (!range.intersectsNode(pEl)) return;
+        const pIdx = Number(pEl.dataset.paraIdx);
+        const fullText = pEl.textContent || "";
+        let start = 0;
+        let end = fullText.length;
+        if (pEl.contains(range.startContainer)) {
+          start = getOffsetInContainer(pEl, range.startContainer, range.startOffset);
+        }
+        if (pEl.contains(range.endContainer)) {
+          end = getOffsetInContainer(pEl, range.endContainer, range.endOffset);
+        }
+        if (end > start) {
+          const text = fullText.slice(start, end).trim();
+          if (text) results.push({ paraIdx: pIdx, start, end, text });
+        }
+      });
+      return results;
+    }
+
+    function positionFloatingEl(el, anchorRect, preferAbove = true) {
+      el.classList.remove("hidden");
+      const w = el.offsetWidth || 300;
+      const h = el.offsetHeight || 44;
+      let left = anchorRect.left + anchorRect.width / 2 - w / 2;
+      left = Math.max(12, Math.min(window.innerWidth - w - 12, left));
+      let top = preferAbove ? (anchorRect.top - h - 10) : (anchorRect.bottom + 10);
+      if (preferAbove && top < 12) top = anchorRect.bottom + 10;
+      if (!preferAbove && top + h > window.innerHeight - 12) top = Math.max(12, anchorRect.top - h - 10);
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(top)}px`;
+    }
+
+    function applyHighlightRanges(color, withNote = false) {
+      const article = getActiveReaderArticle();
+      if (!article) return;
+
+      if (rdEditingHlId) {
+        const existing = (article.highlights || []).find(h => h.id === rdEditingHlId);
+        if (existing) {
+          existing.color = color;
+          if (withNote) {
+            const nextNote = prompt("编辑这条标注的笔记：", existing.note || "");
+            if (nextNote !== null) existing.note = nextNote.trim();
+          }
+          saveState();
+          closeReaderPopovers();
+          renderReaderArticle();
+        }
+        return;
+      }
+
+      if (!rdPendingRanges.length) return;
+      let noteText = "";
+      if (withNote) {
+        const res = prompt(`用「${RD_PENS[color].label}」标注并添加简短批注（可留空）：`, "");
+        if (res === null) return;
+        noteText = res.trim();
+      }
+      if (!Array.isArray(article.highlights)) article.highlights = [];
+      rdPendingRanges.forEach((r, idx) => {
+        article.highlights.push({
+          id: `hl_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+          paraIdx: r.paraIdx,
+          start: r.start,
+          end: r.end,
+          color,
+          text: r.text,
+          note: idx === 0 ? noteText : ""
+        });
+      });
+      rdActivePen = color;
+      saveState();
+      try { window.getSelection().removeAllRanges(); } catch (e) {}
+      closeReaderPopovers();
+      renderReaderArticle();
+    }
+
+    async function openReaderWordPopover(rawWord, wordEl) {
+      const clean = String(rawWord || "").trim().replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "");
+      if (!clean) return;
+      const selBar = document.getElementById("rd-sel-bar");
+      if (selBar) selBar.classList.add("hidden");
+
+      const hlMark = wordEl.closest("mark[data-hl-id]");
+      rdActivePopHlId = hlMark ? hlMark.dataset.hlId : null;
+      rdActivePopWord = clean;
+
+      const pop = document.getElementById("rd-word-popover");
+      const info = lookupOfflineWord(clean);
+      const cache = loadRdDictCache();
+      const cached = cache[clean.toLowerCase()];
+
+      const merged = {
+        word: clean,
+        pos: info.pos || (cached && cached.pos) || "",
+        ipa: info.ipa || (cached && cached.ipa) || "",
+        uk: info.uk || "",
+        cn: info.cn || (cached && cached.cn) || "",
+        en: info.en || (cached && cached.en) || "",
+        ex: info.ex || "",
+        exCn: info.exCn || "",
+        corpusWord: info.corpusWord || null
+      };
+      rdActivePopInfo = merged;
+
+      const renderPop = (d, sourceHint) => {
+        document.getElementById("rd-pop-word").textContent = d.word;
+        document.getElementById("rd-pop-pos").textContent = d.pos || "";
+        document.getElementById("rd-pop-cet6").classList.toggle("hidden", !d.corpusWord);
+        const isUK = document.getElementById("toggle-accent") && document.getElementById("toggle-accent").checked;
+        document.getElementById("rd-pop-ipa").textContent = (isUK && d.uk) ? d.uk : (d.ipa || "");
+        document.getElementById("rd-pop-cn").textContent = d.cn || "正在查询在线词典...";
+        const enEl = document.getElementById("rd-pop-en");
+        if (d.en) {
+          enEl.textContent = d.en;
+          enEl.classList.remove("hidden");
+        } else {
+          enEl.classList.add("hidden");
+        }
+        const exWrap = document.getElementById("rd-pop-ex-wrap");
+        if (d.ex) {
+          const fillW = (d.corpusWord && (d.corpusWord.examAnswer || d.corpusWord.word)) || d.word;
+          const renderedEx = escapeHtml(d.ex).replace(
+            /\{\{blank\}\}/g,
+            `<strong class="font-semibold text-[#1F4A3D] underline decoration-[#1F4A3D]/35 underline-offset-2">${escapeHtml(fillW)}</strong>`
+          );
+          document.getElementById("rd-pop-ex").innerHTML = renderedEx;
+          document.getElementById("rd-pop-ex-cn").textContent = d.exCn || "";
+          exWrap.classList.remove("hidden");
+        } else {
+          exWrap.classList.add("hidden");
+        }
+        document.getElementById("rd-pop-source-hint").textContent = sourceHint;
+        const saveBtn = document.getElementById("btn-rd-pop-save");
+        saveBtn.disabled = false;
+        saveBtn.textContent = d.corpusWord ? "+ 加入闪卡强化" : "+ 加入生词本";
+      };
+
+      const sourceLabel = merged.corpusWord
+        ? "★ 站内 1,379 六级核心词库"
+        : (info.cn ? "本地离线词表" : (cached ? "本地已缓存词义" : "联网查询中..."));
+      renderPop(merged, sourceLabel);
+      positionFloatingEl(pop, wordEl.getBoundingClientRect(), false);
+      speak(clean);
+
+      // Layer 3: Online dictionary + translation fallback & local cache for non-corpus words
+      if (!merged.cn) {
+        const reqWord = clean;
+        try {
+          const [dictRes, zhRes] = await Promise.allSettled([
+            fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean.toLowerCase())}`).then(r => r.ok ? r.json() : null),
+            autoTranslateEnToZh(clean)
+          ]);
+          let ipa = "", pos = "", enDef = "", cn = "";
+          if (dictRes.status === "fulfilled" && Array.isArray(dictRes.value) && dictRes.value[0]) {
+            const entry = dictRes.value[0];
+            ipa = entry.phonetic || (Array.isArray(entry.phonetics) && (entry.phonetics.find(p => p.text) || {}).text) || "";
+            const firstM = Array.isArray(entry.meanings) && entry.meanings[0];
+            if (firstM) {
+              pos = firstM.partOfSpeech ? `${firstM.partOfSpeech.slice(0, 4)}.` : "";
+              enDef = (firstM.definitions && firstM.definitions[0] && firstM.definitions[0].definition) || "";
+            }
+          }
+          if (zhRes.status === "fulfilled" && zhRes.value) {
+            cn = String(zhRes.value).trim();
+          }
+          if (cn || enDef) {
+            const nextCache = loadRdDictCache();
+            nextCache[reqWord.toLowerCase()] = { ipa, pos, cn: cn || enDef, en: enDef };
+            saveRdDictCache(nextCache);
+            if (rdActivePopWord === reqWord && !pop.classList.contains("hidden")) {
+              rdActivePopInfo = { ...merged, ipa, pos, cn: cn || enDef, en: enDef };
+              renderPop(rdActivePopInfo, "在线词典 · 已自动缓存供离线使用");
+            }
+          } else if (rdActivePopWord === reqWord && !pop.classList.contains("hidden")) {
+            renderPop({ ...merged, cn: "离线或暂未查到释义，可点击右侧加入生词本手动补充" }, "未命中");
+          }
+        } catch (err) {
+          if (rdActivePopWord === reqWord && !pop.classList.contains("hidden")) {
+            renderPop({ ...merged, cn: "当前离线，可点击右侧加入生词本手动记录" }, "离线模式");
+          }
+        }
+      }
+    }
+
+    // Event Listeners — Bookshelf & Smart Paste Cleaner
+    document.getElementById("rd-search").addEventListener("input", renderReaderShelf);
+    document.getElementById("rd-shelf-filters").addEventListener("click", e => {
+      const chip = e.target.closest("button[data-rd-filter]");
+      if (!chip) return;
+      chip.blur();
+      rdShelfFilter = chip.dataset.rdFilter;
+      renderReaderShelf();
+    });
+    document.getElementById("btn-rd-import-toggle").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const box = document.getElementById("rd-import-box");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) document.getElementById("rd-imp-raw").focus();
+    });
+    document.getElementById("btn-rd-import-cancel").addEventListener("click", () => {
+      document.getElementById("rd-import-box").classList.add("hidden");
+    });
+
+    // Smart HTML-to-Clean-Text on paste into #rd-imp-raw
+    document.getElementById("rd-imp-raw").addEventListener("paste", e => {
+      const html = e.clipboardData && e.clipboardData.getData("text/html");
+      if (html && /<(p|div|article|h1|h2|img|figure)/i.test(html)) {
+        const cleaned = extractCleanTextFromHtml(html);
+        if (cleaned && cleaned.length >= 40) {
+          e.preventDefault();
+          const ta = e.currentTarget;
+          const start = ta.selectionStart || 0;
+          const end = ta.selectionEnd || 0;
+          ta.value = ta.value.slice(0, start) + cleaned + ta.value.slice(end);
+          document.getElementById("rd-imp-msg").textContent = "✦ 已自动剔除网页图片、广告标签与冗余格式，保留干净段落！";
+        }
+      }
+    });
+
+    document.getElementById("btn-rd-clean-preview").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const rawInp = document.getElementById("rd-imp-raw");
+      const titleInp = document.getElementById("rd-imp-title");
+      const msgEl = document.getElementById("rd-imp-msg");
+      if (!rawInp.value.trim()) {
+        msgEl.textContent = "请先粘贴外刊正文内容。";
+        rawInp.focus();
+        return;
+      }
+      const parsed = cleanImportedArticle(rawInp.value, titleInp.value);
+      if (!titleInp.value.trim() && parsed.title) titleInp.value = parsed.title;
+      rawInp.value = (parsed.subtitle ? parsed.subtitle + "\n\n" : "") + parsed.blocks.map(b => (b.type === "h2" ? "## " : "") + b.text).join("\n\n");
+      msgEl.textContent = `✦ 清洗完成：共整理出 ${parsed.blocks.length} 个规范段落，点击右侧即可精美排版精读。`;
+    });
+
+    function saveImportedReaderArticle(openNow) {
+      const rawInp = document.getElementById("rd-imp-raw");
+      const titleInp = document.getElementById("rd-imp-title");
+      const srcInp = document.getElementById("rd-imp-source");
+      const topicSel = document.getElementById("rd-imp-topic");
+      const msgEl = document.getElementById("rd-imp-msg");
+      if (!rawInp.value.trim()) {
+        msgEl.textContent = "请先粘贴要精读的外刊文章内容。";
+        rawInp.focus();
+        return;
+      }
+      const parsed = cleanImportedArticle(rawInp.value, titleInp.value);
+      if (!parsed.blocks.length) {
+        msgEl.textContent = "未识别到有效正文段落，请检查粘贴内容。";
+        return;
+      }
+      const id = `rd_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      ensureReaderArticles().unshift({
+        id,
+        title: parsed.title,
+        subtitle: parsed.subtitle,
+        source: (srcInp.value || "EDITORIAL IMPORT").trim().toUpperCase(),
+        topic: topicSel.value || "文化与观点",
+        date: getTodayKey().slice(0, 7),
+        bookmarked: false,
+        read: false,
+        progress: 0,
+        blocks: parsed.blocks,
+        highlights: []
+      });
+      saveState();
+      rawInp.value = "";
+      titleInp.value = "";
+      srcInp.value = "";
+      document.getElementById("rd-import-box").classList.add("hidden");
+      renderReaderShelf();
+      if (openNow) openReaderArticle(id);
+    }
+
+    document.getElementById("btn-rd-save-only").addEventListener("click", e => {
+      e.currentTarget.blur();
+      saveImportedReaderArticle(false);
+    });
+    document.getElementById("btn-rd-save-open").addEventListener("click", e => {
+      e.currentTarget.blur();
+      saveImportedReaderArticle(true);
+    });
+
+    document.getElementById("rd-shelf-grid").addEventListener("click", e => {
+      const delBtn = e.target.closest("button[data-rd-del]");
+      if (delBtn) {
+        e.stopPropagation();
+        delBtn.blur();
+        const id = delBtn.dataset.rdDel;
+        const list = ensureReaderArticles();
+        const found = list.find(a => a.id === id);
+        if (!found) return;
+        if (!confirm(`确定从书架删除外刊《${found.title}》及其全部标注？`)) return;
+        appState.readerArticles = list.filter(a => a.id !== id);
+        if (!Array.isArray(appState.dismissedReaderIds)) appState.dismissedReaderIds = [];
+        if (!appState.dismissedReaderIds.includes(id)) appState.dismissedReaderIds.push(id);
+        if (rdActiveId === id) rdActiveId = null;
+        saveState();
+        renderReaderShelf();
+        return;
+      }
+      const card = e.target.closest("[data-rd-open]");
+      if (card) {
+        card.blur();
+        openReaderArticle(card.dataset.rdOpen);
+      }
+    });
+
+    // Event Listeners — Immersive Reader Toolbar, Pens, X-Ray, Bookmarks, Notes Drawer
+    document.getElementById("btn-rd-back-shelf").addEventListener("click", e => {
+      e.currentTarget.blur();
+      openReaderShelfView();
+    });
+    document.querySelectorAll(".rd-pen-btn[data-rd-pen]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.currentTarget.blur();
+        rdActivePen = e.currentTarget.dataset.rdPen;
+        document.querySelectorAll(".rd-pen-btn[data-rd-pen]").forEach(b => {
+          b.dataset.active = String(b.dataset.rdPen === rdActivePen);
+        });
+      });
+    });
+    document.getElementById("btn-rd-font-dec").addEventListener("click", e => {
+      e.currentTarget.blur();
+      rdFontSize = Math.max(15, rdFontSize - 1.5);
+      document.getElementById("rd-art-body").style.setProperty("--rd-font-size", `${rdFontSize}px`);
+    });
+    document.getElementById("btn-rd-font-inc").addEventListener("click", e => {
+      e.currentTarget.blur();
+      rdFontSize = Math.min(24, rdFontSize + 1.5);
+      document.getElementById("rd-art-body").style.setProperty("--rd-font-size", `${rdFontSize}px`);
+    });
+    document.getElementById("btn-rd-xray").addEventListener("click", e => {
+      e.currentTarget.blur();
+      rdXrayEnabled = !rdXrayEnabled;
+      e.currentTarget.dataset.active = String(rdXrayEnabled);
+      document.getElementById("rd-art-body").dataset.xray = String(rdXrayEnabled);
+    });
+    document.getElementById("btn-rd-bookmark").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const article = getActiveReaderArticle();
+      if (!article) return;
+      article.bookmarked = !article.bookmarked;
+      saveState();
+      e.currentTarget.dataset.bookmark = String(article.bookmarked);
+      e.currentTarget.innerHTML = `<span>${article.bookmarked ? "🔖 已夹书签" : "🔖 书签"}</span>`;
+    });
+    document.getElementById("btn-rd-toggle-read").addEventListener("click", e => {
+      e.currentTarget.blur();
+      const article = getActiveReaderArticle();
+      if (!article) return;
+      article.read = !article.read;
+      if (article.read) article.progress = 100;
+      saveState();
+      e.currentTarget.dataset.active = String(article.read);
+      e.currentTarget.innerHTML = `<span>${article.read ? "✓ 已精读" : "✓ 标记已读"}</span>`;
+      if (article.read && typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) SoundEngine.playSuccess();
+    });
+    document.getElementById("btn-rd-notes-toggle").addEventListener("click", e => {
+      e.currentTarget.blur();
+      rdNotesOpen = !rdNotesOpen;
+      e.currentTarget.dataset.active = String(rdNotesOpen);
+      document.getElementById("rd-workspace").dataset.notesOpen = String(rdNotesOpen);
+    });
+    document.getElementById("btn-rd-notes-close").addEventListener("click", () => {
+      rdNotesOpen = false;
+      document.getElementById("btn-rd-notes-toggle").dataset.active = "false";
+      document.getElementById("rd-workspace").dataset.notesOpen = "false";
+    });
+
+    // Notes Drawer Interactions (filter, jump to paragraph, edit note, delete highlight)
+    document.getElementById("rd-notes-filter-bar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-rd-note-filter]");
+      if (!btn) return;
+      btn.blur();
+      rdNotesFilter = btn.dataset.rdNoteFilter;
+      const article = getActiveReaderArticle();
+      if (article) renderReaderNotesDrawer(article);
+    });
+    document.getElementById("rd-notes-list").addEventListener("click", e => {
+      const article = getActiveReaderArticle();
+      if (!article) return;
+      const delBtn = e.target.closest("button[data-rd-del-hl]");
+      if (delBtn) {
+        e.stopPropagation();
+        article.highlights = (article.highlights || []).filter(h => h.id !== delBtn.dataset.rdDelHl);
+        saveState();
+        renderReaderArticle();
+        return;
+      }
+      const editBtn = e.target.closest("button[data-rd-edit-note]");
+      if (editBtn) {
+        e.stopPropagation();
+        const hl = (article.highlights || []).find(h => h.id === editBtn.dataset.rdEditNote);
+        if (!hl) return;
+        const nextNote = prompt("编辑这条标注的笔记：", hl.note || "");
+        if (nextNote !== null) {
+          hl.note = nextNote.trim();
+          saveState();
+          renderReaderArticle();
+        }
+        return;
+      }
+      const card = e.target.closest(".rd-note-card[data-rd-jump-para]");
+      if (card) {
+        const row = document.querySelector(`#rd-art-body .rd-para-row[data-para-row="${card.dataset.rdJumpPara}"]`);
+        if (row) {
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+          row.classList.add("is-flash");
+          setTimeout(() => row.classList.remove("is-flash"), 950);
+        }
+      }
+    });
+
+    // Article Body: Drag-Selection -> Floating Pen Bar; Single Click on Word -> Word Popover
+    const rdArtBodyEl = document.getElementById("rd-art-body");
+    function handleReaderSelectionEnd() {
+      const ranges = extractSelectionRanges();
+      if (ranges.length) {
+        rdPendingRanges = ranges;
+        rdEditingHlId = null;
+        document.getElementById("rd-word-popover").classList.add("hidden");
+        document.getElementById("btn-rd-sel-del").classList.add("hidden");
+        const sel = window.getSelection();
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        if (rect && (rect.width > 0 || rect.height > 0)) {
+          positionFloatingEl(document.getElementById("rd-sel-bar"), rect, true);
+        }
+      }
+    }
+    rdArtBodyEl.addEventListener("mouseup", () => setTimeout(handleReaderSelectionEnd, 10));
+    rdArtBodyEl.addEventListener("touchend", () => setTimeout(handleReaderSelectionEnd, 60));
+
+    rdArtBodyEl.addEventListener("click", e => {
+      const selText = (window.getSelection() && window.getSelection().toString() || "").trim();
+      if (selText.length > 0) return; // user just finished dragging a highlight selection
+      const wordEl = e.target.closest(".rd-word");
+      if (wordEl) {
+        e.stopPropagation();
+        openReaderWordPopover(wordEl.dataset.w, wordEl);
+        return;
+      }
+      const hlEl = e.target.closest("mark.rd-hl[data-hl-id]");
+      if (hlEl) {
+        e.stopPropagation();
+        rdEditingHlId = hlEl.dataset.hlId;
+        rdPendingRanges = [];
+        document.getElementById("rd-word-popover").classList.add("hidden");
+        document.getElementById("btn-rd-sel-del").classList.remove("hidden");
+        positionFloatingEl(document.getElementById("rd-sel-bar"), hlEl.getBoundingClientRect(), true);
+      }
+    });
+
+    // Floating Pen Bar Buttons
+    document.getElementById("rd-sel-bar").addEventListener("mousedown", e => e.preventDefault());
+    document.getElementById("rd-sel-bar").addEventListener("click", e => {
+      const penBtn = e.target.closest("button[data-rd-apply-pen]");
+      if (penBtn) {
+        applyHighlightRanges(penBtn.dataset.rdApplyPen, false);
+        return;
+      }
+      if (e.target.closest("#btn-rd-sel-note")) {
+        applyHighlightRanges(rdActivePen, true);
+        return;
+      }
+      if (e.target.closest("#btn-rd-sel-del") && rdEditingHlId) {
+        const article = getActiveReaderArticle();
+        if (article) {
+          article.highlights = (article.highlights || []).filter(h => h.id !== rdEditingHlId);
+          saveState();
+          closeReaderPopovers();
+          renderReaderArticle();
+        }
+      }
+    });
+
+    // Inline Word Popover Buttons
+    document.getElementById("btn-rd-pop-close").addEventListener("click", () => {
+      document.getElementById("rd-word-popover").classList.add("hidden");
+    });
+    document.getElementById("btn-rd-pop-speak").addEventListener("click", () => {
+      if (rdActivePopWord) speak(rdActivePopWord);
+    });
+    document.getElementById("btn-rd-pop-save").addEventListener("click", e => {
+      const btn = e.currentTarget;
+      btn.blur();
+      if (!rdActivePopInfo || !rdActivePopWord) return;
+      if (rdActivePopInfo.corpusWord) {
+        const cw = rdActivePopInfo.corpusWord;
+        const p = appState.progress[cw.id] || { level: 0, reviews: 0, misses: 0 };
+        p.level = 1;
+        p.misses = (p.misses || 0) + 1;
+        appState.progress[cw.id] = p;
+        saveState();
+        renderStats();
+        btn.textContent = "✓ 已加入闪卡强化";
+        btn.disabled = true;
+      } else {
+        const low = rdActivePopWord.toLowerCase();
+        const exists = (appState.customWords || []).some(w => (w.w || "").toLowerCase() === low);
+        if (!exists) {
+          const newEntry = {
+            id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            u: 29,
+            w: rdActivePopWord,
+            ipa: rdActivePopInfo.ipa || "",
+            uk: "",
+            pos: rdActivePopInfo.pos || "",
+            cn: rdActivePopInfo.cn || "外刊生词",
+            en: rdActivePopInfo.en || "",
+            ex: "",
+            exCn: "",
+            root: "",
+            syn: [],
+            rel: [],
+            col: []
+          };
+          appState.customWords.push(newEntry);
+          ALL_WORDS.push(newEntry);
+          OFFLINE_WORD_INDEX.byWord.set(low, newEntry);
+          saveState();
+          renderStats();
+        }
+        btn.textContent = "✓ 已收入生词本";
+        btn.disabled = true;
+      }
+    });
+
+    // Close floating popovers on outside click / Escape, and track scroll progress
+    document.addEventListener("mousedown", e => {
+      const selBar = document.getElementById("rd-sel-bar");
+      const pop = document.getElementById("rd-word-popover");
+      if (selBar && !selBar.classList.contains("hidden") && !selBar.contains(e.target) && !e.target.closest("#rd-art-body")) {
+        selBar.classList.add("hidden");
+      }
+      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !e.target.closest(".rd-word")) {
+        pop.classList.add("hidden");
+      }
+    });
+    window.addEventListener("scroll", updateReaderScrollProgress, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeReaderPopovers();
     });
 
     // Init (do not auto-speak before first user gesture so iOS/Android audio never wedges)
