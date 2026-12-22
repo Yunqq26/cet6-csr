@@ -3808,11 +3808,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       background: rgba(252, 251, 247, 0.96);
       border: 1px solid rgba(164, 146, 114, 0.22);
       box-shadow: 0 20px 52px -30px rgba(27, 42, 36, 0.16);
-      padding: 40px 48px 54px;
+      padding: 34px 44px 48px;
       min-width: 0;
     }
+    .rd-workspace[data-notes-open="true"] .rd-paper-sheet {
+      padding: 28px 28px 42px;
+    }
     .rd-paper-inner {
-      max-width: 66ch;
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
     }
     .rd-article-kicker {
@@ -16259,8 +16263,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (!blocks.length && title) {
         blocks.push({ type: "p", text: title });
       }
+      let fallbackTitle = "Untitled Editorial";
+      if (!title && blocks[0] && blocks[0].text) {
+        const first = blocks[0].text.trim();
+        const firstSent = first.split(/(?<=[.!?。！？])\s+/)[0] || first;
+        if (firstSent.length <= 76) {
+          fallbackTitle = firstSent.replace(/[.。]+$/, "");
+        } else {
+          const cut = first.slice(0, 72).replace(/\s+\S*$/, "").replace(/[,;:\-—\s]+$/, "");
+          fallbackTitle = `${cut || first.slice(0, 64)}…`;
+        }
+      }
       return {
-        title: title || (blocks[0] ? blocks[0].text.slice(0, 56) : "Untitled Editorial"),
+        title: title || fallbackTitle,
         subtitle,
         blocks
       };
