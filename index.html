@@ -3026,33 +3026,40 @@ Check your Browserslist config to be sure that your targets are set up correctly
         visibility 0s linear 0s;
     }
 
-    /* Floating Editorial Art-Paper Drawer */
+    /* Floating Editorial Workbench Sidebar (Modern Editorial Studio / Study Workbench) */
     .nav-drawer {
+      --sb-forest: #244436;
+      --sb-sage: #E6EFE9;
+      --sb-ink: #1F2924;
+      --sb-muted: #85918B;
+      --sb-divider: #ECEEEB;
       position: fixed;
-      top: 16px;
-      bottom: 16px;
-      left: 16px;
+      top: 14px;
+      bottom: 14px;
+      left: 14px;
       z-index: 46;
-      width: 300px;
-      max-width: calc(100vw - 32px);
-      border-radius: 20px;
-      background: rgba(252, 251, 248, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(30, 77, 64, 0.12);
-      box-shadow: 0 24px 64px rgba(27, 42, 36, 0.13), 0 4px 16px rgba(27, 42, 36, 0.05);
+      width: 298px;
+      max-width: calc(100vw - 28px);
+      border-radius: 18px;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(36, 68, 54, 0.12);
+      box-shadow:
+        0 26px 64px -18px rgba(31, 41, 36, 0.18),
+        0 6px 18px -6px rgba(31, 41, 36, 0.06),
+        0 1px 0 rgba(255, 255, 255, 0.78) inset;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(calc(-100% - 32px), 0, 0);
+      transform: translate3d(calc(-100% - 28px), 0, 0);
       transition:
-        transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
-        visibility 0s linear 0.45s;
+        transform 0.44s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0.44s;
       will-change: transform, opacity;
     }
     body.drawer-open .nav-drawer {
@@ -3061,97 +3068,291 @@ Check your Browserslist config to be sure that your targets are set up correctly
       pointer-events: auto;
       transform: translate3d(0, 0, 0);
       transition:
-        transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
         visibility 0s linear 0s;
     }
 
-    /* Drawer Header & Close Button */
-    .nav-drawer-head {
+    /* 1. SidebarHeader Component */
+    .sb-header {
+      flex-shrink: 0;
+      padding: 16px 15px 12px;
+      border-bottom: 1px solid var(--sb-divider);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 22px 20px 18px 22px;
-      border-bottom: 1px solid rgba(30, 77, 64, 0.08);
+      gap: 10px;
     }
-    .nav-drawer-masthead {
-      font-family: 'Newsreader', 'Georgia', 'Cambria', 'Times New Roman', serif;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: #1B2A24;
-      line-height: 1.2;
+    .sb-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    .nav-drawer-sub {
-      margin-top: 3px;
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(27, 42, 36, 0.45);
-    }
-    .nav-drawer-close {
+    .sb-logo-mark {
       width: 34px;
       height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2B5241 0%, #1E3B2F 100%);
+      color: #FAF9F6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px -4px rgba(36, 68, 54, 0.42), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+    }
+    .sb-brand-copy {
+      min-width: 0;
+    }
+    .sb-brand-title {
+      font-family: 'Songti SC', 'Noto Serif SC', 'Newsreader', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--sb-ink);
+      line-height: 1.2;
+    }
+    .sb-brand-sub {
+      margin-top: 2px;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sb-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-drawer-close {
+      width: 30px;
+      height: 30px;
       border-radius: 9999px;
-      border: 1px solid rgba(30, 77, 64, 0.12);
-      background: rgba(255, 255, 255, 0.65);
-      color: #4D5E57;
+      border: 1px solid rgba(36, 68, 54, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      color: #56665E;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
     .nav-drawer-close svg {
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .nav-drawer-close:hover {
-      background: rgba(30, 77, 64, 0.08);
-      border-color: rgba(30, 77, 64, 0.22);
-      color: #1E4D40;
+      background: var(--sb-sage);
+      border-color: rgba(36, 68, 54, 0.24);
+      color: var(--sb-forest);
     }
     .nav-drawer-close:hover svg {
       transform: rotate(90deg);
     }
-
-    /* Drawer Navigation List & Staggered Items */
-    .nav-drawer-list {
-      flex: 1 1 auto;
-      overflow-y: auto;
-      padding: 14px 12px;
+    .sb-meta-strip {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .nav-drawer-item {
-      position: relative;
-      width: 100%;
+    .sb-version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 8px;
+      border-radius: 9999px;
+      background: #EDF2EE;
+      border: 1px solid rgba(36, 68, 54, 0.09);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #466053;
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-version-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--sb-forest);
+      opacity: 0.78;
+    }
+    .sb-cover-mini {
       border: none;
       background: transparent;
-      border-radius: 13px;
-      padding: 11px 14px 11px 16px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--sb-muted);
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+    .sb-cover-mini:hover {
+      color: var(--sb-forest);
+      background: rgba(36, 68, 54, 0.07);
+    }
+    .sb-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .sb-search-icon {
+      position: absolute;
+      left: 10px;
+      width: 13px;
+      height: 13px;
+      color: var(--sb-muted);
+      pointer-events: none;
+    }
+    .sb-search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 42px 0 30px;
+      border-radius: 10px;
+      border: 1px solid #E4E8E5;
+      background: rgba(255, 255, 255, 0.86);
+      font-size: 12px;
+      color: var(--sb-ink);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .sb-search-input::placeholder {
+      color: #96A19B;
+    }
+    .sb-search-input:focus {
+      background: #FFFFFF;
+      border-color: rgba(36, 68, 54, 0.45);
+      box-shadow: 0 0 0 3px rgba(36, 68, 54, 0.08);
+    }
+    .sb-search-kbd {
+      position: absolute;
+      right: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      border: 1px solid #DFE5E1;
+      background: #F4F6F4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #6B7972;
+      pointer-events: none;
+      line-height: 1.25;
+    }
+
+    /* 2. Middle Scrollable NavSection Container */
+    .sb-nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(36, 68, 54, 0.16) transparent;
+    }
+    .sb-nav::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sb-nav::-webkit-scrollbar-thumb {
+      background: rgba(36, 68, 54, 0.16);
+      border-radius: 9999px;
+    }
+    .sb-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sb-section.is-hidden-group {
+      display: none;
+    }
+    .sb-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+      border: none;
+      background: transparent;
+      width: 100%;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sb-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--sb-muted);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.16s ease;
+    }
+    .sb-section-head:hover .sb-section-label {
+      color: var(--sb-forest);
+    }
+    .sb-section-chevron {
+      width: 14px;
+      height: 14px;
+      color: #9AA59F;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+      flex-shrink: 0;
+    }
+    .sb-section[data-collapsed="true"] .sb-section-chevron {
+      transform: rotate(-90deg);
+    }
+    .sb-section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sb-section[data-collapsed="true"] .sb-section-list {
+      display: none;
+    }
+
+    /* Compact Module Card & Active Hero Card */
+    .sb-card {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--sb-divider);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 8px 10px 8px 11px;
       text-align: left;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
       opacity: 0;
-      transform: translate3d(-16px, 0, 0);
+      transform: translate3d(-12px, 0, 0);
       transition:
-        transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) 0s,
-        opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
-        background-color 0.2s ease;
+        transform 0.24s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+        opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
       will-change: transform, opacity;
     }
-    body.drawer-open .nav-drawer-item {
+    body.drawer-open .sb-card {
       opacity: 1;
       transform: translate3d(0, 0, 0);
       transition:
-        transform 0.54s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger-idx, 0) * 40ms + 70ms),
-        opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger-idx, 0) * 40ms + 70ms),
-        background-color 0.2s ease;
+        transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger-idx, 0) * 26ms + 45ms),
+        opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger-idx, 0) * 26ms + 45ms),
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
     }
-    .nav-drawer-item::before {
+    .sb-card.is-filtered-out {
+      display: none;
+    }
+    .sb-card::before {
       content: "";
       position: absolute;
       left: 0;
@@ -3159,109 +3360,433 @@ Check your Browserslist config to be sure that your targets are set up correctly
       bottom: 10px;
       width: 3px;
       border-radius: 9999px;
-      background-color: #1E4D40;
+      background: var(--sb-forest);
       opacity: 0;
-      transform: scaleY(0);
-      transform-origin: center;
-      transition:
-        transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.24s ease;
+      transform: scaleY(0.35);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
     }
-    .nav-drawer-item[data-active="true"] {
-      background-color: rgba(30, 77, 64, 0.075);
+    .sb-card:hover {
+      background: #F4F7F5;
+      border-color: rgba(36, 68, 54, 0.2);
     }
-    .nav-drawer-item[data-active="true"]::before {
+    .sb-card.is-kbd-focus {
+      outline: 2px solid rgba(36, 68, 54, 0.45);
+      outline-offset: -1px;
+      background: #F2F7F4;
+    }
+
+    /* Active Hero Card Expansion */
+    .sb-card[data-active="true"] {
+      background: var(--sb-sage);
+      border-color: rgba(36, 68, 54, 0.22);
+      padding: 10px 11px 10px 13px;
+      gap: 9px;
+      box-shadow: 0 8px 20px -14px rgba(36, 68, 54, 0.35);
+    }
+    .sb-card[data-active="true"]::before {
       opacity: 1;
       transform: scaleY(1);
     }
-    .nav-drawer-item:hover {
-      background-color: rgba(30, 77, 64, 0.045);
-    }
-    .nav-drawer-item[data-active="true"]:hover {
-      background-color: rgba(30, 77, 64, 0.09);
-    }
-    .nav-item-inner {
+    .sb-card-main {
       display: flex;
-      align-items: baseline;
-      gap: 13px;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      width: 100%;
     }
-    .nav-drawer-item:hover .nav-item-inner {
-      transform: translate3d(4px, 0, 0);
-    }
-    .nav-item-idx {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: rgba(27, 42, 36, 0.38);
-      font-variant-numeric: tabular-nums;
+    .sb-card-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #F3F5F3;
+      color: #54665E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      transition: color 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
-    .nav-drawer-item[data-active="true"] .nav-item-idx,
-    .nav-drawer-item:hover .nav-item-idx {
-      color: #1E4D40;
+    .sb-card:hover .sb-card-icon {
+      background: #E7EFEA;
+      color: var(--sb-forest);
     }
-    .nav-item-copy {
+    .sb-card[data-active="true"] .sb-card-icon {
+      background: rgba(36, 68, 54, 0.12);
+      color: var(--sb-forest);
+    }
+    .sb-card-copy {
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      gap: 1.5px;
     }
-    .nav-item-cn {
-      font-size: 14.5px;
-      font-weight: 500;
-      color: #1B2A24;
-      line-height: 1.3;
-      letter-spacing: 0.01em;
-      transition: color 0.2s ease;
-    }
-    .nav-drawer-item[data-active="true"] .nav-item-cn {
-      color: #1E4D40;
+    .sb-card-cn {
+      font-size: 13px;
       font-weight: 600;
-    }
-    .nav-item-en {
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(27, 42, 36, 0.4);
+      color: var(--sb-ink);
       line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .nav-drawer-item[data-active="true"] .nav-item-en {
-      color: rgba(30, 77, 64, 0.65);
+    .sb-card[data-active="true"] .sb-card-cn {
+      color: var(--sb-forest);
+      font-size: 13.5px;
+    }
+    .sb-card-en {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sb-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sb-card[data-active="true"] .sb-card-en {
+      color: #557265;
+    }
+    .sb-card-badge {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #F2F4F2;
+      border: 1px solid #E7EBE8;
+      font-size: 10px;
+      font-weight: 500;
+      color: #5D6C65;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .sb-card[data-active="true"] .sb-card-badge {
+      display: none;
+    }
+    .sb-active-pill {
+      display: none;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--sb-forest);
+      color: #FAF9F6;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .sb-card[data-active="true"] .sb-active-pill {
+      display: inline-flex;
+      align-items: center;
     }
 
-    /* Drawer Footer Shortcut Hint */
-    .nav-drawer-foot {
-      padding: 13px 20px;
-      border-top: 1px solid rgba(30, 77, 64, 0.08);
+    /* Active Hero Card Embedded Progress Footer */
+    .sb-hero-progress {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(36, 68, 54, 0.11);
+    }
+    .sb-card[data-active="true"] .sb-hero-progress {
+      display: flex;
+    }
+    .sb-hero-bar-track {
+      flex: 1 1 auto;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(36, 68, 54, 0.14);
+      overflow: hidden;
+    }
+    .sb-hero-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--sb-forest);
+      transition: width 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sb-hero-stat {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--sb-forest);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sb-empty-search {
+      padding: 20px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--sb-muted);
+    }
+
+    /* 3. DailyGoalWidget Component (Fixed above Footer) */
+    .sb-goal-wrap {
+      flex-shrink: 0;
+      padding: 10px 12px 10px;
+      border-top: 1px solid var(--sb-divider);
+      background: rgba(246, 244, 239, 0.55);
+    }
+    .sb-goal-card {
+      width: 100%;
+      border-radius: 13px;
+      border: 1px solid #E6EAE7;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .sb-goal-card:hover {
+      border-color: rgba(36, 68, 54, 0.25);
+      background: #FFFFFF;
+      box-shadow: 0 8px 20px -14px rgba(31, 41, 36, 0.22);
+    }
+    .sb-goal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
+    }
+    .sb-goal-kicker {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--sb-muted);
+    }
+    .sb-goal-body {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .sb-ring-box {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .sb-ring-svg {
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+    }
+    .sb-ring-track {
+      fill: none;
+      stroke: #E8EDE9;
+      stroke-width: 4;
+    }
+    .sb-ring-fill {
+      fill: none;
+      stroke: var(--sb-forest);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sb-ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 11px;
-      color: rgba(27, 42, 36, 0.48);
+      font-weight: 700;
+      color: var(--sb-forest);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-goal-metrics {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sb-goal-line {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sb-ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sb-goal-line-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--sb-muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sb-goal-bar-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: #E8EDE9;
+      overflow: hidden;
+    }
+    .sb-goal-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #244436 0%, #3F735D 100%);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 4. SidebarFooter Component (3-Part Aligned Bar + Quick Settings Popover) */
+    .sb-footer {
+      position: relative;
+      flex-shrink: 0;
+      padding: 10px 13px;
+      border-top: 1px solid var(--sb-divider);
+      background: rgba(250, 249, 246, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sb-user-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 2px 4px 2px 0;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease;
+    }
+    .sb-user-btn:hover {
+      background: rgba(36, 68, 54, 0.06);
+    }
+    .sb-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--sb-sage);
+      border: 1px solid rgba(36, 68, 54, 0.22);
+      color: var(--sb-forest);
+      font-family: 'Songti SC', 'Noto Serif SC', Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sb-user-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .sb-user-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sb-ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .sb-user-goal {
+      font-size: 9.5px;
+      color: var(--sb-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      color: var(--sb-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .nav-drawer-kbd {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 20px;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border: 1px solid rgba(30, 77, 64, 0.16);
-      background: rgba(255, 255, 255, 0.72);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #DFE5E1;
+      background: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--sb-forest);
+      line-height: 1.25;
+    }
+    .sb-gear-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #E4E8E5;
+      background: rgba(255, 255, 255, 0.85);
+      color: #5C6B64;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .sb-gear-btn:hover,
+    .sb-gear-btn[aria-expanded="true"] {
+      background: var(--sb-sage);
+      border-color: rgba(36, 68, 54, 0.25);
+      color: var(--sb-forest);
+    }
+    .sb-settings-pop {
+      position: absolute;
+      right: 12px;
+      bottom: calc(100% + 8px);
+      width: 204px;
+      border-radius: 13px;
+      background: rgba(253, 252, 249, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(36, 68, 54, 0.15);
+      box-shadow: 0 18px 40px -14px rgba(31, 41, 36, 0.24);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 5;
+    }
+    .sb-settings-pop.hidden {
+      display: none;
+    }
+    .sb-settings-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--sb-ink);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .sb-settings-item:hover {
+      background: var(--sb-sage);
+      color: var(--sb-forest);
+    }
+    .sb-settings-val {
       font-size: 10px;
       font-weight: 600;
-      color: #1E4D40;
-      margin-right: 4px;
+      color: var(--sb-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Full-Screen 3D Sakura Cover Overlay */
@@ -4136,8 +4661,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       .nav-trigger-bar,
       .nav-backdrop,
       .nav-drawer,
-      .nav-drawer-item,
-      .nav-item-inner,
+      .sb-card,
+      .sb-ring-fill,
       .nav-drawer-close svg,
       .cover-overlay {
         transition-duration: 0.01ms !important;
@@ -4221,127 +4746,345 @@ Check your Browserslist config to be sure that your targets are set up correctly
   <!-- Warm Mist Backdrop -->
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
 
-  <!-- Expanded Floating Art-Paper Sidebar Drawer -->
-  <aside id="nav-drawer" class="nav-drawer" role="dialog" aria-modal="true" aria-label="学习模式切换" aria-hidden="true">
-    <div class="nav-drawer-head">
-      <div>
-        <div class="nav-drawer-masthead">六级研习室</div>
-        <div class="nav-drawer-sub">CET-6 EDITORIAL STUDIO</div>
+  <!-- Expanded Floating Editorial Workbench Sidebar -->
+  <aside id="nav-drawer" class="nav-drawer" role="dialog" aria-modal="true" aria-label="六级研习室工作台导航" aria-hidden="true">
+
+    <!-- Component: SidebarHeader -->
+    <header class="sb-header" data-component="SidebarHeader">
+      <div class="sb-brand-row">
+        <div class="sb-brand-left">
+          <div class="sb-logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 7h7"></path>
+              <path d="M9 11h5"></path>
+            </svg>
+          </div>
+          <div class="sb-brand-copy">
+            <div class="sb-brand-title">六级研习室</div>
+            <div class="sb-brand-sub">CET-6 EDITORIAL STUDIO</div>
+          </div>
+        </div>
+        <button id="btn-close-drawer" type="button" class="nav-drawer-close" aria-label="关闭侧边栏">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
       </div>
-      <button id="btn-close-drawer" type="button" class="nav-drawer-close" aria-label="关闭侧边栏">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
+
+      <div class="sb-meta-strip">
+        <span class="sb-version-pill">
+          <span class="sb-version-dot" aria-hidden="true"></span>
+          <span>WINTER 2026 · V2.4</span>
+        </span>
+        <button id="btn-open-cover" type="button" class="sb-cover-mini" title="回到花瓣飘落封面">封面 ✦</button>
+      </div>
+
+      <div class="sb-search-box">
+        <svg class="sb-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"></circle>
+          <path d="M13.8 13.8L17.5 17.5"></path>
         </svg>
-      </button>
-    </div>
+        <input id="sb-search-input" type="text" class="sb-search-input" placeholder="检索研习模块..." autocomplete="off" spellcheck="false" aria-label="检索研习模块">
+        <kbd class="sb-search-kbd" aria-hidden="true">⌘K</kbd>
+      </div>
+    </header>
 
-    <nav class="nav-drawer-list" aria-label="核心学习模式">
-      <button type="button" data-tab="flashcard" data-label="闪卡精研" data-active="true" class="tab-btn nav-drawer-item" style="--stagger-idx: 0;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">01</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">闪卡精研</span>
-            <span class="nav-item-en">FLASHCARD SRS LAB</span>
-          </span>
-        </span>
-      </button>
+    <!-- Component: NavSection x 3 + ActiveModuleCard / Compact Module Cards -->
+    <nav id="sb-nav" class="sb-nav" aria-label="核心学习模块">
 
-      <button type="button" data-tab="cloze" data-label="真题与挖空" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 1;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">02</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">真题与挖空</span>
-            <span class="nav-item-en">EXAM CONTEXT CLOZE</span>
-          </span>
-        </span>
-      </button>
+      <!-- Section 01: VOCABULARY -->
+      <section class="sb-section" data-component="NavSection" data-sb-group="vocab" data-collapsed="false">
+        <button type="button" class="sb-section-head" data-sb-toggle-group="vocab" aria-expanded="true">
+          <span class="sb-section-label">01 词汇精研 · VOCABULARY</span>
+          <svg class="sb-section-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 8 10 12 14 8"></polyline>
+          </svg>
+        </button>
+        <div class="sb-section-list">
+          <button type="button" data-tab="flashcard" data-label="闪卡精研" data-keywords="flashcard srs 闪卡 词汇 背词 记忆" data-active="true" class="tab-btn sb-card" style="--stagger-idx: 0;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2.5"></rect><path d="M7 3h11a3 3 0 0 1 3 3v11"></path></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">闪卡精研</span>
+                <span class="sb-card-en">FLASHCARD SRS LAB</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="flashcard">0/1379</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress" data-component="ActiveModuleCard">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="flashcard" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="flashcard">0/1379 词</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="dictation" data-label="听音拼写" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 2;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">03</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">听音拼写</span>
-            <span class="nav-item-en">AUDIO DICTATION</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="cloze" data-label="真题与挖空" data-keywords="cloze exam context 真题 挖空 填空 语境" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 1;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">真题与挖空</span>
+                <span class="sb-card-en">EXAM CONTEXT CLOZE</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="cloze">28 单元</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="cloze" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="cloze">真题语境</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="upgrade" data-label="替换与同根网" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 3;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">04</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">替换与同根网</span>
-            <span class="nav-item-en">LEXICAL MATRIX</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="dictation" data-label="听音拼写" data-keywords="dictation audio spelling 听写 听音 拼写 语音" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 2;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">听音拼写</span>
+                <span class="sb-card-en">AUDIO DICTATION</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="dictation">0 词掌握</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="dictation" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="dictation">0/1379 词</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="confusable" data-label="形近易混词" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 4;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">05</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">形近易混词</span>
-            <span class="nav-item-en">CONFUSABLE BRACKETS</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="upgrade" data-label="替换与同根网" data-keywords="upgrade lexical matrix 替换 同义 词根 派生" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 3;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"></line><line x1="15.7" y1="6.2" x2="8.3" y2="10.8"></line></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">替换与同根网</span>
+                <span class="sb-card-en">LEXICAL MATRIX</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="upgrade">同义/词根</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="upgrade" style="width: 100%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="upgrade">同义/词根</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="transverbs" data-label="翻译高频动词" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 5;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">06</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">翻译高频动词</span>
-            <span class="nav-item-en">TRANSLATION VERBS</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="confusable" data-label="形近易混词" data-keywords="confusable brackets 形近 易混 辨析 大括号" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 4;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">形近易混词</span>
+                <span class="sb-card-en">CONFUSABLE BRACKETS</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="confusable">0 组</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="confusable" style="width: 100%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="confusable">0 组对比</span>
+            </div>
+          </button>
+        </div>
+      </section>
 
-      <button type="button" data-tab="transsent" data-label="段落逐句翻译" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 6;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">07</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">段落逐句翻译</span>
-            <span class="nav-item-en">SENTENCE TRANSLATION</span>
-          </span>
-        </span>
-      </button>
+      <!-- Section 02: PRACTICE & DRILLS -->
+      <section class="sb-section" data-component="NavSection" data-sb-group="practice" data-collapsed="false">
+        <button type="button" class="sb-section-head" data-sb-toggle-group="practice" aria-expanded="true">
+          <span class="sb-section-label">02 实战演练 · PRACTICE &amp; DRILLS</span>
+          <svg class="sb-section-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 8 10 12 14 8"></polyline>
+          </svg>
+        </button>
+        <div class="sb-section-list">
+          <button type="button" data-tab="transverbs" data-label="翻译高频动词" data-keywords="translation verbs 翻译 动词 高频 搭配" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 5;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">翻译高频动词</span>
+                <span class="sb-card-en">TRANSLATION VERBS</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="transverbs">高频 0</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="transverbs" style="width: 100%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="transverbs">0 组表达</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="essay" data-label="作文回译默写" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 7;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">08</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">作文回译默写</span>
-            <span class="nav-item-en">ESSAY DICTATION</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="transsent" data-label="段落逐句翻译" data-keywords="sentence translation 段落 逐句 翻译 真题" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 6;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"></path><path d="M4 14l6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">段落逐句翻译</span>
+                <span class="sb-card-en">SENTENCE TRANSLATION</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="transsent">0 篇真题</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="transsent" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="transsent">0/0 句</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="reader" data-label="外刊精读" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 8;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">09</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">外刊精读</span>
-            <span class="nav-item-en">EDITORIAL READER</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="essay" data-label="作文回译默写" data-keywords="essay dictation 作文 写作 回译 默写 范文" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 7;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">作文回译默写</span>
+                <span class="sb-card-en">ESSAY DICTATION</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="essay">写作冲刺</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="essay" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="essay">0/0 句</span>
+            </div>
+          </button>
 
-      <button type="button" data-tab="corpus" data-label="全词库与导出" data-active="false" class="tab-btn nav-drawer-item" style="--stagger-idx: 9;">
-        <span class="nav-item-inner">
-          <span class="nav-item-idx">10</span>
-          <span class="nav-item-copy">
-            <span class="nav-item-cn">全词库与导出</span>
-            <span class="nav-item-en">CORPUS &amp; ARCHIVE</span>
-          </span>
-        </span>
-      </button>
+          <button type="button" data-tab="reader" data-label="外刊精读" data-keywords="editorial reader economist 外刊 精读 阅读 荧光笔" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 8;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">外刊精读</span>
+                <span class="sb-card-en">EDITORIAL READER</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="reader">外刊 2 篇</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="reader" style="width: 0%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="reader">0/2 篇已读</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 03: CORPUS & ARCHIVES -->
+      <section class="sb-section" data-component="NavSection" data-sb-group="archive" data-collapsed="false">
+        <button type="button" class="sb-section-head" data-sb-toggle-group="archive" aria-expanded="true">
+          <span class="sb-section-label">03 研习档案 · CORPUS &amp; ARCHIVES</span>
+          <svg class="sb-section-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 8 10 12 14 8"></polyline>
+          </svg>
+        </button>
+        <div class="sb-section-list">
+          <button type="button" data-tab="corpus" data-label="全词库与导出" data-keywords="corpus archive export backup 全词库 导出 备份" data-active="false" class="tab-btn sb-card" style="--stagger-idx: 9;">
+            <div class="sb-card-main">
+              <span class="sb-card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5" rx="1"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+              </span>
+              <span class="sb-card-copy">
+                <span class="sb-card-cn">全词库与导出</span>
+                <span class="sb-card-en">CORPUS &amp; ARCHIVE</span>
+              </span>
+              <span class="sb-card-badge" data-sb-badge="corpus">1,379 词</span>
+              <span class="sb-active-pill">当前学习</span>
+            </div>
+            <div class="sb-hero-progress">
+              <div class="sb-hero-bar-track"><div class="sb-hero-bar-fill" data-sb-bar="corpus" style="width: 100%;"></div></div>
+              <span class="sb-hero-stat" data-sb-stat="corpus">1,379 词库</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <div id="sb-empty-search" class="hidden sb-empty-search">未匹配到相关研习模块，按 Esc 清除检索</div>
     </nav>
 
-    <div class="nav-drawer-foot">
-      <span><kbd class="nav-drawer-kbd">[</kbd>切换 · <kbd class="nav-drawer-kbd">Esc</kbd>关</span>
-      <button id="btn-open-cover" type="button" class="nav-foot-cover-btn" title="回到花瓣飘落封面">封面 ✦</button>
+    <!-- Component: DailyGoalWidget -->
+    <div class="sb-goal-wrap" data-component="DailyGoalWidget">
+      <button id="sb-goal-card" type="button" class="sb-goal-card" title="点击打开每日学习目标与打卡日历">
+        <div class="sb-goal-head">
+          <span class="sb-goal-kicker">今日学习进度 · TODAY'S GOAL</span>
+          <span id="sb-goal-status" class="text-[9.5px] font-semibold text-[#244436] tabular-nums">目标 20 词</span>
+        </div>
+        <div class="sb-goal-body">
+          <div class="sb-ring-box" aria-hidden="true">
+            <svg class="sb-ring-svg" viewBox="0 0 44 44">
+              <circle class="sb-ring-track" cx="22" cy="22" r="18"></circle>
+              <circle id="sb-ring-fill" class="sb-ring-fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+            </svg>
+            <span id="sb-ring-pct" class="sb-ring-pct">0%</span>
+          </div>
+          <div class="sb-goal-metrics">
+            <div id="sb-goal-line" class="sb-goal-line">已学 0 词 · 耗时 1 min</div>
+            <div class="sb-goal-bar-track">
+              <div id="sb-goal-bar-fill" class="sb-goal-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="sb-goal-line-sub">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#244436]"></span>
+              <span id="sb-goal-streak">连续打卡 0 天</span>
+            </div>
+          </div>
+        </div>
+      </button>
     </div>
+
+    <!-- Component: SidebarFooter -->
+    <footer class="sb-footer" data-component="SidebarFooter">
+      <button id="sb-user-profile" type="button" class="sb-user-btn" title="查看学习打卡与目标设置">
+        <span class="sb-avatar" aria-hidden="true">研</span>
+        <span class="sb-user-copy">
+          <span class="sb-user-name">研习生</span>
+          <span class="sb-user-goal">冲刺 550+</span>
+        </span>
+      </button>
+
+      <span class="sb-kbd-hint" aria-hidden="true">
+        <kbd class="nav-drawer-kbd">↑↓</kbd>切换 · <kbd class="nav-drawer-kbd">Esc</kbd>
+      </span>
+
+      <button id="btn-sb-settings" type="button" class="sb-gear-btn" aria-label="快捷系统设置" aria-expanded="false" aria-controls="sb-settings-pop" title="系统设置与快捷操作">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- Real Quick Settings Popover -->
+      <div id="sb-settings-pop" class="hidden sb-settings-pop" role="menu" aria-label="研习室快捷设置">
+        <button type="button" class="sb-settings-item" data-sb-setting="checkin">
+          <span>每日目标与打卡日历</span>
+          <span id="sb-set-goal-val" class="sb-settings-val">20 词/天</span>
+        </button>
+        <button type="button" class="sb-settings-item" data-sb-setting="accent">
+          <span>朗读口音切换</span>
+          <span id="sb-set-accent-val" class="sb-settings-val">美音 US</span>
+        </button>
+        <button type="button" class="sb-settings-item" data-sb-setting="sound">
+          <span>按键与反馈音效</span>
+          <span id="sb-set-sound-val" class="sb-settings-val">开启</span>
+        </button>
+        <button type="button" class="sb-settings-item" data-sb-setting="ai">
+          <span>AI 翻译精批设置</span>
+          <span class="sb-settings-val">BYOK</span>
+        </button>
+        <button type="button" class="sb-settings-item" data-sb-setting="cover">
+          <span>回到花瓣飘落封面</span>
+          <span class="sb-settings-val">✦</span>
+        </button>
+      </div>
+    </footer>
   </aside>
 
   <div id="app-canvas" class="app-canvas space-y-5">
@@ -9533,6 +10276,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("deck-progress-bar").style.width = `${pct}%`;
       renderUnitSelect();
       renderCheckinBadge();
+      if (typeof renderSidebarWorkbench === "function") renderSidebarWorkbench();
     }
 
     function renderScopeFilters() {
@@ -10389,7 +11133,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneTriggerLabel) cloneTriggerLabel.textContent = "闪卡精研";
       const cloneDrawer = clone.querySelector("#nav-drawer");
       if (cloneDrawer) cloneDrawer.setAttribute("aria-hidden", "true");
-      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#rd-sel-bar", "#rd-word-popover", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace", "#rd-import-box", "#reader-view-article"].forEach(sel => {
+      const cloneSbSearch = clone.querySelector("#sb-search-input");
+      if (cloneSbSearch) cloneSbSearch.value = "";
+      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#rd-sel-bar", "#rd-word-popover", "#sb-settings-pop", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace", "#rd-import-box", "#reader-view-article"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -10451,21 +11197,204 @@ Check your Browserslist config to be sure that your targets are set up correctly
     const navBackdropEl = document.getElementById("nav-backdrop");
     const navDrawerEl = document.getElementById("nav-drawer");
     const btnCloseDrawer = document.getElementById("btn-close-drawer");
+    const sbSearchInput = document.getElementById("sb-search-input");
+    const sbEmptySearch = document.getElementById("sb-empty-search");
+    const sbSettingsBtn = document.getElementById("btn-sb-settings");
+    const sbSettingsPop = document.getElementById("sb-settings-pop");
+    const SB_SESSION_START = Date.now();
+    const SB_RING_CIRCUMFERENCE = 2 * Math.PI * 18; // r=18 -> ~113.1
     let navDrawerCloseTimer = null;
+    let sbKbdIndex = -1;
 
     function isNavDrawerOpen() {
       return document.body.classList.contains("drawer-open");
     }
 
-    function openNavDrawer() {
+    function closeSidebarSettingsPop() {
+      if (sbSettingsPop) sbSettingsPop.classList.add("hidden");
+      if (sbSettingsBtn) sbSettingsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function getVisibleSidebarCards() {
+      if (!navDrawerEl) return [];
+      return Array.from(navDrawerEl.querySelectorAll(".sb-card")).filter(card => {
+        if (card.classList.contains("is-filtered-out")) return false;
+        const sec = card.closest(".sb-section");
+        if (sec && (sec.classList.contains("is-hidden-group") || sec.dataset.collapsed === "true")) return false;
+        return true;
+      });
+    }
+
+    function clearSidebarKbdFocus() {
+      sbKbdIndex = -1;
+      if (!navDrawerEl) return;
+      navDrawerEl.querySelectorAll(".sb-card.is-kbd-focus").forEach(c => c.classList.remove("is-kbd-focus"));
+    }
+
+    function moveSidebarKbdFocus(delta) {
+      const visible = getVisibleSidebarCards();
+      if (!visible.length) return;
+      if (sbKbdIndex < 0) {
+        const curActive = visible.findIndex(c => c.dataset.active === "true");
+        sbKbdIndex = curActive >= 0 ? (curActive + delta + visible.length) % visible.length : (delta > 0 ? 0 : visible.length - 1);
+      } else {
+        sbKbdIndex = (sbKbdIndex + delta + visible.length) % visible.length;
+      }
+      navDrawerEl.querySelectorAll(".sb-card.is-kbd-focus").forEach(c => c.classList.remove("is-kbd-focus"));
+      const target = visible[sbKbdIndex];
+      if (target) {
+        target.classList.add("is-kbd-focus");
+        target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function activateSidebarKbdFocus() {
+      const visible = getVisibleSidebarCards();
+      if (!visible.length) return;
+      const target = (sbKbdIndex >= 0 && visible[sbKbdIndex]) ? visible[sbKbdIndex] : visible[0];
+      if (target) {
+        target.click();
+      }
+    }
+
+    function filterSidebarModules(rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      clearSidebarKbdFocus();
+      if (!navDrawerEl) return;
+      let totalVisible = 0;
+      navDrawerEl.querySelectorAll(".sb-section").forEach(sec => {
+        let groupVisible = 0;
+        sec.querySelectorAll(".sb-card").forEach(card => {
+          const hay = [
+            card.dataset.label || "",
+            card.dataset.tab || "",
+            card.dataset.keywords || "",
+            (card.querySelector(".sb-card-en") && card.querySelector(".sb-card-en").textContent) || ""
+          ].join(" ").toLowerCase();
+          const match = !q || hay.includes(q);
+          card.classList.toggle("is-filtered-out", !match);
+          if (match) {
+            groupVisible++;
+            totalVisible++;
+          }
+        });
+        sec.classList.toggle("is-hidden-group", groupVisible === 0);
+        if (q && groupVisible > 0) {
+          sec.dataset.collapsed = "false";
+          const headBtn = sec.querySelector(".sb-section-head");
+          if (headBtn) headBtn.setAttribute("aria-expanded", "true");
+        }
+      });
+      if (sbEmptySearch) sbEmptySearch.classList.toggle("hidden", totalVisible > 0);
+    }
+
+    function renderSidebarWorkbench() {
+      if (!navDrawerEl) return;
+      const all = typeof getAllWords === "function" ? getAllWords() : [];
+      const totalWords = all.length || 1379;
+      let fcMastered = 0, dictMastered = 0, examCount = 0;
+      all.forEach(w => {
+        if (typeof getWordProgress === "function" && getWordProgress(w.id).level >= 3) fcMastered++;
+        if (typeof getDictProgress === "function" && getDictProgress(w.id).level >= 3) dictMastered++;
+        if (w.examSentence || w.ex) examCount++;
+      });
+
+      const confGroups = typeof ensureConfusableGroups === "function" ? ensureConfusableGroups() : ((typeof appState !== "undefined" && Array.isArray(appState.confusableGroups)) ? appState.confusableGroups : []);
+      const tvCats = typeof ensureTransVerbGroups === "function" ? ensureTransVerbGroups() : ((typeof appState !== "undefined" && Array.isArray(appState.transVerbGroups)) ? appState.transVerbGroups : []);
+      const tvEntries = tvCats.reduce((sum, c) => sum + ((c && Array.isArray(c.items)) ? c.items.length : 0), 0);
+      const tsEssays = typeof ensureTransPassages === "function" ? ensureTransPassages() : ((typeof appState !== "undefined" && Array.isArray(appState.transPassages)) ? appState.transPassages : []);
+      let tsTotal = 0, tsDone = 0;
+      tsEssays.forEach(es => {
+        const sents = Array.isArray(es.sentences) ? es.sentences : [];
+        tsTotal += sents.length;
+        sents.forEach(s => {
+          if (typeof isTransSentCounted === "function" ? isTransSentCounted(s) : !!(s && s.done)) tsDone++;
+        });
+      });
+      const essayList = typeof ensureEssayPassages === "function" ? ensureEssayPassages() : ((typeof appState !== "undefined" && Array.isArray(appState.essayPassages)) ? appState.essayPassages : []);
+      const essayPracticed = essayList.filter(item => item && ((Number(item.recites) || 0) > 0 || (Number(item.attempts) || 0) > 0)).length;
+      const rdList = typeof ensureReaderArticles === "function" ? ensureReaderArticles() : ((typeof appState !== "undefined" && Array.isArray(appState.readerArticles)) ? appState.readerArticles : []);
+      const rdRead = rdList.filter(a => a && a.read).length;
+
+      const setMod = (tab, badgeText, statText, pct) => {
+        const b = navDrawerEl.querySelector(`[data-sb-badge="${tab}"]`);
+        const s = navDrawerEl.querySelector(`[data-sb-stat="${tab}"]`);
+        const bar = navDrawerEl.querySelector(`[data-sb-bar="${tab}"]`);
+        if (b) b.textContent = badgeText;
+        if (s) s.textContent = statText;
+        if (bar) bar.style.width = `${Math.max(0, Math.min(100, Math.round(pct)))}%`;
+      };
+
+      const fcPct = totalWords ? (fcMastered / totalWords) * 100 : 0;
+      const dictPct = totalWords ? (dictMastered / totalWords) * 100 : 0;
+      const tsPct = tsTotal ? (tsDone / tsTotal) * 100 : 0;
+      const essayPct = essayList.length ? (essayPracticed / essayList.length) * 100 : 0;
+      const rdPct = rdList.length ? (rdRead / rdList.length) * 100 : 0;
+
+      setMod("flashcard", `${fcMastered}/${totalWords}`, `${fcMastered}/${totalWords} 词`, fcPct);
+      setMod("cloze", `28 单元`, `${examCount} 语境题`, fcPct);
+      setMod("dictation", dictMastered ? `${Math.round(dictPct)}% 掌握` : `${dictMastered} 词`, `${dictMastered}/${totalWords} 词`, dictPct);
+      setMod("upgrade", "同义/词根", `${totalWords.toLocaleString()} 词网`, 100);
+      setMod("confusable", `${confGroups.length} 组`, `${confGroups.length} 组辨析`, 100);
+      setMod("transverbs", `高频 ${tvEntries}`, `${tvEntries} 组动词`, 100);
+      setMod("transsent", `${tsEssays.length} 篇真题`, `${tsDone}/${tsTotal} 句`, tsPct);
+      setMod("essay", `${essayList.length} 句范文`, `${essayPracticed}/${essayList.length} 句`, essayPct);
+      setMod("reader", `外刊 ${rdList.length} 篇`, `${rdRead}/${rdList.length} 篇已读`, rdPct);
+      setMod("corpus", `${totalWords.toLocaleString()} 词`, `${totalWords.toLocaleString()} 词库`, 100);
+
+      // Update DailyGoalWidget
+      if (typeof getDayRecord === "function" && typeof getTodayKey === "function") {
+        const todayRec = getDayRecord(getTodayKey());
+        const todayCount = (todayRec && Array.isArray(todayRec.masteredIds)) ? todayRec.masteredIds.length : 0;
+        const goal = (typeof appState !== "undefined" && appState.dailyGoal) ? appState.dailyGoal : 20;
+        const pct = goal ? Math.min(100, Math.round((todayCount / goal) * 100)) : 0;
+        const studyMins = Math.max(1, Math.round((Date.now() - SB_SESSION_START) / 60000) + Math.floor(todayCount * 0.6));
+        const streak = (typeof appState !== "undefined" && appState.streak) ? appState.streak : 0;
+
+        const ringFill = document.getElementById("sb-ring-fill");
+        const ringPct = document.getElementById("sb-ring-pct");
+        const goalStatus = document.getElementById("sb-goal-status");
+        const goalLine = document.getElementById("sb-goal-line");
+        const goalBar = document.getElementById("sb-goal-bar-fill");
+        const goalStreak = document.getElementById("sb-goal-streak");
+        if (ringFill) {
+          ringFill.setAttribute("stroke-dasharray", SB_RING_CIRCUMFERENCE.toFixed(1));
+          ringFill.setAttribute("stroke-dashoffset", (SB_RING_CIRCUMFERENCE * (1 - pct / 100)).toFixed(1));
+        }
+        if (ringPct) ringPct.textContent = `${pct}%`;
+        if (goalStatus) goalStatus.textContent = todayRec.checkedIn ? "✓ 今日已达标" : `目标 ${goal} 词`;
+        if (goalLine) goalLine.textContent = `已学 ${todayCount} 词 · 耗时 ${studyMins} min`;
+        if (goalBar) goalBar.style.width = `${pct}%`;
+        if (goalStreak) goalStreak.textContent = `连续打卡 ${streak} 天`;
+
+        const setGoalVal = document.getElementById("sb-set-goal-val");
+        if (setGoalVal) setGoalVal.textContent = `${goal} 词/天`;
+      }
+
+      const accChk = document.getElementById("toggle-accent");
+      const setAccVal = document.getElementById("sb-set-accent-val");
+      if (setAccVal && accChk) setAccVal.textContent = accChk.checked ? "英音 UK" : "美音 US";
+      const setSoundVal = document.getElementById("sb-set-sound-val");
+      if (setSoundVal && typeof appState !== "undefined") setSoundVal.textContent = appState.soundMuted ? "静音" : "开启";
+    }
+
+    function openNavDrawer(focusSearch = false) {
       if (navDrawerCloseTimer) {
         clearTimeout(navDrawerCloseTimer);
         navDrawerCloseTimer = null;
       }
       blurSpellProxies();
+      closeSidebarSettingsPop();
+      renderSidebarWorkbench();
       document.body.classList.add("drawer-open");
       if (navTriggerBtn) navTriggerBtn.setAttribute("aria-expanded", "true");
       if (navDrawerEl) navDrawerEl.setAttribute("aria-hidden", "false");
+      if (focusSearch && sbSearchInput) {
+        setTimeout(() => {
+          sbSearchInput.focus();
+          sbSearchInput.select();
+        }, 90);
+      }
     }
 
     function closeNavDrawer() {
@@ -10473,6 +11402,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
         clearTimeout(navDrawerCloseTimer);
         navDrawerCloseTimer = null;
       }
+      closeSidebarSettingsPop();
+      clearSidebarKbdFocus();
+      if (sbSearchInput && sbSearchInput.value) {
+        sbSearchInput.value = "";
+        filterSidebarModules("");
+      }
+      if (sbSearchInput && document.activeElement === sbSearchInput) sbSearchInput.blur();
       document.body.classList.remove("drawer-open");
       if (navTriggerBtn) navTriggerBtn.setAttribute("aria-expanded", "false");
       if (navDrawerEl) navDrawerEl.setAttribute("aria-hidden", "true");
@@ -10497,6 +11433,84 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
     if (navBackdropEl) {
       navBackdropEl.addEventListener("click", closeNavDrawer);
+    }
+
+    // Sidebar Workbench Event Listeners (Collapsible Sections, Live Search, DailyGoalWidget, Footer Settings)
+    if (navDrawerEl) {
+      navDrawerEl.querySelectorAll(".sb-section-head[data-sb-toggle-group]").forEach(headBtn => {
+        headBtn.addEventListener("click", () => {
+          const sec = headBtn.closest(".sb-section");
+          if (!sec) return;
+          const next = sec.dataset.collapsed !== "true";
+          sec.dataset.collapsed = String(next);
+          headBtn.setAttribute("aria-expanded", String(!next));
+        });
+      });
+    }
+    if (sbSearchInput) {
+      sbSearchInput.addEventListener("input", () => filterSidebarModules(sbSearchInput.value));
+    }
+    const sbGoalCardBtn = document.getElementById("sb-goal-card");
+    const sbUserProfileBtn = document.getElementById("sb-user-profile");
+    [sbGoalCardBtn, sbUserProfileBtn].forEach(el => {
+      if (!el) return;
+      el.addEventListener("click", e => {
+        e.currentTarget.blur();
+        closeNavDrawer();
+        if (typeof renderCheckinModal === "function") renderCheckinModal();
+        const modal = document.getElementById("checkin-modal");
+        if (modal) modal.classList.remove("hidden");
+      });
+    });
+    if (sbSettingsBtn && sbSettingsPop) {
+      sbSettingsBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        e.currentTarget.blur();
+        renderSidebarWorkbench();
+        const opening = sbSettingsPop.classList.contains("hidden");
+        sbSettingsPop.classList.toggle("hidden", !opening);
+        sbSettingsBtn.setAttribute("aria-expanded", String(opening));
+      });
+      sbSettingsPop.addEventListener("click", e => {
+        const item = e.target.closest("button[data-sb-setting]");
+        if (!item) return;
+        const action = item.dataset.sbSetting;
+        if (action === "checkin") {
+          closeNavDrawer();
+          if (typeof renderCheckinModal === "function") renderCheckinModal();
+          const modal = document.getElementById("checkin-modal");
+          if (modal) modal.classList.remove("hidden");
+        } else if (action === "accent") {
+          const accChk = document.getElementById("toggle-accent");
+          if (accChk) {
+            accChk.checked = !accChk.checked;
+            accChk.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          renderSidebarWorkbench();
+        } else if (action === "sound") {
+          appState.soundMuted = !appState.soundMuted;
+          saveState();
+          if (typeof renderSoundButtons === "function") renderSoundButtons();
+          if (!appState.soundMuted && typeof SoundEngine !== "undefined" && SoundEngine.playKey) SoundEngine.playKey();
+          renderSidebarWorkbench();
+        } else if (action === "ai") {
+          closeNavDrawer();
+          const aiBtn = document.getElementById("btn-ts-ai-settings");
+          if (aiBtn) aiBtn.click();
+          else {
+            const aiModal = document.getElementById("ts-ai-modal");
+            if (aiModal) aiModal.classList.remove("hidden");
+          }
+        } else if (action === "cover") {
+          closeNavDrawer();
+          if (typeof openCover === "function") openCover();
+        }
+      });
+      document.addEventListener("mousedown", e => {
+        if (!sbSettingsPop.classList.contains("hidden") && !sbSettingsPop.contains(e.target) && !sbSettingsBtn.contains(e.target)) {
+          closeSidebarSettingsPop();
+        }
+      });
     }
 
     // TAB SWITCHING
@@ -16083,8 +17097,44 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (e.key === "Escape") checkinModal.classList.add("hidden");
         return;
       }
+      // Global Cmd/Ctrl + K: Open Sidebar Workbench & Focus Module Search
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openNavDrawer(true);
+        return;
+      }
       if (isNavDrawerOpen()) {
-        if (e.key === "Escape" || (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === "[")) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          if (sbSettingsPop && !sbSettingsPop.classList.contains("hidden")) {
+            closeSidebarSettingsPop();
+          } else if (sbSearchInput && sbSearchInput.value) {
+            sbSearchInput.value = "";
+            filterSidebarModules("");
+          } else {
+            closeNavDrawer();
+          }
+          return;
+        }
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          moveSidebarKbdFocus(1);
+          return;
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          moveSidebarKbdFocus(-1);
+          return;
+        }
+        if (e.key === "Enter") {
+          const inSearch = sbSearchInput && document.activeElement === sbSearchInput;
+          if (inSearch || sbKbdIndex >= 0) {
+            e.preventDefault();
+            activateSidebarKbdFocus();
+          }
+          return;
+        }
+        if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === "[" && document.activeElement !== sbSearchInput) {
           e.preventDefault();
           closeNavDrawer();
         }
