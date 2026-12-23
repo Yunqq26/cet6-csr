@@ -8914,6 +8914,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     const DEFAULT_READER_ARTICLES = [
       {
+        id: "rd_frictionless_life",
+        title: "The Hidden Price of a Frictionless Life",
+        subtitle: "When everyday errands are engineered into solitary taps, something quieter disappears along with the waiting lines.",
+        source: "THE EDITORIAL DIGEST",
+        topic: "文化与观点",
+        date: "2026-12",
+        bookmarked: false,
+        read: false,
+        progress: 0,
+        blocks: [
+          { type: "p", text: "For the past two decades, Silicon Valley designers and corporate strategists have treated \"friction\" as an unalloyed evil. From one-click ordering and algorithmic playlists to silent, contactless checkouts, modern commerce promises a world where every minor delay is engineered away. The underlying assumption seems self-evident: the less effort daily life demands, the happier and more productive people become." },
+          { type: "p", text: "Yet sociologists and behavioral researchers increasingly question whether total convenience delivers on that promise. When everyday errands are stripped of small pauses and brief human encounters, something quieter disappears along with the waiting lines. A quick exchange with a neighborhood grocer, an unplanned chat at a public library, or the mild effort of navigating an unfamiliar street used to supply what urban theorists call \"weak ties\"—casual interactions that build a background sense of belonging and social trust. Replacing them with solitary taps on a screen may save minutes, while gradually turning shared neighborhoods into collections of isolated consumers." },
+          { type: "p", text: "The cost is not merely civic; it is also psychological. Experiments in behavioral economics repeatedly show that people derive deeper satisfaction from outcomes that require a modest degree of personal investment. Just as a meal cooked from scratch tends to feel more rewarding than an identical dish delivered in a plastic container, hobbies, friendships, and even travel become more memorable when they involve small obstacles overcome together. By smoothing away every trace of effort, ultra-convenient platforms risk flattening rich experience into passive consumption—leaving users oddly restless even when every desire is met within seconds." },
+          { type: "p", text: "Still, romanticizing inconvenience misses the mark. Nobody longs for crashing ticketing websites, endless hospital queues, or labyrinthine administrative paperwork. Critics of frictionless design are not arguing that daily life should be made artificially harder, nor that digital efficiency has no place in modern society. Rather, they draw a sharp distinction between pointless bureaucratic drag, which merely wastes time and drains dignity, and meaningful social friction, which invites patience, curiosity, and human connection. The flaw lies less in technology's capacity to accelerate tasks than in a commercial model that treats every pause as a defect to be monetized away." },
+          { type: "p", text: "Reclaiming balance does not require abandoning smartphones or retreating to an idealized past. It begins with resisting the reflex to optimize every waking hour for sheer speed. Choosing an occasional face-to-face conversation over an automated chat, or tolerating a brief detour instead of letting an algorithm pre-select every experience, may look inefficient on paper. In practice, those small, deliberate pockets of friction are often what keep modern life feeling genuinely human." }
+        ],
+        highlights: []
+      },
+      {
         id: "rd_ai_classrooms",
         title: "The Quiet Revolution of AI in Modern Classrooms",
         subtitle: "Artificial intelligence is reshaping how universities teach, but human judgment remains irreplaceable.",
@@ -17239,6 +17258,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
     function ensureReaderArticles() {
       if (!Array.isArray(appState.readerArticles)) {
         appState.readerArticles = cloneDefaultReaderArticles();
+      } else {
+        const dismissed = new Set(Array.isArray(appState.dismissedReaderIds) ? appState.dismissedReaderIds : []);
+        const existingIds = new Set(appState.readerArticles.map(a => a.id));
+        const missing = cloneDefaultReaderArticles().filter(a => !existingIds.has(a.id) && !dismissed.has(a.id));
+        if (missing.length) {
+          appState.readerArticles = [...missing, ...appState.readerArticles];
+        }
       }
       return appState.readerArticles;
     }
