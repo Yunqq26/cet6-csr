@@ -5919,11 +5919,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
               不会，去精研学习 ↗
             </button>
             <button id="btn-dict-hint-cn" class="text-[#6E7781] hover:text-[#2D5A4C] transition cursor-pointer bg-transparent border-0">
-              显示中文释义
+              显示中文释义 (Tab)
             </button>
             <span class="text-[#E0DED6]">·</span>
             <button id="btn-dict-tab-hint" class="text-[#6E7781] hover:text-[#2D5A4C] transition cursor-pointer bg-transparent border-0">
-              填入当前字母 (Tab)
+              提示当前字母 (1)
             </button>
             <span class="text-[#E0DED6]">·</span>
             <button id="btn-dict-skip" class="text-[#6E7781] hover:text-[#1F2328] transition cursor-pointer bg-transparent border-0">
@@ -5937,7 +5937,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       <div class="hidden sm:flex items-center justify-center gap-5 text-xs text-[#6E7781] pt-1">
         <span>直接键入字母</span>
         <span><span class="kbd-hint">Enter</span> 下一个</span>
-        <span><span class="kbd-hint">Tab</span> 填充字母</span>
+        <span><span class="kbd-hint">Tab</span> 显示释义</span>
+        <span><span class="kbd-hint">1</span> 提示字母</span>
         <span><span class="kbd-hint">Shift</span> 重播发音</span>
         <span><span class="kbd-hint">Esc</span> 不会去学习</span>
         <span><span class="kbd-hint">→</span> 跳过</span>
@@ -12420,12 +12421,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       e.currentTarget.blur();
       jumpToLearnWord(currentDict, "dictation");
     });
-    document.getElementById("btn-dict-hint-cn").addEventListener("click", e => {
-      e.currentTarget.blur();
+    function revealDictationMeaning() {
       if (!currentDict) return;
       document.getElementById("dict-meaning-cn").textContent = currentDict.cn;
       document.getElementById("dict-meaning-sub").textContent = currentDict.rem || currentDict.en || "";
       document.getElementById("dict-meaning-bar").classList.remove("hidden");
+    }
+    document.getElementById("btn-dict-hint-cn").addEventListener("click", e => {
+      e.currentTarget.blur();
+      revealDictationMeaning();
     });
     document.getElementById("btn-dict-tab-hint").addEventListener("click", e => {
       e.currentTarget.blur();
@@ -12831,6 +12835,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
           return;
         }
         if (e.key === "Tab") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (mode === "dictation") revealDictationMeaning();
+          else speller.hintCurrent();
+          return;
+        }
+        if (mode === "dictation" && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "1" || e.code === "Digit1" || e.code === "Numpad1")) {
           e.preventDefault();
           e.stopPropagation();
           speller.hintCurrent();
@@ -17830,11 +17841,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
           else if (currentCloze) speak(currentCloze.w, dictSpeed);
           return;
         }
-        // Tab fills current letter as light-gray progressive hint
+        // Dictation: Tab reveals Chinese meaning, 1 hints current letter (Cloze keeps Tab as letter hint)
         if (e.key === "Tab") {
           e.preventDefault();
-          if (isDictActive) dictSpeller.hintCurrent();
+          if (isDictActive) revealDictationMeaning();
           else clozeSpeller.hintCurrent();
+          return;
+        }
+        if (isDictActive && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "1" || e.code === "Digit1" || e.code === "Numpad1")) {
+          e.preventDefault();
+          dictSpeller.hintCurrent();
           return;
         }
         // ArrowRight skips to next word
