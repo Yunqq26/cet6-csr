@@ -1728,8 +1728,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     /* Left Page: Compact Directory Index Card */
     .ej-dir-head {
-      padding: 18px 20px 14px;
+      padding: 16px 18px 13px;
       border-bottom: 1px solid rgba(164, 146, 114, 0.2);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
     .ej-dir-title {
       font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'Newsreader', Georgia, serif;
@@ -1745,25 +1749,169 @@ Check your Browserslist config to be sure that your targets are set up correctly
       color: rgba(27, 42, 36, 0.52);
       margin-top: 3px;
     }
+    .ej-dir-toggle-all {
+      border: 1px solid rgba(31, 74, 61, 0.16);
+      background: rgba(255, 255, 255, 0.8);
+      color: rgba(31, 74, 61, 0.85);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .ej-dir-toggle-all:hover {
+      background: #EDF4F1;
+      border-color: rgba(31, 74, 61, 0.35);
+      color: #1F4A3D;
+    }
     .ej-dir-list {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 416px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(31, 74, 61, 0.16) transparent;
     }
+    .ej-dir-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .ej-dir-list::-webkit-scrollbar-thumb {
+      background: rgba(31, 74, 61, 0.18);
+      border-radius: 9999px;
+    }
+
+    /* Collapsible Topic Folder Tree */
+    .ej-folder {
+      border-bottom: 1px solid rgba(164, 146, 114, 0.18);
+    }
+    .ej-folder:last-child {
+      border-bottom: none;
+    }
+    .ej-folder-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 10px 14px;
+      border: none;
+      background: rgba(246, 243, 235, 0.62);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease;
+    }
+    .ej-folder-head:hover {
+      background: rgba(235, 231, 219, 0.68);
+    }
+    .ej-folder[data-has-active="true"] .ej-folder-head {
+      background: rgba(230, 239, 233, 0.56);
+    }
+    .ej-folder-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .ej-folder-chevron {
+      width: 13px;
+      height: 13px;
+      color: rgba(31, 74, 61, 0.62);
+      flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ej-folder[data-collapsed="true"] .ej-folder-chevron {
+      transform: rotate(-90deg);
+    }
+    .ej-folder-icon {
+      width: 14px;
+      height: 14px;
+      color: #1F4A3D;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+    .ej-folder-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1B2A24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ej-folder[data-has-active="true"] .ej-folder-name {
+      color: #1F4A3D;
+    }
+    .ej-folder-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ej-folder-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(31, 74, 61, 0.78);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(31, 74, 61, 0.14);
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ej-folder-add {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1px solid rgba(31, 74, 61, 0.18);
+      background: rgba(255, 255, 255, 0.88);
+      color: #1F4A3D;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .ej-folder-head:hover .ej-folder-add,
+    .ej-folder-add:focus {
+      opacity: 1;
+    }
+    .ej-folder-add:hover {
+      background: #1F4A3D;
+      color: #FCFBF8;
+    }
+    .ej-folder-children {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(164, 146, 114, 0.14);
+      background: rgba(255, 254, 251, 0.65);
+    }
+    .ej-folder[data-collapsed="true"] .ej-folder-children {
+      display: none;
+    }
+
     .ej-dir-row {
       position: relative;
       display: grid;
-      grid-template-columns: 26px minmax(0, 1fr) auto;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      padding: 12px 16px 12px 18px;
+      padding: 10px 14px 10px 26px;
       border: none;
-      border-bottom: 1px solid rgba(164, 146, 114, 0.16);
+      border-bottom: 1px solid rgba(164, 146, 114, 0.13);
       background: transparent;
       text-align: left;
       cursor: pointer;
       transition: background 0.18s ease;
+    }
+    .ej-folder-children .ej-dir-row:last-child {
+      border-bottom: none;
     }
     .ej-dir-row::before {
       content: "";
@@ -1776,6 +1924,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       opacity: 0;
       transition: opacity 0.18s ease;
     }
+    .ej-dir-row::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(31, 74, 61, 0.12);
+    }
     .ej-dir-row:hover {
       background: rgba(222, 214, 198, 0.24);
     }
@@ -1787,7 +1944,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
     .ej-dir-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       color: rgba(112, 102, 86, 0.78);
@@ -1797,7 +1954,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       font-weight: 600;
     }
     .ej-dir-preview {
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.42;
       color: #26312C;
       display: -webkit-box;
@@ -1818,15 +1975,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
     .ej-dir-foot {
       margin-top: auto;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-top: 1px solid rgba(164, 146, 114, 0.2);
       background: rgba(249, 247, 241, 0.46);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      font-size: 12px;
-      color: rgba(27, 42, 36, 0.6);
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(27, 42, 36, 0.58);
       font-variant-numeric: tabular-nums;
+    }
+    .ej-topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #E6EFE9;
+      border: 1px solid rgba(31, 74, 61, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      color: #1F4A3D;
     }
     .ej-pager {
       grid-column: 2;
@@ -7218,8 +7388,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <button id="btn-essay-new-cancel" type="button" class="text-xs text-[#1B2A24]/50 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer">收起</button>
             </div>
             <input type="hidden" id="essay-edit-id" value="">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
               <input id="essay-new-title" type="text" placeholder="标题（可选，如：科技双刃剑开头段）" class="soft-input sm:col-span-2 px-3.5 py-2 text-xs">
+              <input id="essay-new-topic" type="text" list="essay-topic-datalist" placeholder="主题目录（如：科技与AI / 教育成长）" class="soft-input px-3.5 py-2 text-xs" autocomplete="off">
+              <datalist id="essay-topic-datalist"></datalist>
               <select id="essay-new-tag" class="soft-input px-3.5 py-2 text-xs cursor-pointer">
                 <option value="开头引入">结构：开头引入</option>
                 <option value="原因论证">结构：原因论证</option>
@@ -8844,10 +9016,25 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return order.map(id => byId.get(id));
     }
 
+    const DEFAULT_ESSAY_TOPICS = ["万能通用", "科技与AI", "教育与成长", "社会与治理", "传统文化", "环保与生态", "职场与发展"];
+
+    function inferEssayTopic(p) {
+      if (p && String(p.topic || "").trim()) return String(p.topic).trim();
+      const hay = `${p && p.title || ""} ${p && p.tag || ""} ${p && p.en || ""} ${p && p.cn || ""}`.toLowerCase();
+      if (/\bai\b|artificial intelligence|generative|algorithm|technolog|digital|automation|人工智能|科技|算法|数字/.test(hay)) return "科技与AI";
+      if (/culture|heritage|tradition|ancient|civilization|文化|传统|非遗/.test(hay)) return "传统文化";
+      if (/environment|climate|carbon|green|ecological|sustainable|环保|生态|低碳|绿色/.test(hay)) return "环保与生态";
+      if (/career|job market|employ|workplace|work\b|职场|就业|工作/.test(hay)) return "职场与发展";
+      if (/growth|student|campus|university|resilience|learning|education|成长|教育|校园|青年|挫折/.test(hay)) return "教育与成长";
+      if (/policymaker|regulation|governance|society|public|治理|社会|政策|措施/.test(hay)) return "社会与治理";
+      return "万能通用";
+    }
+
     const DEFAULT_ESSAY_PASSAGES = [
       {
         id: "essay_intro_trend",
         title: "热点趋势与观点亮明（万能开头）",
+        topic: "万能通用",
         tag: "开头引入",
         en: "In an era characterized by rapid technological advancement, few topics have sparked more heated debate than how we should strike a balance between efficiency and humanity. While some people voice concern over the potential disruptions brought by emerging trends, others remain optimistic about the unprecedented opportunities ahead. From my perspective, embracing innovation with rational guidance is the wisest path forward.",
         cn: "在一个以科技飞速发展为特征的时代，很少有话题能比我们如何在效率与人文之间取得平衡引发更激烈的讨论。尽管有些人对新兴趋势带来的潜在冲击表示担忧，另一些人却对前方前所未有的机遇保持乐观。在我看来，在理性引导下拥抱创新是最明智的前行之路。",
@@ -8858,6 +9045,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_cause_dual",
         title: "个人与社会双层动因（原因论证）",
+        topic: "万能通用",
         tag: "原因论证",
         en: "A multitude of factors account for this widespread phenomenon, among which two stand out prominently. First and foremost, the intensifying pace of modern life compels individuals to seek more efficient solutions to stay competitive. Furthermore, the rapid proliferation of digital platforms has lowered barriers to information, thereby amplifying its influence across society.",
         cn: "诸多因素造就了这一普遍现象，其中有两个尤为突出。首先，现代生活不断加快的节奏迫使个人寻找更高效的解决方案以保持竞争力。此外，数字平台的迅速普及降低了信息获取门槛，从而放大了它在全社会的影响力。",
@@ -8868,6 +9056,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_balance_tech",
         title: "科技与现象的双刃剑（正反辩证）",
+        topic: "科技与AI",
         tag: "正反辩证",
         en: "Admittedly, artificial intelligence has revolutionized the way we learn and work by boosting productivity to an unprecedented level. Nevertheless, over-reliance on automated tools may gradually erode our capacity for independent thinking and deep reflection. Therefore, rather than viewing technology as a replacement for human judgment, we ought to treat it as a powerful complement.",
         cn: "诚然，人工智能通过将生产力提升至前所未有的水平，彻底改变了我们学习和工作的方式。然而，过度依赖自动化工具可能会逐渐削弱我们独立思考和深度反思的能力。因此，我们不应将技术视为人类判断的替代品，而应当把它当作强有力的补充。",
@@ -8878,6 +9067,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_measures_collab",
         title: "多方协同治理方案（建议措施）",
+        topic: "社会与治理",
         tag: "建议措施",
         en: "To tackle this pressing issue effectively, concerted efforts from multiple fronts are urgently required. On the one hand, policymakers should enact sound regulations and allocate sufficient resources to establish a supportive environment. On the other hand, universities and individuals must cultivate a stronger sense of responsibility so that long-term progress can be sustained.",
         cn: "为了有效应对这一紧迫问题，亟需多方齐心协力。一方面，政策制定者应当出台完善法规并投入充足资源，以营造支持性的环境。另一方面，高校和个人必须培养更强的责任意识，从而使长远进步得以延续。",
@@ -8888,6 +9078,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_culture_modern",
         title: "传统文化的守正创新（文化社会）",
+        topic: "传统文化",
         tag: "文化社会",
         en: "Traditional culture serves as the spiritual anchor that binds a nation together across generations. By integrating time-honored values with contemporary creative expression, ancient wisdom can take on a new lease of life among young people. In doing so, we not only preserve our unique cultural heritage but also enrich the diversity of global civilization.",
         cn: "传统文化是跨越世代、将民族凝聚在一起的精神锚点。通过将历久弥新的价值理念与当代创意表达相融合，古老智慧能够在年轻人中间焕发新的生机。这样做，我们不仅保护了独特的文化遗产，也丰富了世界文明的多样性。",
@@ -8898,6 +9089,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_growth_resilience",
         title: "直面挫折与终身成长（青年成长）",
+        topic: "教育与成长",
         tag: "原因论证",
         en: "True personal growth rarely occurs within the boundaries of one's comfort zone. Every setback we encounter along the way offers a valuable opportunity to examine our shortcomings and sharpen our resilience. Equipped with perseverance and an open mind toward lifelong learning, young people can transform temporary obstacles into stepping stones toward excellence.",
         cn: "真正的个人成长很少发生在舒适区的边界之内。我们沿途遇到的每一次挫折，都提供了审视自身不足、磨砺韧性的宝贵契机。怀揣坚毅品格与终身学习的开放心态，年轻人能够将暂时的阻碍转化为迈向卓越的垫脚石。",
@@ -8908,6 +9100,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       {
         id: "essay_ending_call",
         title: "总结升华与未来展望（万能结尾）",
+        topic: "万能通用",
         tag: "结尾升华",
         en: "Taking all these considerations into account, we can safely conclude that meaningful change begins with concrete action today. Only when we combine lofty vision with persistent effort can we overcome the challenges that lie ahead. With shared commitment and foresight, a more prosperous and harmonious future is well within our reach.",
         cn: "综合以上考量，我们可以有把握地得出结论：有意义的改变始于当下的切实行动。唯有将远大愿景与不懈努力相结合，我们才能战胜前方的挑战。凭借共同的担当与远见，一个更加繁荣和谐的未来完全触手可及。",
@@ -8935,10 +9128,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
           seen.add(id);
           const attempts = Math.max(0, Number(p.attempts) || 0);
           const recites = (p.recites === undefined || p.recites === null) ? attempts : Math.max(0, Number(p.recites) || 0);
+          const title = String(p.title || en.slice(0, 28)).trim();
+          const tag = String(p.tag || "自定义").trim() || "自定义";
+          const topic = String(p.topic || "").trim() || inferEssayTopic({ title, tag, en, cn });
           return {
             id,
-            title: String(p.title || en.slice(0, 28)).trim(),
-            tag: String(p.tag || "自定义").trim() || "自定义",
+            title,
+            topic,
+            tag,
             en,
             cn,
             recites,
@@ -8962,6 +9159,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           order.push(p.id);
         } else {
           const existing = byId.get(p.id);
+          if (!existing.topic && p.topic) existing.topic = p.topic;
           existing.recites = Math.max(existing.recites || 0, p.recites || 0);
           existing.attempts = Math.max(existing.attempts || 0, p.attempts || 0);
           if (p.bestScore !== null) {
@@ -15357,8 +15555,26 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return Math.min(5, Math.max(Math.min(5, recites), scoreDots));
     }
 
+    const essayCollapsedTopics = new Set();
+
+    function getAllEssayTopicOptions() {
+      const set = new Set(DEFAULT_ESSAY_TOPICS);
+      ensureEssayPassages().forEach(p => {
+        const t = inferEssayTopic(p);
+        if (t) set.add(t);
+      });
+      return Array.from(set);
+    }
+
+    function syncEssayTopicDatalist() {
+      const dl = document.getElementById("essay-topic-datalist");
+      if (!dl) return;
+      dl.innerHTML = getAllEssayTopicOptions().map(t => `<option value="${escapeHtml(t)}"></option>`).join("");
+    }
+
     function renderEssayLibrary(autoSwitchTabOnSearch = false) {
       const passages = ensureEssayPassages();
+      syncEssayTopicDatalist();
       const countEl = document.getElementById("essay-count");
       if (countEl) {
         countEl.textContent = `${String(passages.length).padStart(2, "0")} 段`;
@@ -15367,8 +15583,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const query = (document.getElementById("essay-search").value || "").trim().toLowerCase();
       const searchMatched = passages.filter(p => {
         if (!query) return true;
+        const topic = inferEssayTopic(p);
         return (
           p.title.toLowerCase().includes(query) ||
+          topic.toLowerCase().includes(query) ||
           p.tag.toLowerCase().includes(query) ||
           p.en.toLowerCase().includes(query) ||
           p.cn.toLowerCase().includes(query)
@@ -15415,66 +15633,107 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const grid = document.getElementById("essay-grid");
       if (!grid) return;
 
-      const list = buckets[activeSec.key];
+      const rawList = buckets[activeSec.key];
+
+      // Group active section's passages by topic folder
+      const folderMap = new Map();
+      rawList.forEach(p => {
+        const topic = inferEssayTopic(p);
+        if (!folderMap.has(topic)) folderMap.set(topic, []);
+        folderMap.get(topic).push(p);
+      });
+      const folders = Array.from(folderMap.entries()).map(([topic, items]) => ({
+        topic,
+        folderKey: `${activeSec.key}::${topic}`,
+        items
+      }));
+
+      // Flatten passages in displayed folder order so Prev / Next flows smoothly across folders
+      const list = folders.flatMap(f => f.items);
       const total = list.length;
-      const totalPages = Math.max(1, Math.ceil(total / ESSAY_PAGE_SIZE));
-      if (essayPage > totalPages) essayPage = totalPages;
-      if (essayPage < 1) essayPage = 1;
 
       let selIdx = list.findIndex(p => p.id === essaySelectedId);
       if (total > 0 && selIdx < 0) {
-        selIdx = Math.min((essayPage - 1) * ESSAY_PAGE_SIZE, total - 1);
-        essaySelectedId = list[selIdx].id;
+        selIdx = 0;
+        essaySelectedId = list[0].id;
       } else if (total === 0) {
         essaySelectedId = null;
         selIdx = -1;
-      } else {
-        // Keep left directory page synced with selected item
-        essayPage = Math.floor(selIdx / ESSAY_PAGE_SIZE) + 1;
       }
-
-      const pageStart = (essayPage - 1) * ESSAY_PAGE_SIZE;
-      const pageItems = list.slice(pageStart, pageStart + ESSAY_PAGE_SIZE);
       const selected = selIdx >= 0 ? list[selIdx] : null;
 
-      // 2. Left Page: Compact Directory Index Card (fixed 6 items per page)
-      const dirRowsHtml = total > 0
-        ? pageItems.map((p, i) => {
-            const globalIdx = pageStart + i + 1;
-            const numStr = String(globalIdx).padStart(2, "0");
-            const dots = computeEssayMasteryDots(p);
-            const dotsHtml = Array.from({ length: 5 }, (_, d) => `<span class="ej-dot" data-filled="${d < dots}"></span>`).join("");
-            const isSel = selected && p.id === selected.id;
+      // Check whether all folders in this section are collapsed
+      const allCollapsed = folders.length > 0 && folders.every(f => !query && essayCollapsedTopics.has(f.folderKey));
+
+      // 2. Left Page: Collapsible Topic Directory Tree
+      let runningNum = 0;
+      const dirFoldersHtml = folders.length > 0
+        ? folders.map(f => {
+            const hasActive = !!(selected && f.items.some(item => item.id === selected.id));
+            const isCollapsed = !query && essayCollapsedTopics.has(f.folderKey);
+            const rowsHtml = f.items.map(p => {
+              runningNum++;
+              const numStr = String(runningNum).padStart(2, "0");
+              const dots = computeEssayMasteryDots(p);
+              const dotsHtml = Array.from({ length: 5 }, (_, d) => `<span class="ej-dot" data-filled="${d < dots}"></span>`).join("");
+              const isSel = selected && p.id === selected.id;
+              return `
+                <button type="button" class="ej-dir-row" data-essay-select="${escapeHtml(p.id)}" data-selected="${isSel}">
+                  <span class="ej-dir-num">${numStr}</span>
+                  <span class="ej-dir-preview">${escapeHtml(p.en)}</span>
+                  <span class="ej-dots" aria-label="熟练度 ${dots}/5">${dotsHtml}</span>
+                </button>
+              `;
+            }).join("");
+
             return `
-              <button type="button" class="ej-dir-row" data-essay-select="${escapeHtml(p.id)}" data-selected="${isSel}">
-                <span class="ej-dir-num">${numStr}</span>
-                <span class="ej-dir-preview">${escapeHtml(p.en)}</span>
-                <span class="ej-dots" aria-label="熟练度 ${dots}/5">${dotsHtml}</span>
-              </button>
+              <div class="ej-folder" data-folder-key="${escapeHtml(f.folderKey)}" data-collapsed="${isCollapsed}" data-has-active="${hasActive}">
+                <div class="ej-folder-head" role="button" tabindex="0" data-essay-folder-toggle="${escapeHtml(f.folderKey)}" aria-expanded="${!isCollapsed}">
+                  <div class="ej-folder-left">
+                    <svg class="ej-folder-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 8 10 12 14 8"></polyline>
+                    </svg>
+                    <svg class="ej-folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="ej-folder-name">${escapeHtml(f.topic)}</span>
+                  </div>
+                  <div class="ej-folder-right">
+                    <button type="button" class="ej-folder-add" data-essay-quick-topic="${escapeHtml(f.topic)}" title="在「${escapeHtml(f.topic)}」目录下新增句子">+</button>
+                    <span class="ej-folder-count">${String(f.items.length).padStart(2, "0")}</span>
+                  </div>
+                </div>
+                <div class="ej-folder-children">
+                  ${rowsHtml}
+                </div>
+              </div>
             `;
           }).join("")
         : `
           <div class="ej-dir-empty">
-            <span>${query ? `未匹配到含「${escapeHtml(query)}」的句子` : "暂无句子"}</span>
+            <span>${query ? `未匹配到含「${escapeHtml(query)}」的句子` : "暂无主题目录与句子"}</span>
           </div>
         `;
 
       const leftPageHtml = `
-        <section class="ej-page-card" aria-label="目录索引">
+        <section class="ej-page-card" aria-label="主题目录索引">
           <div class="ej-dir-head">
-            <h3 class="ej-dir-title">${escapeHtml(activeSec.title)} · ${total}句</h3>
-            <div class="ej-dir-sub">${escapeHtml(activeSec.desc)}</div>
+            <div class="min-w-0">
+              <h3 class="ej-dir-title">${escapeHtml(activeSec.title)} · ${total}句</h3>
+              <div class="ej-dir-sub">${escapeHtml(activeSec.desc)} · 按主题目录收纳</div>
+            </div>
+            ${folders.length > 0 ? `
+              <button type="button" class="ej-dir-toggle-all" data-essay-toggle-all="${allCollapsed ? "expand" : "collapse"}">
+                ${allCollapsed ? "全部展开" : "全部收起"}
+              </button>
+            ` : ""}
           </div>
           <div class="ej-dir-list">
-            ${dirRowsHtml}
+            ${dirFoldersHtml}
           </div>
           <div class="ej-dir-foot">
-            <div class="ej-pager">
-              <button type="button" class="ej-pager-btn" data-essay-page="${essayPage - 1}" ${essayPage <= 1 || total === 0 ? "disabled" : ""} aria-label="上一页">‹</button>
-              <span>${total === 0 ? "0 / 0" : `${essayPage} / ${totalPages}`}</span>
-              <button type="button" class="ej-pager-btn" data-essay-page="${essayPage + 1}" ${essayPage >= totalPages || total === 0 ? "disabled" : ""} aria-label="下一页">›</button>
-            </div>
-            <span class="ej-dir-total">共 ${total} 句</span>
+            <span>共 ${folders.length} 个主题目录</span>
+            <span>共 ${total} 句</span>
           </div>
         </section>
       `;
@@ -15485,6 +15744,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const reciteCount = Math.max(0, Number(selected.recites) || 0);
         const dots = computeEssayMasteryDots(selected);
         const dotsHtml = Array.from({ length: 5 }, (_, d) => `<span class="ej-dot" data-filled="${d < dots}"></span>`).join("");
+        const selTopic = inferEssayTopic(selected);
         const showSubTag = selected.tag && selected.tag !== activeSec.key;
         const masteryTitle = `共背 ${reciteCount} 次` + (selected.attempts > 0 ? ` · 默写 ${selected.attempts} 次 · 最高 ${selected.bestScore !== null ? selected.bestScore + "%" : "-"}` : "");
         const prevId = selIdx > 0 ? list[selIdx - 1].id : "";
@@ -15495,6 +15755,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="ej-focus-head">
               <div class="ej-focus-progress">
                 <span>第 ${selIdx + 1} / ${total} 句 · ${escapeHtml(activeSec.title)}</span>
+                <span class="ej-topic-pill">${escapeHtml(selTopic)}</span>
                 ${showSubTag ? `<span class="ej-subtag">${escapeHtml(selected.tag)}</span>` : ""}
                 ${reciteCount > 0 ? `<span class="ej-recite-mini" title="累计背诵次数">共背 ${reciteCount} 次</span>` : ""}
               </div>
@@ -15506,7 +15767,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                   </svg>
                 </button>
-                <button type="button" class="ej-icon-btn" data-essay-edit="${escapeHtml(selected.id)}" title="编辑这段素材">
+                <button type="button" class="ej-icon-btn" data-essay-edit="${escapeHtml(selected.id)}" title="编辑这段素材（可修改主题目录）">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 20h9"></path>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -15566,7 +15827,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 ${query ? `「${escapeHtml(activeSec.title)}」中暂未找到与「${escapeHtml(query)}」匹配的句子` : `「${escapeHtml(activeSec.title)}」尚无收录好句`}
               </p>
               <p class="text-xs text-[#1B2A24]/48 m-0 max-w-sm leading-relaxed">
-                ${query ? "可以清空搜索词查看全部素材，或点击上方其他结构标签页切换。" : "记下你的第一段六级高分表达，支持自动生成中文参考与纯看中文盲默纠错。"}
+                ${query ? "可以清空搜索词查看全部素材，或点击上方其他结构标签页切换。" : "记下你的第一段六级高分表达，支持按主题目录归类、自动生成中文参考与盲默纠错。"}
               </p>
               ${query ? "" : `
                 <button type="button" class="ej-empty-add-btn" data-essay-quick-add="${escapeHtml(activeSec.key)}">
@@ -15799,6 +16060,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("essay-edit-id").value = "";
       document.getElementById("essay-form-heading").textContent = "录入好词好句 / 高分段落";
       document.getElementById("essay-new-title").value = "";
+      const topicInp = document.getElementById("essay-new-topic");
+      if (topicInp) topicInp.value = "";
       document.getElementById("essay-new-tag").value = "开头引入";
       document.getElementById("essay-new-en").value = "";
       document.getElementById("essay-new-cn").value = "";
@@ -15806,12 +16069,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.getElementById("essay-auto-status").textContent = "有网可一键生成中文初稿，离线也可直接手动填写";
     }
 
-    function openEssayCreatorForm(editPassage = null, presetTag = "") {
+    function openEssayCreatorForm(editPassage = null, presetTag = "", presetTopic = "") {
+      syncEssayTopicDatalist();
       const box = document.getElementById("essay-new-box");
+      const topicInp = document.getElementById("essay-new-topic");
       if (editPassage) {
         document.getElementById("essay-edit-id").value = editPassage.id;
         document.getElementById("essay-form-heading").textContent = `编辑素材：${editPassage.title}`;
         document.getElementById("essay-new-title").value = editPassage.title;
+        if (topicInp) topicInp.value = inferEssayTopic(editPassage);
         const tagSel = document.getElementById("essay-new-tag");
         if ([...tagSel.options].some(o => o.value === editPassage.tag)) {
           tagSel.value = editPassage.tag;
@@ -15828,7 +16094,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
           if ([...tagSel.options].some(o => o.value === presetTag)) {
             tagSel.value = presetTag;
           }
-          document.getElementById("essay-form-heading").textContent = `新增「${presetTag}」好词好句`;
+          document.getElementById("essay-form-heading").textContent = presetTopic
+            ? `在「${presetTopic}」目录下新增「${presetTag}」好句`
+            : `新增「${presetTag}」好词好句`;
+        }
+        if (topicInp && presetTopic) {
+          topicInp.value = presetTopic;
         }
       }
       box.classList.remove("hidden");
@@ -15839,6 +16110,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     async function handleEssayFormSave(startImmediately) {
       const editId = document.getElementById("essay-edit-id").value.trim();
       const titleInp = document.getElementById("essay-new-title");
+      const topicInp = document.getElementById("essay-new-topic");
       const tagSel = document.getElementById("essay-new-tag");
       const enInp = document.getElementById("essay-new-en");
       const cnInp = document.getElementById("essay-new-cn");
@@ -15870,6 +16142,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       const derivedTitle = titleInp.value.trim() || (cn ? cn.slice(0, 16) : en.slice(0, 26));
+      const savedTag = tagSel.value || "自定义";
+      const derivedTopic = (topicInp && topicInp.value.trim()) || inferEssayTopic({ title: derivedTitle, tag: savedTag, en, cn });
       const passages = ensureEssayPassages();
       let targetId = editId;
 
@@ -15877,7 +16151,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const found = passages.find(p => p.id === editId);
         if (found) {
           found.title = derivedTitle;
-          found.tag = tagSel.value || "自定义";
+          found.topic = derivedTopic;
+          found.tag = savedTag;
           found.en = en;
           found.cn = cn;
         }
@@ -15886,7 +16161,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         passages.unshift({
           id: targetId,
           title: derivedTitle,
-          tag: tagSel.value || "自定义",
+          topic: derivedTopic,
+          tag: savedTag,
           en,
           cn,
           recites: 0,
@@ -15896,9 +16172,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
         });
       }
 
-      const savedTag = tagSel.value || "自定义";
       essayActiveTag = getEssaySectionKey(savedTag);
-      essayPage = 1;
+      essayCollapsedTopics.delete(`${essayActiveTag}::${derivedTopic}`);
       essaySelectedId = targetId;
 
       saveState();
@@ -15913,7 +16188,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     // Library & Creator Event Listeners
     document.getElementById("essay-search").addEventListener("input", () => {
-      essayPage = 1;
       essaySelectedId = null;
       renderEssayLibrary(true);
     });
@@ -15969,34 +16243,54 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const chosen = chip.dataset.essayFilter;
       if (chosen !== essayActiveTag) {
         essayActiveTag = chosen;
-        essayPage = 1;
         essaySelectedId = null;
         renderEssayLibrary();
       }
     });
 
     document.getElementById("essay-grid").addEventListener("click", e => {
+      const quickTopicBtn = e.target.closest("button[data-essay-quick-topic]");
+      if (quickTopicBtn) {
+        e.stopPropagation();
+        quickTopicBtn.blur();
+        openEssayCreatorForm(null, essayActiveTag, quickTopicBtn.dataset.essayQuickTopic);
+        return;
+      }
+      const toggleAllBtn = e.target.closest("button[data-essay-toggle-all]");
+      if (toggleAllBtn) {
+        toggleAllBtn.blur();
+        const mode = toggleAllBtn.dataset.essayToggleAll;
+        document.querySelectorAll("#essay-grid .ej-folder[data-folder-key]").forEach(el => {
+          const fk = el.dataset.folderKey;
+          if (mode === "collapse") essayCollapsedTopics.add(fk);
+          else essayCollapsedTopics.delete(fk);
+        });
+        renderEssayLibrary();
+        return;
+      }
+      const folderHead = e.target.closest("[data-essay-folder-toggle]");
+      if (folderHead) {
+        const fk = folderHead.dataset.essayFolderToggle;
+        if (essayCollapsedTopics.has(fk)) essayCollapsedTopics.delete(fk);
+        else essayCollapsedTopics.add(fk);
+        renderEssayLibrary();
+        return;
+      }
       const quickAddBtn = e.target.closest("button[data-essay-quick-add]");
       if (quickAddBtn) {
         quickAddBtn.blur();
         openEssayCreatorForm(null, quickAddBtn.dataset.essayQuickAdd);
         return;
       }
-      const pageBtn = e.target.closest("button[data-essay-page]");
-      if (pageBtn && !pageBtn.disabled) {
-        pageBtn.blur();
-        const nextPage = Number(pageBtn.dataset.essayPage);
-        if (!Number.isNaN(nextPage) && nextPage >= 1) {
-          essayPage = nextPage;
-          essaySelectedId = null; // auto-select first sentence of the new page
-          renderEssayLibrary();
-        }
-        return;
-      }
       const selBtn = e.target.closest("button[data-essay-select]");
       if (selBtn && !selBtn.disabled && selBtn.dataset.essaySelect) {
         selBtn.blur();
         essaySelectedId = selBtn.dataset.essaySelect;
+        const found = ensureEssayPassages().find(p => p.id === essaySelectedId);
+        if (found) {
+          const fk = `${getEssaySectionKey(found.tag)}::${inferEssayTopic(found)}`;
+          essayCollapsedTopics.delete(fk);
+        }
         renderEssayLibrary();
         return;
       }
