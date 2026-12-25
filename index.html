@@ -11029,6 +11029,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     // Weighted SRS Picker (independent progress track for flashcard vs dictation)
+    // Strictly exhausts unmastered words (level < 3) first so learners never get stuck looping over mastered words.
     function pickWeightedWord(excludeId, requireBlankOrExam = false, track = "flashcard") {
       let pool = getFilteredWords(track);
       if (requireBlankOrExam) {
@@ -11036,13 +11037,17 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (valid.length) pool = valid;
       }
       if (!pool.length) return null;
-      const candidates = pool.length > 1 ? pool.filter(w => w.id !== excludeId) : pool;
+
+      const unmastered = pool.filter(w => getProgressByTrack(w.id, track).level < 3);
+      const activePool = unmastered.length > 0 ? unmastered : pool;
+      const candidates = activePool.length > 1 ? activePool.filter(w => w.id !== excludeId) : activePool;
+
       let totalWeight = 0;
       const weights = candidates.map(w => {
         const p = getProgressByTrack(w.id, track);
         let wt = 6;
         if (p.level === 1) wt = 14;
-        else if (p.level === 2) wt = 8;
+        else if (p.level === 2) wt = 9;
         else if (p.level === 3) wt = 2;
         else if (p.level >= 4) wt = 0.8;
         totalWeight += wt;
@@ -11563,7 +11568,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       document.getElementById("dict-meta").textContent = `${w.u ? "Unit " + w.u + " · " : ""}${w.domain || "真题核心词"}${w.pos ? " · " + w.pos : ""}`;
       renderDictStatusBadge(w);
-      document.getElementById("dict-session-stat").textContent = `本轮 ${dictSessionDone} 词 · 错 ${dictSessionErrors}`;
+      const dictPool = getFilteredWords("dictation");
+      const dictRemaining = dictPool.filter(item => getDictProgress(item.id).level < 3).length;
+      const remLabel = dictRemaining > 0 ? ` · 待掌握 ${dictRemaining} 词` : " · 本组已全掌握";
+      document.getElementById("dict-session-stat").textContent = `本轮 ${dictSessionDone} 词 · 错 ${dictSessionErrors}${remLabel}`;
 
       const sentWrap = document.getElementById("dict-sentence-wrap");
       if (dictMode === "sentence" && w.ex) {
