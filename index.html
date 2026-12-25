@@ -4454,6 +4454,51 @@ Check your Browserslist config to be sure that your targets are set up correctly
     .rd-word:hover {
       background: rgba(31, 74, 61, 0.11);
     }
+    .rd-word[data-unknown="true"] {
+      background: rgba(196, 94, 62, 0.14);
+      color: #8F3318;
+      border-bottom: 1.5px solid rgba(196, 94, 62, 0.72);
+      border-radius: 4px;
+      padding: 0 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .rd-word[data-unknown="true"]:hover {
+      background: rgba(196, 94, 62, 0.22);
+    }
+    .rd-unk-box {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(196, 94, 62, 0.06);
+      border: 1px solid rgba(196, 94, 62, 0.18);
+    }
+    .rd-unk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(196, 94, 62, 0.28);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 12.5px;
+      color: #8F3318;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .rd-unk-chip:hover {
+      background: rgba(196, 94, 62, 0.12);
+      border-color: rgba(196, 94, 62, 0.5);
+    }
+    .rd-unk-chip-x {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      color: rgba(143, 51, 24, 0.55);
+      margin-left: 1px;
+    }
+    .rd-unk-chip-x:hover {
+      color: #8F3318;
+    }
     .rd-article-body[data-xray="true"] .rd-word[data-cet6="weak"] {
       text-decoration: underline;
       text-decoration-style: dashed;
@@ -7839,7 +7884,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <p id="rd-art-subtitle" class="rd-article-subtitle hidden"></p>
               <div class="rd-article-meta">
                 <div id="rd-art-metrics" class="flex items-center gap-2.5 flex-wrap font-mono text-[11.5px]"></div>
-                <div class="text-[11.5px] text-[#1B2A24]/48">单击任意单词查义 · 拖选句子用荧光笔标注</div>
+                <div class="text-[11.5px] text-[#1B2A24]/48">单击查义 · 双击标不认识 · 拖选荧光笔</div>
               </div>
 
               <!-- Rendered Paragraphs (with clickable words, X-Ray, and 4-color highlights) -->
@@ -7855,6 +7900,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <p class="text-[11px] text-[#1B2A24]/48 mt-0.5">按荧光笔颜色自动整理行文脉络</p>
               </div>
               <button id="btn-rd-notes-close" type="button" class="text-xs text-[#1B2A24]/45 hover:text-[#1B2A24] bg-transparent border-0 cursor-pointer px-1.5 py-0.5">✕</button>
+            </div>
+            <div id="rd-unk-drawer-box" class="hidden rd-unk-box space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="rd-unk-drawer-title" class="text-[10.5px] font-semibold text-[#8F3318]">本篇标出不认识 (0)</span>
+                <span class="text-[10px] text-[#8F3318]/60">仅本篇标记 · 不入生词本</span>
+              </div>
+              <div id="rd-unk-drawer-list" class="flex items-center flex-wrap gap-1.5"></div>
             </div>
             <div id="rd-notes-filter-bar" class="flex items-center flex-wrap gap-1"></div>
             <div id="rd-notes-list" class="space-y-2.5"></div>
@@ -9585,6 +9637,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
               text: String(h.text || ""),
               note: String(h.note || "")
             }));
+          const unknownWords = Array.from(new Set(
+            (Array.isArray(a.unknownWords) ? a.unknownWords : [])
+              .map(w => String(w || "").trim().toLowerCase())
+              .filter(Boolean)
+          ));
           return {
             id,
             title: String(a.title || blocks[0].text.slice(0, 48)).trim(),
@@ -9596,7 +9653,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
             read: !!a.read,
             progress: Math.max(0, Math.min(100, Number(a.progress) || 0)),
             blocks,
-            highlights
+            highlights,
+            unknownWords
           };
         })
         .filter(Boolean);
@@ -9613,7 +9671,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
           byId.set(a.id, {
             ...a,
             blocks: a.blocks.map(b => ({ ...b })),
-            highlights: a.highlights.map(h => ({ ...h }))
+            highlights: a.highlights.map(h => ({ ...h })),
+            unknownWords: Array.isArray(a.unknownWords) ? [...a.unknownWords] : []
           });
           order.push(a.id);
         } else {
@@ -9621,6 +9680,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           ex.bookmarked = ex.bookmarked || a.bookmarked;
           ex.read = ex.read || a.read;
           ex.progress = Math.max(ex.progress || 0, a.progress || 0);
+          ex.unknownWords = Array.from(new Set([...(ex.unknownWords || []), ...(a.unknownWords || [])]));
           const seenHl = new Set(ex.highlights.map(h => `${h.paraIdx}:${h.start}:${h.end}`));
           a.highlights.forEach(h => {
             const key = `${h.paraIdx}:${h.start}:${h.end}`;
@@ -18168,8 +18228,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }).join("");
     }
 
-    // Character-offset renderer: guarantees 1-to-1 text alignment between DOM and paraText while rendering both highlights and clickable X-Ray words
-    function renderReaderParagraphHtml(paraText, paraIdx, paraHighlights, cet6Tracker) {
+    // Character-offset renderer: guarantees 1-to-1 text alignment between DOM and paraText while rendering highlights, unknown-word marks, and clickable X-Ray words
+    function renderReaderParagraphHtml(paraText, paraIdx, paraHighlights, cet6Tracker, unknownSet) {
       const L = paraText.length;
       const hlAt = new Array(L).fill(null);
       paraHighlights.forEach(hl => {
@@ -18190,7 +18250,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
           const prog = appState.progress[corpusMatch.id];
           cet6Status = (prog && prog.level >= 2) ? "mastered" : "weak";
         }
-        wordSpans.push({ start: m.index, end: m.index + rawW.length, raw: rawW, cet6: cet6Status });
+        const isUnknown = unknownSet ? unknownSet.has(rawW.toLowerCase()) : false;
+        wordSpans.push({ start: m.index, end: m.index + rawW.length, raw: rawW, cet6: cet6Status, unknown: isUnknown });
       }
 
       // Build contiguous highlight segments first, then render clickable words inside each segment
@@ -18209,7 +18270,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
           const e = Math.min(segEnd, ws.end);
           if (s > cur) html += escapeHtml(paraText.slice(cur, s));
           const cetAttr = ws.cet6 ? ` data-cet6="${ws.cet6}"` : "";
-          html += `<span class="rd-word" data-w="${escapeHtml(ws.raw)}"${cetAttr}>${escapeHtml(paraText.slice(s, e))}</span>`;
+          const unkAttr = ws.unknown ? ` data-unknown="true"` : "";
+          html += `<span class="rd-word" data-w="${escapeHtml(ws.raw)}"${cetAttr}${unkAttr}>${escapeHtml(paraText.slice(s, e))}</span>`;
           cur = e;
           k++;
         }
@@ -18235,8 +18297,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
     function renderReaderNotesDrawer(article) {
       const hls = (article.highlights || []).slice().sort((a, b) => a.paraIdx - b.paraIdx || a.start - b.start);
+      const unkList = Array.isArray(article.unknownWords) ? article.unknownWords : [];
       const badgeEl = document.getElementById("rd-notes-badge");
-      if (badgeEl) badgeEl.textContent = String(hls.length);
+      if (badgeEl) badgeEl.textContent = String(hls.length + unkList.length);
+
+      const unkBox = document.getElementById("rd-unk-drawer-box");
+      const unkTitle = document.getElementById("rd-unk-drawer-title");
+      const unkListEl = document.getElementById("rd-unk-drawer-list");
+      if (unkBox && unkTitle && unkListEl) {
+        if (unkList.length) {
+          unkBox.classList.remove("hidden");
+          unkTitle.textContent = `本篇标出不认识 (${unkList.length})`;
+          unkListEl.innerHTML = unkList.map(w => `
+            <span class="rd-unk-chip" data-rd-unk-lookup="${escapeHtml(w)}" title="点击查看释义与发音">
+              <span>${escapeHtml(w)}</span>
+              <button type="button" class="rd-unk-chip-x bg-transparent border-0 p-0 cursor-pointer" data-rd-unk-rm="${escapeHtml(w)}" title="取消标记">✕</button>
+            </span>
+          `).join("");
+        } else {
+          unkBox.classList.add("hidden");
+          unkListEl.innerHTML = "";
+        }
+      }
 
       const filterBar = document.getElementById("rd-notes-filter-bar");
       if (filterBar) {
@@ -18307,12 +18389,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
 
       const { words, mins } = getArticleWordStats(article);
+      const unkCount = Array.isArray(article.unknownWords) ? article.unknownWords.length : 0;
       document.getElementById("rd-art-metrics").innerHTML = `
         <span>${words} 词</span>
         <span class="opacity-35">·</span>
         <span>约 ${mins} 分钟精读</span>
         <span class="opacity-35">·</span>
         <span>${article.date || ""}</span>
+        ${unkCount ? `<span class="opacity-35">·</span><span class="text-[#8F3318] font-semibold">不认识 ${unkCount} 词</span>` : ""}
       `;
 
       // Sync toolbar states
@@ -18335,6 +18419,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       bodyEl.style.setProperty("--rd-font-size", `${rdFontSize}px`);
 
       const cet6Tracker = new Set();
+      const unknownSet = new Set((Array.isArray(article.unknownWords) ? article.unknownWords : []).map(w => String(w).toLowerCase()));
       let paraCounter = 0;
       bodyEl.innerHTML = article.blocks.map(block => {
         if (block.type === "h2") {
@@ -18342,7 +18427,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         }
         const pIdx = paraCounter++;
         const pHls = (article.highlights || []).filter(h => h.paraIdx === pIdx);
-        const innerHtml = renderReaderParagraphHtml(block.text, pIdx, pHls, cet6Tracker);
+        const innerHtml = renderReaderParagraphHtml(block.text, pIdx, pHls, cet6Tracker, unknownSet);
         const isDropCap = pIdx === 0 && /^[A-Za-z]/.test(block.text) && block.text.length > 60;
         return `
           <div class="rd-para-row" data-para-row="${pIdx}" data-dropcap="${isDropCap}">
@@ -18855,7 +18940,26 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     });
 
-    // Article Body: Drag-Selection -> Floating Pen Bar; Single Click on Word -> Word Popover
+    let rdWordClickTimer = null;
+
+    function toggleArticleUnknownWord(rawWord) {
+      const clean = String(rawWord || "").trim().replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "").toLowerCase();
+      if (!clean) return;
+      const article = getActiveReaderArticle();
+      if (!article) return;
+      if (!Array.isArray(article.unknownWords)) article.unknownWords = [];
+      const idx = article.unknownWords.indexOf(clean);
+      if (idx >= 0) {
+        article.unknownWords.splice(idx, 1);
+      } else {
+        article.unknownWords.push(clean);
+      }
+      saveState();
+      if (typeof SoundEngine !== "undefined" && SoundEngine.playKey) SoundEngine.playKey();
+      renderReaderArticle();
+    }
+
+    // Article Body: Drag-Selection -> Floating Pen Bar; Single Click -> Word Popover; Double Click -> Mark/Unmark Unknown Word (article-only, does NOT add to global wordbook)
     const rdArtBodyEl = document.getElementById("rd-art-body");
     function handleReaderSelectionEnd() {
       const ranges = extractSelectionRanges();
@@ -18871,10 +18975,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
         }
       }
     }
-    rdArtBodyEl.addEventListener("mouseup", () => setTimeout(handleReaderSelectionEnd, 10));
+    rdArtBodyEl.addEventListener("mouseup", e => {
+      if (e.detail >= 2) return; // Ignore native double-click word selection so highlighter bar never flashes
+      setTimeout(handleReaderSelectionEnd, 10);
+    });
     rdArtBodyEl.addEventListener("touchend", () => setTimeout(handleReaderSelectionEnd, 60));
 
+    rdArtBodyEl.addEventListener("dblclick", e => {
+      const wordEl = e.target.closest(".rd-word");
+      if (!wordEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (rdWordClickTimer) {
+        clearTimeout(rdWordClickTimer);
+        rdWordClickTimer = null;
+      }
+      try { window.getSelection().removeAllRanges(); } catch (err) {}
+      closeReaderPopovers();
+      toggleArticleUnknownWord(wordEl.dataset.w);
+    });
+
     rdArtBodyEl.addEventListener("click", e => {
+      if (e.detail >= 2) return; // Handled by dblclick
       const selText = (window.getSelection() && window.getSelection().toString() || "").trim();
       if (selText.length > 0) return; // user just finished dragging a highlight selection
       const hlEl = e.target.closest("mark.rd-hl[data-hl-id]");
@@ -18892,7 +19014,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const wordEl = e.target.closest(".rd-word");
       if (wordEl) {
         e.stopPropagation();
-        openReaderWordPopover(wordEl.dataset.w, wordEl);
+        if (rdWordClickTimer) clearTimeout(rdWordClickTimer);
+        const wText = wordEl.dataset.w;
+        rdWordClickTimer = setTimeout(() => {
+          rdWordClickTimer = null;
+          openReaderWordPopover(wText, wordEl);
+        }, 200);
         return;
       }
       if (hlEl) {
@@ -18904,6 +19031,23 @@ Check your Browserslist config to be sure that your targets are set up correctly
         positionFloatingEl(document.getElementById("rd-sel-bar"), hlEl.getBoundingClientRect(), true);
       }
     });
+
+    // Per-Article Unknown Words Drawer Chips (Click chip -> lookup/speak; Click X -> unmark)
+    const rdUnkDrawerListEl = document.getElementById("rd-unk-drawer-list");
+    if (rdUnkDrawerListEl) {
+      rdUnkDrawerListEl.addEventListener("click", e => {
+        const rmBtn = e.target.closest("button[data-rd-unk-rm]");
+        if (rmBtn) {
+          e.stopPropagation();
+          toggleArticleUnknownWord(rmBtn.dataset.rdUnkRm);
+          return;
+        }
+        const chip = e.target.closest("[data-rd-unk-lookup]");
+        if (chip) {
+          openReaderWordPopover(chip.dataset.rdUnkLookup, chip);
+        }
+      });
+    }
 
     // Floating Pen Bar Buttons
     document.getElementById("rd-sel-bar").addEventListener("mousedown", e => e.preventDefault());
