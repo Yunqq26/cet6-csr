@@ -4655,6 +4655,447 @@ Check your Browserslist config to be sure that your targets are set up correctly
       }
     }
 
+    /* Editorial Study Planner Modal + Day Picker + Pomodoro Focus Timer */
+    .pl-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 9.5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(36, 68, 54, 0.16);
+      background: rgba(252, 251, 248, 0.9);
+      color: #244436;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    }
+    .pl-header-pill:hover {
+      background: #E6EFE9;
+      border-color: rgba(36, 68, 54, 0.3);
+    }
+    .pl-header-pill[data-pomo-running="true"] {
+      background: #244436;
+      border-color: #244436;
+      color: #FAF9F6;
+    }
+    .pl-header-pill[data-pomo-running="true"]:hover {
+      background: #1D372C;
+    }
+    .pl-pomo-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #8BD3B2;
+      animation: plPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes plPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .pl-modal-card {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 22px;
+      background: rgba(250, 249, 246, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(36, 68, 54, 0.14);
+      box-shadow: 0 28px 72px -22px rgba(27, 42, 36, 0.24), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+      padding: 24px 26px 26px;
+      margin: auto;
+    }
+    .pl-week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pl-day-cell {
+      position: relative;
+      border-radius: 13px;
+      border: 1px solid #E7EAE7;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 9px 8px 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 82px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+    .pl-day-cell:hover {
+      border-color: rgba(36, 68, 54, 0.32);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .pl-day-cell[data-selected="true"] {
+      background: #E6EFE9;
+      border-color: #244436;
+      box-shadow: 0 8px 20px -14px rgba(36, 68, 54, 0.36);
+    }
+    .pl-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .pl-day-wd {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1F2924;
+      white-space: nowrap;
+    }
+    .pl-day-cell[data-selected="true"] .pl-day-wd {
+      color: #244436;
+    }
+    .pl-day-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: #85918B;
+      font-variant-numeric: tabular-nums;
+    }
+    .pl-today-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 9999px;
+      background: #244436;
+      color: #FAF9F6;
+      line-height: 1.35;
+    }
+    .pl-day-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .pl-day-mini {
+      font-size: 10px;
+      line-height: 1.3;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: rgba(36, 68, 54, 0.08);
+      color: #244436;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pl-day-mini[data-done="true"] {
+      background: rgba(36, 68, 54, 0.14);
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+    .pl-day-empty-hint {
+      font-size: 10px;
+      color: #9BA5A0;
+      margin-top: auto;
+    }
+
+    .pl-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.52fr) minmax(256px, 0.96fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .pl-pane {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #E8EBE8;
+      padding: 16px 18px;
+    }
+    .pl-picker-box {
+      border-radius: 13px;
+      background: #F6F5F0;
+      border: 1px solid rgba(36, 68, 54, 0.14);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .pl-picker-box.hidden {
+      display: none;
+    }
+    .pl-picker-cat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7D8983;
+      margin-bottom: 6px;
+    }
+    .pl-option-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      border: 1px solid #DDE3DF;
+      background: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #2B3932;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pl-option-chip:hover {
+      border-color: rgba(36, 68, 54, 0.45);
+      color: #244436;
+      background: #F2F7F4;
+    }
+    .pl-option-chip[data-picked="true"] {
+      background: #244436;
+      border-color: #244436;
+      color: #FAF9F6;
+      font-weight: 600;
+    }
+    .pl-sync-btn {
+      padding: 3px 9px;
+      border-radius: 9999px;
+      border: 1px solid rgba(36, 68, 54, 0.2);
+      background: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #244436;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pl-sync-btn:hover {
+      background: #244436;
+      color: #FAF9F6;
+    }
+
+    .pl-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #ECEEEB;
+      background: #FCFCFA;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .pl-task-row:hover {
+      border-color: rgba(36, 68, 54, 0.22);
+      background: #FFFFFF;
+    }
+    .pl-task-row[data-done="true"] {
+      background: #F3F7F4;
+      border-color: rgba(36, 68, 54, 0.14);
+    }
+    .pl-check-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(36, 68, 54, 0.34);
+      background: #FFFFFF;
+      color: #FAF9F6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pl-task-row[data-done="true"] .pl-check-btn {
+      background: #244436;
+      border-color: #244436;
+    }
+    .pl-task-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1F2924;
+      line-height: 1.3;
+    }
+    .pl-task-row[data-done="true"] .pl-task-title {
+      text-decoration: line-through;
+      color: #798780;
+      font-weight: 500;
+    }
+    .pl-task-go {
+      padding: 3.5px 9px;
+      border-radius: 9999px;
+      border: 1px solid rgba(36, 68, 54, 0.22);
+      background: #E6EFE9;
+      color: #244436;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pl-task-go:hover {
+      background: #244436;
+      color: #FAF9F6;
+    }
+    .pl-task-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #85918B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+    .pl-task-mini-btn:hover {
+      background: #EEF2EF;
+      color: #244436;
+    }
+    .pl-task-mini-btn[data-active-pomo="true"] {
+      background: rgba(184, 93, 59, 0.14);
+      border-color: rgba(184, 93, 59, 0.35);
+      color: #B85D3B;
+    }
+    .pl-task-mini-btn.is-del:hover {
+      background: rgba(184, 93, 59, 0.12);
+      color: #B85D3B;
+    }
+
+    /* Editorial Pomodoro Focus Card */
+    .pl-pomo-card {
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(246, 249, 247, 0.96) 0%, rgba(252, 251, 247, 0.96) 100%);
+      border: 1px solid rgba(36, 68, 54, 0.14);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .pl-pomo-ring-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pl-pomo-svg {
+      width: 150px;
+      height: 150px;
+      transform: rotate(-90deg);
+    }
+    .pl-pomo-track {
+      fill: none;
+      stroke: rgba(36, 68, 54, 0.11);
+      stroke-width: 6;
+    }
+    .pl-pomo-fill {
+      fill: none;
+      stroke: #244436;
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+    .pl-pomo-fill[data-mode="break"] {
+      stroke: #B85D3B;
+    }
+    .pl-pomo-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .pl-pomo-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1F2924;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .pl-pomo-state {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #7D8983;
+    }
+    .pl-preset-pill {
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid #DFE5E1;
+      background: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      color: #5C6B64;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
+    }
+    .pl-preset-pill:hover {
+      border-color: rgba(36, 68, 54, 0.35);
+      color: #244436;
+    }
+    .pl-preset-pill[data-active="true"] {
+      background: #E6EFE9;
+      border-color: #244436;
+      color: #244436;
+      font-weight: 600;
+    }
+    .pl-pomo-primary {
+      flex: 1 1 auto;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: none;
+      background: #244436;
+      color: #FAF9F6;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+    .pl-pomo-primary:hover {
+      background: #1B352A;
+    }
+    .pl-pomo-primary[data-running="true"] {
+      background: #B85D3B;
+    }
+    .pl-pomo-primary[data-running="true"]:hover {
+      background: #9E4B2C;
+    }
+    .pl-pomo-sec {
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid #DDE3DF;
+      background: #FFFFFF;
+      color: #55645D;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pl-pomo-sec:hover {
+      border-color: rgba(36, 68, 54, 0.32);
+      color: #244436;
+    }
+
+    @media (max-width: 820px) {
+      .pl-modal-card {
+        padding: 18px 15px 20px;
+        border-radius: 18px;
+      }
+      .pl-week-strip {
+        grid-template-columns: repeat(7, minmax(88px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .pl-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .app-canvas,
       .nav-trigger,
@@ -5090,36 +5531,41 @@ Check your Browserslist config to be sure that your targets are set up correctly
   <div id="app-canvas" class="app-canvas space-y-5">
 
     <!-- Minimalist Editorial Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 hairline-b">
-      <div class="flex items-baseline gap-3 flex-wrap">
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1B2A24]">
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-3.5 hairline-b">
+      <div class="flex items-baseline gap-2 shrink-0 flex-wrap">
+        <h1 class="text-xl sm:text-[21px] font-bold tracking-tight text-[#1B2A24] whitespace-nowrap">
           六级核心词研习室
         </h1>
-        <span class="text-xs font-medium text-[#1E4D40] bg-[#EDF4F1] px-2.5 py-0.5 rounded-full">
-          550+ Reading Edition
+        <span class="text-[11px] font-medium text-[#1E4D40] bg-[#EDF4F1] px-2 py-0.5 rounded-full whitespace-nowrap">
+          550+ Edition
         </span>
       </div>
 
-      <!-- Compact Borderless Stats Strip + Check-in Pill -->
-      <div class="flex items-center flex-wrap gap-x-3 gap-y-1.5 text-xs text-[#6E7781] tabular-nums">
-        <span>词库 <strong id="stat-total" class="font-semibold text-[#1B2A24]">1,379</strong></span>
+      <!-- Compact Borderless Stats Strip + Check-in + Study Plan Pill -->
+      <div class="flex items-center flex-wrap gap-x-2 gap-y-1.5 text-[11.5px] text-[#6E7781] tabular-nums">
+        <span class="whitespace-nowrap">词库 <strong id="stat-total" class="font-semibold text-[#1B2A24]">1,379</strong></span>
         <span class="opacity-35">·</span>
-        <span>闪卡掌握 <strong id="stat-mastered" class="font-semibold text-[#1E4D40]">0</strong></span>
+        <span class="whitespace-nowrap">闪卡 <strong id="stat-mastered" class="font-semibold text-[#1E4D40]">0</strong></span>
         <span class="opacity-35">·</span>
-        <span>听写掌握 <strong id="stat-dict-mastered" class="font-semibold text-[#1E4D40]">0</strong></span>
+        <span class="whitespace-nowrap">听写 <strong id="stat-dict-mastered" class="font-semibold text-[#1E4D40]">0</strong></span>
         <span class="opacity-35">·</span>
-        <button id="btn-jump-review" title="点击立即复习当前模式中需强化的单词" class="bg-transparent border-0 p-0 text-xs text-[#6E7781] hover:text-[#B4690E] transition cursor-pointer underline-offset-2 hover:underline">
+        <button id="btn-jump-review" title="点击立即复习当前模式中需强化的单词" class="bg-transparent border-0 p-0 text-[11.5px] text-[#6E7781] hover:text-[#B4690E] transition cursor-pointer underline-offset-2 hover:underline whitespace-nowrap">
           <span id="stat-review-label">强化中</span> <strong id="stat-review" class="font-semibold text-[#B4690E]">0</strong>
         </button>
         <span class="opacity-35">·</span>
-        <span>连胜 <strong id="stat-streak" class="font-semibold text-[#1B2A24]">0</strong></span>
-        <button id="btn-open-checkin" class="ml-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#EDF4F1] text-[#1E4D40] hover:opacity-85 transition cursor-pointer border-0">
+        <span class="whitespace-nowrap">连胜 <strong id="stat-streak" class="font-semibold text-[#1B2A24]">0</strong></span>
+        <button id="btn-open-checkin" class="ml-0.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#EDF4F1] text-[#1E4D40] hover:opacity-85 transition cursor-pointer border-0 whitespace-nowrap">
           <span id="header-checkin-dot" class="w-1.5 h-1.5 rounded-full bg-[#1E4D40]" style="background-color: rgb(30, 77, 64);"></span>
           <span id="header-checkin-text">今日 0/20 · 打卡</span>
         </button>
-        <button id="btn-download-html" title="下载 100% 离线单文件 HTML 到本地电脑，双击浏览器即可使用" class="soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs text-[#6E7781] hover:text-[#1B2A24] cursor-pointer">
+        <button id="btn-open-plan" type="button" class="pl-header-pill" data-pomo-running="false" title="制定本周学习计划与开启番茄专注钟">
+          <svg id="header-plan-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span id="header-plan-pulse" class="hidden pl-pomo-pulse" aria-hidden="true"></span>
+          <span id="header-plan-text">学习计划</span>
+        </button>
+        <button id="btn-download-html" title="下载 100% 离线单文件 HTML 到本地电脑，双击浏览器即可使用" class="soft-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] text-[#6E7781] hover:text-[#1B2A24] cursor-pointer whitespace-nowrap">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>下载离线版</span>
+          <span>离线版</span>
         </button>
       </div>
     </header>
@@ -7524,6 +7970,118 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </div>
   </div>
 
+  <!-- STUDY PLANNER & POMODORO FOCUS MODAL (Weekly Interactive Day Picker + Pomodoro Timer) -->
+  <div id="plan-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="学习计划与番茄专注钟">
+    <div class="pl-modal-card space-y-5 card-reveal">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 pb-3.5 hairline-b">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="font-editorial text-xl font-bold text-[#1F2924] m-0" style="font-family: 'Songti SC', 'Noto Serif SC', 'Newsreader', Georgia, serif;">学习计划 · 周节奏手记</h2>
+            <span class="text-[10px] font-mono font-semibold tracking-widest uppercase px-2 py-0.5 rounded-full bg-[#E6EFE9] text-[#244436]">STUDY PLANNER</span>
+            <span id="pl-header-today" class="text-xs font-mono text-[#85918B] tabular-nums"></span>
+          </div>
+          <p class="text-xs text-[#6E7781] mt-1 m-0">点击下方任意一天，即可弹出选项自由勾选当日学习项目（支持一键同步到一三五 / 二四六 / 每天），搭配右侧番茄钟即刻专注。</p>
+        </div>
+        <button id="btn-close-plan" type="button" class="nav-drawer-close" aria-label="关闭学习计划">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- 7-Day Interactive Week Strip (Mon - Sun) -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-semibold tracking-wider text-[#7D8983]">本周排期（点击任意一天即可弹出选项自由安排）</span>
+          <span id="pl-week-summary" class="text-[11px] font-mono text-[#244436] tabular-nums"></span>
+        </div>
+        <div id="pl-week-strip" class="pl-week-strip"></div>
+      </div>
+
+      <!-- Main 2-Column Workspace: Left Day Picker & Checklist | Right Pomodoro Focus Clock -->
+      <div class="pl-main-grid">
+        <!-- Left Pane: Selected Day Option Picker & Tasks -->
+        <div class="pl-pane">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#ECEEEB] flex-wrap">
+            <div class="flex items-center gap-2">
+              <h3 id="pl-day-heading" class="text-sm font-bold text-[#1F2924] m-0">今日计划</h3>
+              <span id="pl-day-count" class="text-[11px] font-mono text-[#85918B] tabular-nums">0 项</span>
+            </div>
+            <button id="btn-pl-toggle-picker" type="button" class="pl-sync-btn" style="padding: 4px 11px; font-size: 11px;">+ 选择 / 编辑当日项目</button>
+          </div>
+
+          <!-- Pop-Up / Expandable Option Picker for Selected Day -->
+          <div id="pl-picker-box" class="pl-picker-box">
+            <div class="flex items-center justify-between gap-2">
+              <span id="pl-picker-title" class="text-xs font-semibold text-[#244436]">点选要加入当天的学习项目（再次点击可取消）</span>
+              <button id="btn-pl-close-picker" type="button" class="text-[11px] text-[#7D8983] hover:text-[#1F2924] bg-transparent border-0 cursor-pointer">收起选项</button>
+            </div>
+
+            <div id="pl-option-groups" class="space-y-2.5"></div>
+
+            <!-- Custom Task Input -->
+            <div class="flex items-center gap-2 pt-1">
+              <input id="pl-custom-input" type="text" placeholder="或输入自定义任务（如：刷一套真题听力 / 整理长难句）回车添加..." class="soft-input flex-1 px-3 py-1.5 text-xs">
+              <button id="btn-pl-add-custom" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#244436] text-[#FAF9F6] border-0 cursor-pointer hover:opacity-90 shrink-0">+ 添加</button>
+            </div>
+
+            <!-- Batch Sync Helper -->
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-[#244436]/10">
+              <span class="text-[10.5px] text-[#7D8983]">快捷复制当天安排到：</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" class="pl-sync-btn" data-pl-sync="135">一三五</button>
+                <button type="button" class="pl-sync-btn" data-pl-sync="246">二四六</button>
+                <button type="button" class="pl-sync-btn" data-pl-sync="all">每天</button>
+                <button type="button" class="pl-sync-btn" data-pl-sync="clear" style="color:#B85D3B; border-color:rgba(184,93,59,0.28);">清空当天</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Day Task Checklist -->
+          <div id="pl-day-tasks" class="space-y-2"></div>
+        </div>
+
+        <!-- Right Pane: Minimalist Editorial Pomodoro Focus Timer -->
+        <aside class="pl-pomo-card" aria-label="番茄专注计时器">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-semibold tracking-wider text-[#7D8983]">番茄专注钟 · FOCUS</span>
+            <span id="pl-pomo-done-badge" class="text-[10.5px] font-mono font-semibold text-[#244436] bg-[#E6EFE9] px-2 py-0.5 rounded-full tabular-nums">今日 0 轮</span>
+          </div>
+
+          <div class="pl-pomo-ring-wrap">
+            <svg class="pl-pomo-svg" viewBox="0 0 150 150" aria-hidden="true">
+              <circle class="pl-pomo-track" cx="75" cy="75" r="64"></circle>
+              <circle id="pl-pomo-ring" class="pl-pomo-fill" cx="75" cy="75" r="64" data-mode="focus" stroke-dasharray="402.1" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="pl-pomo-center">
+              <div id="pl-pomo-clock" class="pl-pomo-clock">25:00</div>
+              <div id="pl-pomo-state" class="pl-pomo-state">准备专注</div>
+            </div>
+          </div>
+
+          <div id="pl-pomo-task-label" class="w-full text-center text-[11.5px] text-[#55645D] bg-white/80 border border-[#E6EAE7] rounded-lg px-2.5 py-1.5 truncate" title="点击左侧任务上的 🍅 可绑定当前专注项">
+            未绑定任务 · 点左侧 🍅 绑定或直接开始
+          </div>
+
+          <div id="pl-pomo-presets" class="flex items-center justify-center gap-1.5 flex-wrap">
+            <button type="button" class="pl-preset-pill" data-pomo-min="25" data-pomo-mode="focus" data-active="true">25m 专注</button>
+            <button type="button" class="pl-preset-pill" data-pomo-min="45" data-pomo-mode="focus" data-active="false">45m 深度</button>
+            <button type="button" class="pl-preset-pill" data-pomo-min="15" data-pomo-mode="focus" data-active="false">15m 冲刺</button>
+            <button type="button" class="pl-preset-pill" data-pomo-min="5" data-pomo-mode="break" data-active="false">5m 休息</button>
+          </div>
+
+          <div class="w-full flex items-center gap-2 pt-1">
+            <button id="btn-pl-pomo-toggle" type="button" class="pl-pomo-primary" data-running="false">▶ 开始专注</button>
+            <button id="btn-pl-pomo-reset" type="button" class="pl-pomo-sec">↺ 重置</button>
+          </div>
+
+          <p class="text-[10.5px] text-[#85918B] text-center leading-relaxed m-0">
+            关闭本窗口切去做题时，番茄钟会在顶部栏持续倒计时，结束后轻音提醒。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
   <!-- DAILY CHECK-IN MODAL (Minimalist Notion / Apple Books Sheet) -->
   <div id="checkin-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
     <div class="reading-card w-full max-w-xl p-7 sm:p-9 space-y-6 card-reveal my-auto" style="box-shadow: 0 16px 48px rgba(0,0,0,0.12);">
@@ -9075,9 +9633,81 @@ Check your Browserslist config to be sure that your targets are set up correctly
       return order.map(id => byId.get(id));
     }
 
+    function createEmptyStudyPlan() {
+      return {
+        week: { "1": [], "2": [], "3": [], "4": [], "5": [], "6": [], "7": [] },
+        completions: {},
+        pomodoroLog: {}
+      };
+    }
+
+    function sanitizeStudyPlan(raw) {
+      const base = createEmptyStudyPlan();
+      if (!raw || typeof raw !== "object") return base;
+      if (raw.week && typeof raw.week === "object") {
+        ["1", "2", "3", "4", "5", "6", "7"].forEach(day => {
+          const list = Array.isArray(raw.week[day]) ? raw.week[day] : [];
+          const seen = new Set();
+          base.week[day] = list
+            .filter(item => item && typeof item === "object" && String(item.title || "").trim())
+            .map((item, idx) => ({
+              id: String(item.id || `pt_${day}_${idx}_${Math.random().toString(36).slice(2, 5)}`),
+              key: String(item.key || ""),
+              title: String(item.title).trim(),
+              cat: String(item.cat || "自定义"),
+              tab: String(item.tab || "")
+            }))
+            .filter(item => {
+              const dedup = item.key ? `k:${item.key}` : `t:${item.title.toLowerCase()}`;
+              if (seen.has(dedup)) return false;
+              seen.add(dedup);
+              return true;
+            });
+        });
+      }
+      if (raw.completions && typeof raw.completions === "object") {
+        Object.keys(raw.completions).forEach(dateKey => {
+          const arr = Array.isArray(raw.completions[dateKey]) ? raw.completions[dateKey] : [];
+          const clean = Array.from(new Set(arr.map(String).filter(Boolean)));
+          if (clean.length) base.completions[dateKey] = clean;
+        });
+      }
+      if (raw.pomodoroLog && typeof raw.pomodoroLog === "object") {
+        Object.keys(raw.pomodoroLog).forEach(dateKey => {
+          const n = Math.max(0, Number(raw.pomodoroLog[dateKey]) || 0);
+          if (n > 0) base.pomodoroLog[dateKey] = n;
+        });
+      }
+      return base;
+    }
+
+    function mergeStudyPlans(planA, planB) {
+      const a = sanitizeStudyPlan(planA);
+      const b = sanitizeStudyPlan(planB);
+      const out = createEmptyStudyPlan();
+      ["1", "2", "3", "4", "5", "6", "7"].forEach(day => {
+        const seen = new Set();
+        [...a.week[day], ...b.week[day]].forEach(item => {
+          const dedup = item.key ? `k:${item.key}` : `t:${item.title.toLowerCase()}`;
+          if (seen.has(dedup)) return;
+          seen.add(dedup);
+          out.week[day].push({ ...item });
+        });
+      });
+      const allDates = new Set([...Object.keys(a.completions), ...Object.keys(b.completions)]);
+      allDates.forEach(dk => {
+        out.completions[dk] = Array.from(new Set([...(a.completions[dk] || []), ...(b.completions[dk] || [])]));
+      });
+      const pomoDates = new Set([...Object.keys(a.pomodoroLog), ...Object.keys(b.pomodoroLog)]);
+      pomoDates.forEach(dk => {
+        out.pomodoroLog[dk] = Math.max(a.pomodoroLog[dk] || 0, b.pomodoroLog[dk] || 0);
+      });
+      return out;
+    }
+
     function normalizeState(raw) {
       if (!raw || typeof raw !== "object") {
-        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, transPassages: null, dismissedTransIds: [], essayPassages: null, readerArticles: null, dismissedReaderIds: [], streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
+        return { progress: {}, dictProgress: {}, customWords: [], confusableGroups: null, transVerbGroups: null, transPassages: null, dismissedTransIds: [], essayPassages: null, readerArticles: null, dismissedReaderIds: [], studyPlan: createEmptyStudyPlan(), streak: 0, dailyGoal: 20, dailyLog: {}, soundMuted: false };
       }
       return {
         progress: (raw.progress && typeof raw.progress === "object") ? raw.progress : {},
@@ -9090,6 +9720,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         essayPassages: sanitizeEssayPassages(raw.essayPassages),
         readerArticles: sanitizeReaderArticles(raw.readerArticles),
         dismissedReaderIds: Array.isArray(raw.dismissedReaderIds) ? Array.from(new Set(raw.dismissedReaderIds.map(String))) : [],
+        studyPlan: sanitizeStudyPlan(raw.studyPlan),
         streak: Number(raw.streak) || 0,
         dailyGoal: Number(raw.dailyGoal) || 20,
         dailyLog: (raw.dailyLog && typeof raw.dailyLog === "object") ? raw.dailyLog : {},
@@ -9155,6 +9786,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const essayPassages = mergeEssayPassages(a.essayPassages, b.essayPassages);
       const readerArticles = mergeReaderArticles(a.readerArticles, b.readerArticles);
       const dismissedReaderIds = Array.from(new Set([...(a.dismissedReaderIds || []), ...(b.dismissedReaderIds || [])]));
+      const studyPlan = mergeStudyPlans(a.studyPlan, b.studyPlan);
 
       // Merge daily check-in logs (union masteredIds per day)
       const dailyLog = {};
@@ -9197,6 +9829,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         essayPassages,
         readerArticles,
         dismissedReaderIds,
+        studyPlan,
         streak: Math.max(a.streak, b.streak),
         dailyGoal: a.dailyGoal || b.dailyGoal || 20,
         dailyLog,
@@ -11154,7 +11787,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (cloneDrawer) cloneDrawer.setAttribute("aria-hidden", "true");
       const cloneSbSearch = clone.querySelector("#sb-search-input");
       if (cloneSbSearch) cloneSbSearch.value = "";
-      ["#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#rd-sel-bar", "#rd-word-popover", "#sb-settings-pop", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace", "#rd-import-box", "#reader-view-article"].forEach(sel => {
+      ["#plan-modal", "#checkin-modal", "#word-lookup-modal", "#conf-quick-modal", "#ts-ai-modal", "#rd-sel-bar", "#rd-word-popover", "#sb-settings-pop", "#btn-return-from-study", "#fc-back", "#cloze-feedback", "#dict-meaning-bar", "#dict-next-wrap", "#dict-touch-kbd", "#cloze-touch-kbd", "#backup-msg", "#conf-tray", "#conf-new-box", "#tv-new-box", "#ts-new-box", "#ts-view-workspace", "#essay-new-box", "#essay-view-workspace", "#rd-import-box", "#reader-view-article"].forEach(sel => {
         const el = clone.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
@@ -17113,6 +17746,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
         else if (e.key.toLowerCase() === "p" && activeLookupSpeakText) speak(activeLookupSpeakText);
         return;
       }
+      const planModalEl = document.getElementById("plan-modal");
+      if (planModalEl && !planModalEl.classList.contains("hidden")) {
+        if (e.key === "Escape") planModalEl.classList.add("hidden");
+        return;
+      }
       if (!checkinModal.classList.contains("hidden")) {
         if (e.key === "Escape") checkinModal.classList.add("hidden");
         return;
@@ -18379,10 +19017,624 @@ Check your Browserslist config to be sure that your targets are set up correctly
       if (e.key === "Escape") closeReaderPopovers();
     });
 
+    // =========================================================================
+    // STUDY PLANNER & POMODORO FOCUS TIMER (Click Any Day -> Pop-Up Option Picker + Live Header Focus Clock)
+    // =========================================================================
+    const PLAN_WEEKDAYS = [
+      { key: "1", cn: "周一", en: "MON" },
+      { key: "2", cn: "周二", en: "TUE" },
+      { key: "3", cn: "周三", en: "WED" },
+      { key: "4", cn: "周四", en: "THU" },
+      { key: "5", cn: "周五", en: "FRI" },
+      { key: "6", cn: "周六", en: "SAT" },
+      { key: "7", cn: "周日", en: "SUN" }
+    ];
+
+    const PLAN_OPTION_GROUPS = [
+      {
+        label: "01 词汇精研 · VOCABULARY",
+        cat: "词汇",
+        items: [
+          { key: "flashcard_20", title: "闪卡精研（20词）", tab: "flashcard" },
+          { key: "dictation_15", title: "听音拼写（15词）", tab: "dictation" },
+          { key: "cloze_drill", title: "真题与挖空练习", tab: "cloze" },
+          { key: "confusable_rev", title: "形近易混词复盘", tab: "confusable" },
+          { key: "upgrade_net", title: "替换与同根网", tab: "upgrade" }
+        ]
+      },
+      {
+        label: "02 写作与翻译 · WRITING & TRANSLATION",
+        cat: "读写",
+        items: [
+          { key: "essay_1", title: "作文回译默写（1篇）", tab: "essay" },
+          { key: "transsent_1", title: "段落逐句翻译（1篇）", tab: "transsent" },
+          { key: "reader_1", title: "外刊精读（1篇）", tab: "reader" },
+          { key: "transverbs_rev", title: "翻译高频动词复习", tab: "transverbs" }
+        ]
+      },
+      {
+        label: "03 真题与复盘 · EXAM & REVIEW",
+        cat: "真题",
+        items: [
+          { key: "exam_listening", title: "六级真题听力（1套）", tab: "" },
+          { key: "exam_reading", title: "六级真题阅读（2篇）", tab: "" },
+          { key: "wrong_review", title: "错题复盘与生词整理", tab: "corpus" }
+        ]
+      }
+    ];
+
+    const planModal = document.getElementById("plan-modal");
+    const btnOpenPlan = document.getElementById("btn-open-plan");
+    const btnClosePlan = document.getElementById("btn-close-plan");
+    const plWeekStripEl = document.getElementById("pl-week-strip");
+    const plPickerBoxEl = document.getElementById("pl-picker-box");
+    const plOptionGroupsEl = document.getElementById("pl-option-groups");
+    const plDayTasksEl = document.getElementById("pl-day-tasks");
+    const plCustomInputEl = document.getElementById("pl-custom-input");
+
+    function getWeekdayKey(dateObj) {
+      const d = dateObj.getDay(); // 0=Sun..6=Sat
+      return String(d === 0 ? 7 : d);
+    }
+
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const todayKey = formatLocalDate(now);
+      const dayOfWeek = now.getDay() === 0 ? 7 : now.getDay(); // 1..7
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (dayOfWeek - 1));
+      return PLAN_WEEKDAYS.map((wd, idx) => {
+        const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + idx);
+        const dateKey = formatLocalDate(d);
+        return {
+          ...wd,
+          dateKey,
+          shortDate: `${d.getMonth() + 1}/${d.getDate()}`,
+          cnDate: `${d.getMonth() + 1}月${d.getDate()}日`,
+          isToday: dateKey === todayKey
+        };
+      });
+    }
+
+    function ensureStudyPlan() {
+      if (!appState.studyPlan || typeof appState.studyPlan !== "object") {
+        appState.studyPlan = createEmptyStudyPlan();
+      }
+      if (!appState.studyPlan.week || typeof appState.studyPlan.week !== "object") {
+        appState.studyPlan.week = createEmptyStudyPlan().week;
+      }
+      ["1", "2", "3", "4", "5", "6", "7"].forEach(k => {
+        if (!Array.isArray(appState.studyPlan.week[k])) appState.studyPlan.week[k] = [];
+      });
+      if (!appState.studyPlan.completions || typeof appState.studyPlan.completions !== "object") {
+        appState.studyPlan.completions = {};
+      }
+      if (!appState.studyPlan.pomodoroLog || typeof appState.studyPlan.pomodoroLog !== "object") {
+        appState.studyPlan.pomodoroLog = {};
+      }
+      return appState.studyPlan;
+    }
+
+    let plSelectedDayKey = getWeekdayKey(new Date());
+    let plPickerOpen = true;
+
+    // Pomodoro Focus Timer State (runs seamlessly even when modal is closed)
+    const PL_POMO_CIRCUMFERENCE = 2 * Math.PI * 64; // r=64 -> ~402.12
+    const plPomo = {
+      durationSec: 25 * 60,
+      remainingSec: 25 * 60,
+      mode: "focus", // "focus" | "break"
+      running: false,
+      endAt: 0,
+      timerId: null,
+      taskId: "",
+      taskTitle: ""
+    };
+
+    function formatClockMMSS(totalSec) {
+      const s = Math.max(0, Math.ceil(totalSec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function renderHeaderPlanPill() {
+      if (!btnOpenPlan) return;
+      const plan = ensureStudyPlan();
+      const todayDateKey = getTodayKey();
+      const todayWdKey = getWeekdayKey(new Date());
+      const todayTasks = plan.week[todayWdKey] || [];
+      const doneSet = new Set(plan.completions[todayDateKey] || []);
+      const doneCount = todayTasks.filter(t => doneSet.has(t.id)).length;
+
+      const textEl = document.getElementById("header-plan-text");
+      const iconEl = document.getElementById("header-plan-icon");
+      const pulseEl = document.getElementById("header-plan-pulse");
+
+      btnOpenPlan.dataset.pomoRunning = String(plPomo.running);
+      if (plPomo.running) {
+        if (iconEl) iconEl.classList.add("hidden");
+        if (pulseEl) pulseEl.classList.remove("hidden");
+        const clock = formatClockMMSS(plPomo.remainingSec);
+        if (textEl) textEl.textContent = `${plPomo.mode === "break" ? "休息" : "专注"} ${clock}`;
+      } else {
+        if (iconEl) iconEl.classList.remove("hidden");
+        if (pulseEl) pulseEl.classList.add("hidden");
+        if (textEl) {
+          textEl.textContent = todayTasks.length
+            ? (doneCount === todayTasks.length ? `✓ 今日计划 ${doneCount}/${todayTasks.length}` : `今日计划 ${doneCount}/${todayTasks.length}`)
+            : "学习计划";
+        }
+      }
+    }
+
+    function renderPomodoroUI() {
+      const clockEl = document.getElementById("pl-pomo-clock");
+      const stateEl = document.getElementById("pl-pomo-state");
+      const ringEl = document.getElementById("pl-pomo-ring");
+      const toggleBtn = document.getElementById("btn-pl-pomo-toggle");
+      const taskLabelEl = document.getElementById("pl-pomo-task-label");
+      const doneBadgeEl = document.getElementById("pl-pomo-done-badge");
+
+      if (clockEl) clockEl.textContent = formatClockMMSS(plPomo.remainingSec);
+      if (stateEl) {
+        if (plPomo.running) stateEl.textContent = plPomo.mode === "break" ? "休息放松中" : "专注进行中";
+        else if (plPomo.remainingSec === 0) stateEl.textContent = "本轮已完成 ✓";
+        else if (plPomo.remainingSec < plPomo.durationSec) stateEl.textContent = "已暂停";
+        else stateEl.textContent = plPomo.mode === "break" ? "准备休息" : "准备专注";
+      }
+      if (ringEl) {
+        ringEl.dataset.mode = plPomo.mode;
+        const ratio = plPomo.durationSec > 0 ? (plPomo.remainingSec / plPomo.durationSec) : 0;
+        const offset = PL_POMO_CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, ratio)));
+        ringEl.setAttribute("stroke-dasharray", PL_POMO_CIRCUMFERENCE.toFixed(1));
+        ringEl.setAttribute("stroke-dashoffset", offset.toFixed(1));
+      }
+      if (toggleBtn) {
+        toggleBtn.dataset.running = String(plPomo.running);
+        toggleBtn.textContent = plPomo.running ? "⏸ 暂停计时" : (plPomo.remainingSec < plPomo.durationSec && plPomo.remainingSec > 0 ? "▶ 继续专注" : (plPomo.mode === "break" ? "▶ 开始休息" : "▶ 开始专注"));
+      }
+      if (taskLabelEl) {
+        taskLabelEl.textContent = plPomo.taskTitle
+          ? `当前专注：${plPomo.taskTitle}`
+          : "未绑定任务 · 点左侧 🍅 绑定或直接开始";
+      }
+      const plan = ensureStudyPlan();
+      const todayPomos = Number((plan.pomodoroLog || {})[getTodayKey()]) || 0;
+      if (doneBadgeEl) doneBadgeEl.textContent = `今日 ${todayPomos} 轮`;
+
+      renderHeaderPlanPill();
+    }
+
+    function stopPomodoroInterval() {
+      if (plPomo.timerId) {
+        clearInterval(plPomo.timerId);
+        plPomo.timerId = null;
+      }
+      plPomo.running = false;
+    }
+
+    function tickPomodoro() {
+      if (!plPomo.running) return;
+      const left = Math.max(0, Math.ceil((plPomo.endAt - Date.now()) / 1000));
+      plPomo.remainingSec = left;
+      if (left <= 0) {
+        stopPomodoroInterval();
+        if (plPomo.mode === "focus") {
+          const plan = ensureStudyPlan();
+          const tk = getTodayKey();
+          plan.pomodoroLog[tk] = (Number(plan.pomodoroLog[tk]) || 0) + 1;
+          saveState();
+        }
+        if (typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) {
+          SoundEngine.playSuccess();
+        }
+      }
+      renderPomodoroUI();
+    }
+
+    function togglePomodoro() {
+      if (plPomo.running) {
+        plPomo.remainingSec = Math.max(1, Math.ceil((plPomo.endAt - Date.now()) / 1000));
+        stopPomodoroInterval();
+      } else {
+        if (plPomo.remainingSec <= 0) plPomo.remainingSec = plPomo.durationSec;
+        plPomo.running = true;
+        plPomo.endAt = Date.now() + plPomo.remainingSec * 1000;
+        if (plPomo.timerId) clearInterval(plPomo.timerId);
+        plPomo.timerId = setInterval(tickPomodoro, 500);
+      }
+      renderPomodoroUI();
+    }
+
+    function resetPomodoro(newMinutes = null, newMode = null) {
+      stopPomodoroInterval();
+      if (newMinutes !== null) plPomo.durationSec = Math.max(1, Number(newMinutes)) * 60;
+      if (newMode !== null) plPomo.mode = newMode;
+      plPomo.remainingSec = plPomo.durationSec;
+      renderPomodoroUI();
+    }
+
+    function renderStudyPlanModal() {
+      const plan = ensureStudyPlan();
+      const weekDates = getCurrentWeekDates();
+      const todayInfo = weekDates.find(d => d.isToday) || weekDates[0];
+      const selInfo = weekDates.find(d => d.key === plSelectedDayKey) || todayInfo;
+      plSelectedDayKey = selInfo.key;
+
+      const headerTodayEl = document.getElementById("pl-header-today");
+      if (headerTodayEl) headerTodayEl.textContent = `今天 · ${todayInfo.cn} ${todayInfo.cnDate}`;
+
+      // Week Summary & 7-Day Strip
+      let totalPlanned = 0, totalDone = 0;
+      if (plWeekStripEl) {
+        plWeekStripEl.innerHTML = weekDates.map(d => {
+          const tasks = plan.week[d.key] || [];
+          const doneSet = new Set(plan.completions[d.dateKey] || []);
+          const doneCnt = tasks.filter(t => doneSet.has(t.id)).length;
+          totalPlanned += tasks.length;
+          totalDone += doneCnt;
+          const allDone = tasks.length > 0 && doneCnt === tasks.length;
+          const previewHtml = tasks.length
+            ? `<div class="pl-day-tags">
+                ${tasks.slice(0, 2).map(t => `<span class="pl-day-mini" data-done="${doneSet.has(t.id)}">${escapeHtml(t.title.replace(/（.*?）/g, ""))}</span>`).join("")}
+                ${tasks.length > 2 ? `<span class="text-[9.5px] font-mono text-[#7D8983] pl-1">+${tasks.length - 2} 项</span>` : ""}
+              </div>`
+            : `<span class="pl-day-empty-hint">+ 点击安排</span>`;
+          return `
+            <button type="button" class="pl-day-cell" data-pl-day="${d.key}" data-selected="${d.key === plSelectedDayKey}">
+              <div class="pl-day-head">
+                <span class="pl-day-wd">${d.cn}</span>
+                ${d.isToday ? `<span class="pl-today-tag">今天</span>` : (allDone ? `<span class="text-[10px] font-bold text-[#244436]">✓</span>` : `<span class="pl-day-date">${d.shortDate}</span>`)}
+              </div>
+              ${d.isToday ? `<div class="pl-day-date" style="margin-top:-2px;">${d.shortDate}</div>` : ""}
+              ${previewHtml}
+            </button>
+          `;
+        }).join("");
+      }
+
+      const summaryEl = document.getElementById("pl-week-summary");
+      if (summaryEl) {
+        summaryEl.textContent = totalPlanned
+          ? `本周已排 ${totalPlanned} 项 · 已完成 ${totalDone} 项`
+          : "本周尚未安排，点选下方任意一天开始";
+      }
+
+      // Selected Day Heading & Picker
+      const dayTasks = plan.week[selInfo.key] || [];
+      const dayDoneSet = new Set(plan.completions[selInfo.dateKey] || []);
+      const dayHeadingEl = document.getElementById("pl-day-heading");
+      if (dayHeadingEl) {
+        dayHeadingEl.textContent = `${selInfo.cn} · ${selInfo.cnDate}${selInfo.isToday ? "（今天）" : ""}`;
+      }
+      const dayCountEl = document.getElementById("pl-day-count");
+      if (dayCountEl) {
+        const doneCnt = dayTasks.filter(t => dayDoneSet.has(t.id)).length;
+        dayCountEl.textContent = dayTasks.length ? `${doneCnt}/${dayTasks.length} 已完成` : "0 项";
+      }
+      const pickerTitleEl = document.getElementById("pl-picker-title");
+      if (pickerTitleEl) {
+        pickerTitleEl.textContent = `为「${selInfo.cn}」点选学习项目（再次点击可取消）：`;
+      }
+      if (plPickerBoxEl) {
+        plPickerBoxEl.classList.toggle("hidden", !plPickerOpen);
+      }
+      const togglePickerBtn = document.getElementById("btn-pl-toggle-picker");
+      if (togglePickerBtn) {
+        togglePickerBtn.textContent = plPickerOpen ? "收起选项面板" : "+ 选择 / 编辑当日项目";
+      }
+
+      // Render Option Picker Chips
+      if (plOptionGroupsEl) {
+        const pickedKeys = new Set(dayTasks.map(t => t.key).filter(Boolean));
+        plOptionGroupsEl.innerHTML = PLAN_OPTION_GROUPS.map(grp => `
+          <div>
+            <div class="pl-picker-cat-label">${escapeHtml(grp.label)}</div>
+            <div class="flex items-center flex-wrap gap-1.5">
+              ${grp.items.map(opt => {
+                const picked = pickedKeys.has(opt.key);
+                return `
+                  <button type="button" class="pl-option-chip" data-pl-opt-key="${escapeHtml(opt.key)}" data-picked="${picked}">
+                    <span>${picked ? "✓" : "+"}</span>
+                    <span>${escapeHtml(opt.title)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Render Selected Day Checklist
+      if (plDayTasksEl) {
+        if (!dayTasks.length) {
+          plDayTasksEl.innerHTML = `
+            <div class="py-7 text-center rounded-xl border border-dashed border-[#244436]/18 bg-[#FAF9F6]/70">
+              <p class="text-xs font-medium text-[#55645D] m-0">${selInfo.cn}还没有安排学习项目</p>
+              <p class="text-[11px] text-[#85918B] mt-1 m-0">在上方直接点选词/写/译/外刊项目，或输入自定义任务即可加入</p>
+            </div>
+          `;
+        } else {
+          plDayTasksEl.innerHTML = dayTasks.map(t => {
+            const isDone = dayDoneSet.has(t.id);
+            const isPomoBound = plPomo.taskId === t.id;
+            return `
+              <div class="pl-task-row" data-done="${isDone}" data-pl-task-id="${escapeHtml(t.id)}">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <button type="button" class="pl-check-btn" data-pl-check="${escapeHtml(t.id)}" aria-label="标记完成">
+                    ${isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                  </button>
+                  <div class="min-w-0">
+                    <div class="pl-task-title truncate">${escapeHtml(t.title)}</div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span class="text-[10px] text-[#85918B]">${escapeHtml(t.cat || "计划")}</span>
+                      ${isPomoBound ? `<span class="text-[10px] font-semibold text-[#B85D3B]">· 🍅 已绑定番茄钟</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" class="pl-task-mini-btn" data-pl-bind-pomo="${escapeHtml(t.id)}" data-active-pomo="${isPomoBound}" title="绑定到右侧番茄专注钟">🍅</button>
+                  ${t.tab ? `<button type="button" class="pl-task-go" data-pl-go-tab="${escapeHtml(t.tab)}">去完成 →</button>` : ""}
+                  <button type="button" class="pl-task-mini-btn is-del" data-pl-rm-task="${escapeHtml(t.id)}" title="从当天移除">✕</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      renderPomodoroUI();
+    }
+
+    function openStudyPlanModal() {
+      const plan = ensureStudyPlan();
+      plSelectedDayKey = getWeekdayKey(new Date());
+      const todayTasks = plan.week[plSelectedDayKey] || [];
+      // Open option picker automatically if today is blank, otherwise show clean checklist ready to check off
+      plPickerOpen = todayTasks.length === 0;
+      renderStudyPlanModal();
+      if (planModal) planModal.classList.remove("hidden");
+    }
+
+    function closeStudyPlanModal() {
+      if (planModal) planModal.classList.add("hidden");
+    }
+
+    function findCatalogOptionByKey(key) {
+      for (const grp of PLAN_OPTION_GROUPS) {
+        const hit = grp.items.find(i => i.key === key);
+        if (hit) return { ...hit, cat: grp.cat };
+      }
+      return null;
+    }
+
+    if (btnOpenPlan) {
+      btnOpenPlan.addEventListener("click", e => {
+        e.currentTarget.blur();
+        openStudyPlanModal();
+      });
+    }
+    if (btnClosePlan) {
+      btnClosePlan.addEventListener("click", closeStudyPlanModal);
+    }
+    if (planModal) {
+      planModal.addEventListener("click", e => {
+        if (e.target === planModal) closeStudyPlanModal();
+      });
+    }
+
+    // Click any weekday in the 7-day strip -> select that day AND pop open its option picker!
+    if (plWeekStripEl) {
+      plWeekStripEl.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-pl-day]");
+        if (!btn) return;
+        btn.blur();
+        plSelectedDayKey = btn.dataset.plDay;
+        plPickerOpen = true;
+        renderStudyPlanModal();
+      });
+    }
+
+    const btnPlTogglePicker = document.getElementById("btn-pl-toggle-picker");
+    if (btnPlTogglePicker) {
+      btnPlTogglePicker.addEventListener("click", () => {
+        plPickerOpen = !plPickerOpen;
+        renderStudyPlanModal();
+      });
+    }
+    const btnPlClosePicker = document.getElementById("btn-pl-close-picker");
+    if (btnPlClosePicker) {
+      btnPlClosePicker.addEventListener("click", () => {
+        plPickerOpen = false;
+        renderStudyPlanModal();
+      });
+    }
+
+    // Toggle preset option chips for the selected day
+    if (plOptionGroupsEl) {
+      plOptionGroupsEl.addEventListener("click", e => {
+        const chip = e.target.closest("button[data-pl-opt-key]");
+        if (!chip) return;
+        chip.blur();
+        const opt = findCatalogOptionByKey(chip.dataset.plOptKey);
+        if (!opt) return;
+        const plan = ensureStudyPlan();
+        const list = plan.week[plSelectedDayKey];
+        const idx = list.findIndex(t => t.key === opt.key);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          list.push({
+            id: `pt_${plSelectedDayKey}_${opt.key}`,
+            key: opt.key,
+            title: opt.title,
+            cat: opt.cat,
+            tab: opt.tab
+          });
+        }
+        saveState();
+        renderStudyPlanModal();
+      });
+    }
+
+    // Add custom task to selected day
+    function addCustomPlanTask() {
+      if (!plCustomInputEl) return;
+      const val = plCustomInputEl.value.trim();
+      if (!val) {
+        plCustomInputEl.focus();
+        return;
+      }
+      const plan = ensureStudyPlan();
+      const list = plan.week[plSelectedDayKey];
+      if (!list.some(t => t.title.toLowerCase() === val.toLowerCase())) {
+        list.push({
+          id: `pt_${plSelectedDayKey}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          key: "",
+          title: val,
+          cat: "自定义",
+          tab: ""
+        });
+        saveState();
+      }
+      plCustomInputEl.value = "";
+      renderStudyPlanModal();
+    }
+    const btnPlAddCustom = document.getElementById("btn-pl-add-custom");
+    if (btnPlAddCustom) btnPlAddCustom.addEventListener("click", addCustomPlanTask);
+    if (plCustomInputEl) {
+      plCustomInputEl.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addCustomPlanTask();
+        }
+      });
+    }
+
+    // Batch copy selected day's plan to 135 / 246 / all / clear
+    if (plPickerBoxEl) {
+      plPickerBoxEl.addEventListener("click", e => {
+        const syncBtn = e.target.closest("button[data-pl-sync]");
+        if (!syncBtn) return;
+        syncBtn.blur();
+        const mode = syncBtn.dataset.plSync;
+        const plan = ensureStudyPlan();
+        if (mode === "clear") {
+          plan.week[plSelectedDayKey] = [];
+          saveState();
+          renderStudyPlanModal();
+          return;
+        }
+        const srcList = plan.week[plSelectedDayKey] || [];
+        const targetDays = mode === "135" ? ["1", "3", "5"]
+          : (mode === "246" ? ["2", "4", "6"] : ["1", "2", "3", "4", "5", "6", "7"]);
+        targetDays.forEach(dKey => {
+          if (dKey === plSelectedDayKey) return;
+          plan.week[dKey] = srcList.map((item, idx) => ({
+            ...item,
+            id: item.key ? `pt_${dKey}_${item.key}` : `pt_${dKey}_c_${idx}_${item.title.slice(0, 6)}`
+          }));
+        });
+        saveState();
+        renderStudyPlanModal();
+      });
+    }
+
+    // Checklist interactions: check off, bind to Pomodoro, jump to module tab, remove task
+    if (plDayTasksEl) {
+      plDayTasksEl.addEventListener("click", e => {
+        const plan = ensureStudyPlan();
+        const weekDates = getCurrentWeekDates();
+        const selInfo = weekDates.find(d => d.key === plSelectedDayKey) || weekDates[0];
+
+        const checkBtn = e.target.closest("button[data-pl-check]");
+        if (checkBtn) {
+          const tid = checkBtn.dataset.plCheck;
+          const cur = new Set(plan.completions[selInfo.dateKey] || []);
+          if (cur.has(tid)) {
+            cur.delete(tid);
+          } else {
+            cur.add(tid);
+            if (typeof SoundEngine !== "undefined" && SoundEngine.playSuccess) SoundEngine.playSuccess();
+          }
+          plan.completions[selInfo.dateKey] = Array.from(cur);
+          saveState();
+          renderStudyPlanModal();
+          return;
+        }
+
+        const bindBtn = e.target.closest("button[data-pl-bind-pomo]");
+        if (bindBtn) {
+          const tid = bindBtn.dataset.plBindPomo;
+          const task = (plan.week[plSelectedDayKey] || []).find(t => t.id === tid);
+          if (plPomo.taskId === tid) {
+            plPomo.taskId = "";
+            plPomo.taskTitle = "";
+          } else if (task) {
+            plPomo.taskId = task.id;
+            plPomo.taskTitle = task.title;
+          }
+          renderStudyPlanModal();
+          return;
+        }
+
+        const goBtn = e.target.closest("button[data-pl-go-tab]");
+        if (goBtn) {
+          const targetTab = goBtn.dataset.plGoTab;
+          closeStudyPlanModal();
+          if (targetTab && typeof switchTab === "function") {
+            switchTab(targetTab);
+          }
+          return;
+        }
+
+        const rmBtn = e.target.closest("button[data-pl-rm-task]");
+        if (rmBtn) {
+          const tid = rmBtn.dataset.plRmTask;
+          plan.week[plSelectedDayKey] = (plan.week[plSelectedDayKey] || []).filter(t => t.id !== tid);
+          if (plPomo.taskId === tid) {
+            plPomo.taskId = "";
+            plPomo.taskTitle = "";
+          }
+          saveState();
+          renderStudyPlanModal();
+        }
+      });
+    }
+
+    // Pomodoro Controls
+    const plPomoPresetsEl = document.getElementById("pl-pomo-presets");
+    if (plPomoPresetsEl) {
+      plPomoPresetsEl.addEventListener("click", e => {
+        const pill = e.target.closest("button[data-pomo-min]");
+        if (!pill) return;
+        pill.blur();
+        plPomoPresetsEl.querySelectorAll("button[data-pomo-min]").forEach(b => {
+          b.dataset.active = String(b === pill);
+        });
+        resetPomodoro(Number(pill.dataset.pomoMin), pill.dataset.pomoMode || "focus");
+      });
+    }
+    const btnPlPomoToggle = document.getElementById("btn-pl-pomo-toggle");
+    if (btnPlPomoToggle) {
+      btnPlPomoToggle.addEventListener("click", e => {
+        e.currentTarget.blur();
+        togglePomodoro();
+      });
+    }
+    const btnPlPomoReset = document.getElementById("btn-pl-pomo-reset");
+    if (btnPlPomoReset) {
+      btnPlPomoReset.addEventListener("click", e => {
+        e.currentTarget.blur();
+        resetPomodoro();
+      });
+    }
+
     // Init (do not auto-speak before first user gesture so iOS/Android audio never wedges)
     renderSoundButtons();
     renderScopeFilters();
     renderStats();
+    renderHeaderPlanPill();
     pickNextFlashcard(false);
     pickNextCloze();
     pickNextDictation(false);
